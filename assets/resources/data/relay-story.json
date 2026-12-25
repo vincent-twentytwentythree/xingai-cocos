@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "relay-story",
+  "entry": "arrival",
+  "steps": [
+    {
+      "id": "arrival",
+      "op": "say",
+      "speaker": "Mara",
+      "text": "The tide took our signal line. The island still needs a light.",
+      "next": "route"
+    },
+    {
+      "id": "route",
+      "op": "choose",
+      "prompt": "How should Rook prepare the crossing?",
+      "options": [
+        { "id": "bell", "label": "Ring the tide bell", "next": "mark-bell" },
+        { "id": "quiet", "label": "Cross in silence", "next": "mark-quiet" }
+      ]
+    },
+    {
+      "id": "mark-bell",
+      "op": "set",
+      "variable": "warned",
+      "value": true,
+      "next": "check-signal"
+    },
+    {
+      "id": "mark-quiet",
+      "op": "set",
+      "variable": "warned",
+      "value": false,
+      "next": "check-signal"
+    },
+    {
+      "id": "check-signal",
+      "op": "if",
+      "variable": "warned",
+      "equals": true,
+      "yes": "bell-echo",
+      "no": "walk"
+    },
+    {
+      "id": "bell-echo",
+      "op": "say",
+      "speaker": "Rook",
+      "text": "A light answered across the bay.",
+      "next": "walk"
+    },
+    {
+      "id": "walk",
+      "op": "move",
+      "actor": "mara",
+      "to": { "x": 2, "y": 1 },
+      "next": "bridge-scene"
+    },
+    { "id": "bridge-scene", "op": "scene", "scene": "bridge", "next": "gate" },
+    { "id": "gate", "op": "wait", "event": "gate-open", "next": "crossing" },
+    {
+      "id": "crossing",
+      "op": "battle",
+      "map": "bridge",
+      "result": "crossing-result",
+      "next": "check-crossing"
+    },
+    {
+      "id": "check-crossing",
+      "op": "if",
+      "variable": "crossing-result",
+      "equals": "victory",
+      "yes": "coil",
+      "no": "retreat"
+    },
+    { "id": "coil", "op": "reward", "reward": "relay-coil", "next": "tower" },
+    { "id": "tower", "op": "scene", "scene": "tower", "next": "signal" },
+    {
+      "id": "signal",
+      "op": "say",
+      "speaker": "Mara",
+      "text": "One light held. Tomorrow we build the next.",
+      "next": "end"
+    },
+    {
+      "id": "retreat",
+      "op": "say",
+      "speaker": "Rook",
+      "text": "Back to the landing. We can try the crossing at dawn.",
+      "next": "end"
+    },
+    { "id": "end", "op": "end" }
+  ]
+}

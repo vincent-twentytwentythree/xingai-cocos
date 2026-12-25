@@ -1,0 +1,40 @@
+{
+  "name": "xingai-cocos",
+  "version": "0.1.0",
+  "private": true,
+  "creator": {
+    "version": "3.8.8"
+  },
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.node.json",
+    "typecheck:cocos": "tsc --project tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "xingai:inventory": "python3 tools/xingai/inventory.py",
+    "xingai:reference": "python3 tools/xingai/reference.py",
+    "xingai:compare": "python3 -m tools.xingai.compare",
+    "xingai:import": "python3 -m tools.xingai.import",
+    "xingai:preview": "node tools/xingai/launch/cli.mjs preview",
+    "xingai:build": "node tools/xingai/launch/cli.mjs build",
+    "xingai:browser": "node tools/xingai/browser/cli.mjs",
+    "play": "node tools/xingai/launch/cli.mjs play",
+    "xingai:test": "python3 -m unittest discover -s tools/xingai -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12"
+  },
+  "uuid": "f2feb6b3-274c-430a-972b-5875049ca2f2"
+}

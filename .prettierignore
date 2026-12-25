@@ -1,0 +1,11 @@
+# Creator owns the serialization of these files.
+.creator/
+settings/
+assets/**/*.meta
+assets/**/*.scene
+assets/**/*.prefab
+
+# Historical research and acceptance records.
+docs/
+.xingai/
+assets/resources/xingai/

@@ -1,0 +1,25 @@
+# Creator generates these directories per machine.
+/library/
+/temp/
+/local/
+/build/
+/profiles/
+/native/engine/android/**/*/assets/
+
+# Dependencies, reports and local IDE state.
+node_modules/
+/coverage/
+*.tsbuildinfo
+/.idea/
+/.vscode/
+.DS_Store
+
+# Authored Creator data is project source.
+!/assets/resources/data/
+
+# Local content from the supplied project and private test results
+/.xingai/
+/assets/resources/xingai/
+/assets/resources/xingai.meta
+/tools/xingai/**/__pycache__/
+/.creator/
