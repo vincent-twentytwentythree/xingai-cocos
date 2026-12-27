@@ -2,12 +2,15 @@ import {
   _decorator,
   Color,
   Component,
+  Director,
+  director,
   Label,
   Node,
   ResolutionPolicy,
   UITransform,
   view,
 } from 'cc';
+import { PREVIEW } from 'cc/env';
 import { fitWebDesktop } from '../../../adapters/cocos/viewport';
 import { openCreatorContent } from '../../../adapters/xingai/content/creator-content';
 import type { WebMediaAssets } from '../../../adapters/xingai/media/assets';
@@ -19,6 +22,18 @@ import { mountXingaiTitle } from './mount-title';
 
 export const XINGAI_WIDTH = 640;
 export const XINGAI_HEIGHT = 480;
+
+// A running Creator instance can keep serving an unnamed current_scene
+// after the project's preview start scene changes. Respect explicit previews.
+if (
+  PREVIEW &&
+  typeof window !== 'undefined' &&
+  !new URLSearchParams(window.location.search).has('scene')
+) {
+  director.once(Director.EVENT_AFTER_SCENE_LAUNCH, () => {
+    if (director.getScene()?.name === '') director.loadScene('Xingai');
+  });
+}
 
 @_decorator.ccclass('XingaiBoot')
 export class XingaiBoot extends Component {

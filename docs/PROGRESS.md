@@ -1,5 +1,11 @@
 # Migration progress
 
+## Creator preview on port 7456 · 27 December 2026
+
+[Browser Preview](http://localhost:7456/) returned HTTP 200 but loaded an unnamed `current_scene` in the running editor. Earlier tests used the explicit Xingai scene URL. Creator Preview now loads Xingai when the first scene is unnamed and no scene parameter was supplied. This guard only runs in Preview. The published export stays on T30.
+
+Chrome reached 通往颍川之路 and the first choice without errors on the [plain URL](../.xingai/evidence/preview-check/fixed/result.json) and [explicit scene URL](../.xingai/evidence/preview-check/explicit/result.json). The [separate Starter preview](../.xingai/evidence/preview-check/starter.log) still loaded Starter. Cocos type checking, focused lint, formatting and two Creator project tests passed. To repeat the default URL check, run `XINGAI_CHROME_GRAPHICS=default node tools/xingai/browser/main-story-start.mjs http://localhost:7456/`.
+
 ## T30 direct main story · 27 December 2026
 
 [Play](http://127.0.0.1:18765/) · [First screen](../.xingai/evidence/t30-main/live/opening.png) · [Dialogue](../.xingai/evidence/t30-main/live/dialogue.png) · [First decision](../.xingai/evidence/t30-main/live/choice.png)

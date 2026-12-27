@@ -4,7 +4,7 @@
 
 Open this project folder, double-click [Xingai.scene](assets/scenes/Xingai.scene) and press **Play** with **Browser** selected. The game creates the board and menus at runtime. The editing canvas can look empty. On a fresh checkout, generate the local assets first using the [Web boot instructions](#xingai-web-boot).
 
-Browser preview defaults to Xingai even if no scene is open. If Creator was already running before the preview setting changed, use the link printed by `npm run xingai:preview` or reopen the project. To preview the separate Signal Bridge demo, use [Starter in the editor browser](http://127.0.0.1:7456/?scene=e04b56d9-1346-476d-811c-9599b2fcc02e) on the default preview port.
+With Creator running, open [Browser Preview](http://localhost:7456/). An unnamed default scene falls back to Xingai. To open Xingai explicitly, use the link printed by `npm run xingai:preview`. To preview the separate Signal Bridge demo, use [Starter in the editor browser](http://127.0.0.1:7456/?scene=e04b56d9-1346-476d-811c-9599b2fcc02e) on the default preview port.
 
 ## Full Godot migration
 
