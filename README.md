@@ -24,7 +24,7 @@ Inventory reads the source assets, writes the generated workload and stores hash
 
 The [battle, training and save preview](docs/REVIEW_T22.md) includes the first S_107 match, the return to camp, the training arena, ten save slots and Continue. The review page lists the tested choices and launch command.
 
-Use `npm run play` if the Web build already exists. Open the printed URL and choose the first title button to start a fresh campaign. The published build covers the opening through both route entries. Choose the second option followed by the first option twice to reach the forest scene in R_110. The [progress log](docs/PROGRESS.md) lists the first missing operations. A script error screen gives the location and a button to return to the title.
+Use `npm run play` if the Web build already exists. Open the printed URL and choose the first title button to start a fresh campaign. New Game goes directly to **通往颍川之路**. The [playtest guide](docs/REVIEW_T22.md#starting-the-main-campaign) lists the starting items, remaining choices and optional routes. A script error screen gives the location and a button to return to the title.
 
 ## Separate playable demo
 

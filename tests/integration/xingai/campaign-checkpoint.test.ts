@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
+import { mainStoryReply } from '../../../assets/scripts/presentation/xingai/session/main-story';
 import { PackageContent } from '../../../assets/scripts/adapters/xingai/content/package-content';
 import type { ContentSource } from '../../../assets/scripts/application/xingai/content';
 import {
@@ -89,7 +90,10 @@ function runtime(
     entries,
     latest: () => update,
     windows: () => data,
-    async reach(stop: (phase: Update['phase']) => boolean) {
+    async reach(
+      stop: (phase: Update['phase']) => boolean,
+      automatic?: typeof mainStoryReply,
+    ) {
       let previous: Update | undefined;
       for (;;) {
         await vi.waitFor(
@@ -102,6 +106,11 @@ function runtime(
         const current = update!;
         previous = current;
         const { phase } = current;
+        const reply = automatic?.(phase);
+        if (reply) {
+          expect(session.reply(reply)).toBe(true);
+          continue;
+        }
         if (stop(phase)) return phase;
         if (phase.kind === 'running' || phase.kind === 'loading') continue;
         if (phase.kind !== 'waiting') throw new Error(JSON.stringify(phase));
@@ -142,6 +151,45 @@ function openPackage() {
     },
   });
 }
+
+it.skipIf(!installed)(
+  'starts at Yingchuan with the main-route supplies and leaves the first story choice playable',
+  async () => {
+    const game = runtime(await openPackage());
+    const visibleInput = (phase: Update['phase']) =>
+      phase.kind === 'waiting' && phase.pending.request.kind === 'input';
+    try {
+      await game.session.newGame();
+      const place = await game.reach(visibleInput, mainStoryReply);
+      expect(place).toMatchObject({
+        location: { file: 'R_150.eex', scene: 3, instruction: 120 },
+        pending: {
+          request: { payload: { kind: 'message', text: '通往颖川之路' } },
+        },
+      });
+      const replies = game.updates.flatMap(({ accepted }) => {
+        const reply = accepted?.reply;
+        return reply?.kind === 'input' && reply.payload.kind === 'choice'
+          ? reply.payload.selected
+          : [];
+      });
+      expect(replies).toEqual([1, 0, 1, 1, 1, 0, 0, 1]);
+      expect(
+        game.updates.filter(
+          ({ phase }) =>
+            phase.kind === 'waiting' &&
+            phase.pending.request.payload.kind === 'grant',
+        ),
+      ).toHaveLength(4);
+      expect(await game.reach(isChoice, mainStoryReply)).toMatchObject({
+        location: { file: 'R_150.eex', scene: 3, instruction: 167 },
+      });
+    } finally {
+      game.session.returnToTitle();
+    }
+  },
+  20_000,
+);
 
 it.skipIf(!installed)(
   'cold-starts R_150 once from its entry and from the R_001 automatic transition',

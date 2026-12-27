@@ -91,7 +91,12 @@ async function check(row) {
           deviceScaleFactor: 1,
           mobile: false,
         });
-        await send('Page.navigate', { url: base });
+        // The Godot R_150 fixture includes the guide. Verify the player-facing
+        // opening independently in main-story-start.mjs.
+        const page = new globalThis.URL(base);
+        if (id === 'R_150') page.searchParams.set('opening', 'original');
+        result.url = page.href;
+        await send('Page.navigate', { url: page.href });
         const title = "document.documentElement?.dataset.xingaiPhase==='title'";
         await until(
           () =>

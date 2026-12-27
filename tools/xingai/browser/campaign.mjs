@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
+import { URL } from 'node:url';
 import { verifyBoard } from './board.mjs';
 import { verifyCampaignSaves } from './saves.mjs';
 import { audioMeter, checkAudio } from './audio-meter.mjs';
@@ -82,9 +83,13 @@ const output = resolve(
             : 't14',
     ),
 );
-const url =
+// These parity tapes include the original guide and alternate routes.
+const replayUrl = new URL(
   process.argv.slice(2).find((arg) => !arg.startsWith('--')) ??
-  'http://127.0.0.1:18765/';
+    'http://127.0.0.1:18765/',
+);
+replayUrl.searchParams.set('opening', 'original');
+const url = replayUrl.href;
 const chrome =
   process.env.CHROME ??
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

@@ -1,10 +1,20 @@
 # Migration progress
 
+## T30 direct main story · 27 December 2026
+
+[Play](http://127.0.0.1:18765/) · [First screen](../.xingai/evidence/t30-main/live/opening.png) · [Dialogue](../.xingai/evidence/t30-main/live/dialogue.png) · [First decision](../.xingai/evidence/t30-main/live/choice.png)
+
+**Build b9babaa4** is the [verified export](../.xingai/evidence/t30-main/live.json) in `build/xingai-web`. New Game goes directly to 通往颍川之路. The script still runs its setup so party membership, grants, flags and gold come from the supplied game. The first eight main-route selections run silently by instruction number. Cao Cao starts at level 3 with the attack item, duel orders and food. 必杀模式 is off. The first visible prompt is R_150 scene 3 instruction 120. The spelling correction from 颖川 to 颍川 affects only the display. Existing saved prompts resume normally.
+
+Chrome checked the first rendered prompt, advanced the dialogue and verified both options at instruction 167 on the [live export](../.xingai/evidence/t30-main/live/result.json), [isolated build](../.xingai/evidence/t30-main/web/result.json) and [Creator Preview](../.xingai/evidence/t30-main/creator/result.json). The [save-slot regression](../.xingai/evidence/t30-main/slots/title-slots.json) passed in a separate profile. The [opening regression](../.xingai/evidence/t30-main/original-check.log) matched the saved Godot references for R_000, R_001 and R_150. The R_150 parity test requests the original guide explicitly. The [playtest guide](REVIEW_T22.md#starting-the-main-campaign) explains how to repeat both flows. The 249-opening report remains tied to T29.
+
+Both TypeScript checks, lint, formatting and `git diff --check` passed. The [test run](../.xingai/evidence/t30-main/full-checks.log) passed 475 Vitest tests and 206 Python tests, with two optional Vitest tests skipped. All [60 browser runner tests](../.xingai/evidence/t30-main/runner-tests.log) passed.
+
 ## T29 battle animations · 27 December 2026
 
 [Play the updated game](http://127.0.0.1:18765/) · [Animation checks and screenshots](REVIEW_T22.md#combat-animation-check) · [All 249 openings](SCENARIO_SMOKE.md)
 
-**Build 441f1dab** is the local Web export in `build/xingai-web`. The [live identity](../.xingai/evidence/t29-combat/live.json) matches the tested Creator 3.8.8 build. `build/before-t29-combat` preserves the previous export. No profile or existing save was changed.
+**Build 441f1dab** is preserved in `build/review-t29-combat`. The [live identity](../.xingai/evidence/t29-combat/live.json) matches the tested Creator 3.8.8 build. `build/before-t29-combat` preserves the previous export. No profile or existing save was changed.
 
 Normal physical attacks already requested weapon frames. Fast-forward discarded the entire swing and reaction. Spell hits displayed effects and numbers without changing the target’s pose. The renderer now shows all four directional attack frames, with separate timers for each, and uses the original special frames for hurt, guard and recovery. A critical hit flashes during the wind-up. Fast-forward keeps a short action and reaction. The button highlights in gold while active.
 

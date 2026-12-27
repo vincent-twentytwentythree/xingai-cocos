@@ -40,6 +40,7 @@ const output = resolve(
 const url = new URL(
   process.env.XINGAI_BROWSER_URL ?? 'http://127.0.0.1:18765/',
 );
+if (!scenario || openingReplay) url.searchParams.set('opening', 'original');
 const chrome =
   process.env.CHROME ??
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

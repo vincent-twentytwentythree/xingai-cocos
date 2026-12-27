@@ -55,9 +55,11 @@ The fixed-seed Chrome replay won round 10 and reached a [visible R_001 dialogue]
 
 ## Starting the main campaign
 
-From New Game, choose rows **2, 1, 2, 2, 2, 1, 1, 2, 2, 1, 2**, counting from one. This declines the optional match and preview, takes the attack item, starts at level 3 and selects **我要打本關** with normal difficulty. In **S_000**, advance through the objective and dialogue and wait through the first allied and enemy turns. The first opportunity to move Cao Cao comes in **round 2**. Click his unit at (10,6) to reveal the movement range, choose a highlighted tile, select **待命**, and confirm the end of the phase. The tested route moved to (9,1) and saved and reloaded round 3. Enemy actions vary with the battle seed. The current build has been tested through the next story scene.
+Choose the first title button. The first message is [通往颍川之路](../.xingai/evidence/t30-main/live/opening.png). The guide and 命运的选择 are skipped. Cao Cao starts at level 3 with the attack item, duel orders and food. 必杀模式 is off. After the [opening dialogue](../.xingai/evidence/t30-main/live/dialogue.png), the [first choice](../.xingai/evidence/t30-main/live/choice.png) is yours.
 
-An earlier preview rejected some valid battle saves when a moving unit crossed an ally. If loading failed, reload the current game at the same address and choose the slot again. The existing format is supported. The current main script SHA-256 is `4c8194d9b93c7bfc6b614c24cdfd89ac010e43f1f1034ee74da1339bc406cc6b`.
+To follow the tested route, choose rows **2, 1, 2**, counting from one. This selects **似乎言之过早**, **我要打本关** and normal difficulty. In **S_000**, advance through the objective and dialogue and wait through the first allied and enemy turns. The first opportunity to move Cao Cao comes in **round 2**. Click his unit at (10,6) to reveal the movement range, choose a highlighted tile, select **待命**, and confirm the end of the phase. The tested route moved to (9,1) and saved and reloaded round 3. Enemy actions vary with the battle seed. The earlier battle recording continues through the next story scene.
+
+An earlier preview rejected some valid battle saves when a moving unit crossed an ally. If loading failed, reload the current game at the same address and choose the slot again. The existing format is supported. The current main script SHA-256 is `88bb8e83334e66de9081b3d9e7196996ec8c7e00a68b7168be8a9079935e322d`.
 
 ## Continuing after the first victory
 
@@ -92,7 +94,7 @@ The seven-person sortie gives control in round 2. The objective is to defeat eve
 
 ## Optional city match
 
-1. Skip the intro or let it finish. Start with the first title button. Click to finish a line, then click again to advance.
+1. Open the [original guide for alternate routes](http://127.0.0.1:18765/?opening=original). Skip the intro or let it finish. Start with the first title button. Click to finish a line, then click again to advance.
 2. Choose the first option, **遊玩兵種大對決**. Advance to camp.
 3. Inspect equipment, shops and the roster. This route starts with zero gold. Select **出征**. The single required commander fills the roster so the game proceeds directly.
 4. For the tested branch, choose **其他 → 凌霄、月霄、春霄 → 月霄先攻 → 城內 → 110級 → 開啟集氣模式**. Confirm the first two selections in their dialogs.
@@ -129,6 +131,12 @@ Click **選單** for roster, inventory, history, objectives, minimap and setting
 The [previous story build](REVIEW_T21.md) remains available separately. Full verification of all 249 scenarios is pending. If play stalls, note the last choice, round, phase and visible message.
 
 ## Reproducing the browser check
+
+For the default New Game flow, run the following command. It checks the first visible prompt and the first playable decision in a clean Chrome profile. Historical comparison runs use `?opening=original` to replay the guide and its optional branches.
+
+```sh
+XINGAI_CHROME_GRAPHICS=default node tools/xingai/browser/main-story-start.mjs http://127.0.0.1:18765/
+```
 
 With the server running, the following opens a separate test browser. It clicks the rendered controls, observes battle animations, toggles fast-forward and waits for a new interactive R_107 scene after the match. It also checks the forest route and audio. Local screenshots and the report are written under the specified output directory.
 

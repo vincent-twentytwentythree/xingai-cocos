@@ -908,8 +908,12 @@ export class CampaignWindows {
       input.kind === 'grant' ||
       (input.kind === 'message' && input.style === 2)
     ) {
-      this.paintMessage(panel, input.text, !this.story, signal, () =>
-        submit({ kind: 'ack' }),
+      this.paintMessage(
+        panel,
+        placeSpelling(input.text),
+        !this.story,
+        signal,
+        () => submit({ kind: 'ack' }),
       );
       void this.wait((this.speed() + 1) * 1000, signal).then(() =>
         submit({ kind: 'ack' }),
@@ -1603,8 +1607,9 @@ export class CampaignWindows {
     const memory = this.data?.labels();
     const title =
       memory?.title || (effect?.label === 'title' ? effect.text : '');
-    const placeName =
-      memory?.place || (effect?.label === 'place' ? effect.text : '');
+    const placeName = placeSpelling(
+      memory?.place || (effect?.label === 'place' ? effect.text : ''),
+    );
     if (!title && !placeName) return;
     for (const [name, width, value] of [
       ['title', 268, title],
@@ -2004,4 +2009,9 @@ export class CampaignWindows {
       .querySelector<HTMLElement>('select, button')
       ?.focus({ preventScroll: true });
   }
+}
+
+// Keep the source script and serialized place name intact.
+function placeSpelling(text: string): string {
+  return text === '通往颖川之路' ? '通往颍川之路' : text;
 }

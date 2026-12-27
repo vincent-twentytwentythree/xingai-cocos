@@ -8,6 +8,7 @@ import type {
 } from '../../../core/xingai/eex/handlers/protocol';
 import type { SessionUpdate } from '../../../application/xingai/session/session';
 import type { UnitPosition } from '../../../core/xingai/state/records/unit';
+import { mainStoryReply } from './main-story';
 import { CampaignSaveController } from '../../../application/xingai/storage/campaign-save-controller';
 import type { CampaignSlotStorage } from '../../../application/xingai/storage/campaign-slots';
 import { ContentError } from '../../../application/xingai/content';
@@ -120,6 +121,9 @@ export function mountCampaign(
   let queue = Promise.resolve();
   let press: { id: number; generation: number } | undefined;
   let failed = false;
+  let opening = false;
+  const replayOriginal =
+    new URLSearchParams(window.location.search).get('opening') === 'original';
   let motionSequence = 0;
   let fastForward = false;
   let scriptedPlayback: AbortController | undefined;
@@ -691,7 +695,16 @@ export function mountCampaign(
     content,
     (update, data) => {
       if (events.signal.aborted || signal.aborted || failed) return;
-      saves.observe(update);
+      if (update.entered) {
+        // A fresh entry (including an entry autosave) runs setup. A resumed
+        // prompt in an existing save always belongs to the player.
+        opening =
+          !replayOriginal &&
+          update.entered.file === 'R_150.eex' &&
+          update.phase.kind === 'running';
+      }
+      const automatic = opening ? mainStoryReply(update.phase) : undefined;
+      if (!automatic) saves.observe(update);
       // Reloading can interrupt a transaction started on pagehide. Write a
       // stable camp or player checkpoint while the tab is still active.
       if (update.phase.kind === 'idle' || update.phase.kind === 'battle-turn')
@@ -753,7 +766,11 @@ export function mountCampaign(
       const stage = lifetime.signal;
       const scene = renderer;
       queue = queue
-        .then(() => render(update, stage, scene, data))
+        .then(() => {
+          if (!automatic) return render(update, stage, scene, data);
+          if (!stage.aborted && !session.reply(automatic))
+            throw new Error('Could not advance main story setup');
+        })
         .catch((error: unknown) => {
           if (stage.aborted) return;
           failed = true;
