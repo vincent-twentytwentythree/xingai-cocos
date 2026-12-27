@@ -74,6 +74,11 @@ export class StoryStage {
     return Array.from(this.#actors.values());
   }
 
+  restoreActors(actors: readonly StoryActor[]): void {
+    this.clear();
+    for (const actor of actors) this.#actors.set(actor.person, actor);
+  }
+
   appear(
     person: number,
     sprite: number,

@@ -8,13 +8,27 @@ import {
 import type { PersonView } from '../../state/records/person';
 import type { UnitView } from '../../state/records/unit';
 import type { DeploymentRules } from '../map/deployment';
-import type { BattleEffects } from './effects';
+import type { BattleMessage, ObserveBattleMotion } from '../turns/motion';
+import { findEffectEntry, type BattleEffects } from './effects';
 import { equipmentStat, specialValue } from './equipment';
+import type { StrategyRecord } from './strategies';
 
 const BOSS = 0x492f90 + 0x3d06;
 const ATTACK_MODE = 0x500e9a;
 const DILIGENCE = 0x501b00;
 const MERIT = 0x508000;
+const LEVEL_DETAIL = 0x501a71;
+const LEVEL_LABELS = [
+  '攻击',
+  '防御',
+  '精神',
+  '爆发',
+  '士气',
+  'HP MAX',
+  'MP MAX',
+];
+const STRATEGY_LEARNERS = 0x507800;
+const SKILL_LEARNERS = 0x500c37;
 
 function signedByte(value: number): number {
   return (value << 24) >> 24;
@@ -25,6 +39,11 @@ export class BattleProgression {
     private readonly game: CampaignState,
     private readonly rules: DeploymentRules,
     private readonly effects: BattleEffects,
+    private readonly observeMotion?: ObserveBattleMotion,
+    private readonly strategies: readonly Pick<
+      StrategyRecord,
+      'id' | 'name' | 'learn_level_by_class'
+    >[] = [],
   ) {}
 
   #growth = (id: number) => this.rules.classes.get(id)?.growth;
@@ -225,11 +244,91 @@ export class BattleProgression {
   }
 
   gainExp(unit: UnitView, add: number): void {
+    if (unit.personId < 0) return;
     const person = this.game.person(unit.personId);
     if (add <= 0 || person.level >= 100) return;
     const total = (person.exp === 0xff ? 0 : person.exp) + add;
-    levelUpPerson(this.game, person.id, Math.floor(total / 100), this.#growth);
+    const detail =
+      !!this.observeMotion && this.game.memory.r8(LEVEL_DETAIL) !== 0;
+    const stats = () =>
+      LEVEL_LABELS.map((_, index) =>
+        index < 5
+          ? person.stat(index)
+          : index === 5
+            ? person.hpBase
+            : person.mpBase,
+      );
+    const levels = Math.min(Math.floor(total / 100), 255 - person.level);
+    for (let index = 0; index < levels; ++index) {
+      const before = detail ? stats() : undefined;
+      levelUpPerson(this.game, person.id, 1, this.#growth);
+      if (this.observeMotion) {
+        const gains =
+          before && stats().map((value, stat) => value - before[stat]);
+        this.observeMotion({
+          kind: 'level-up',
+          slot: unit.slot,
+          facing: unit.facing,
+          animate: unit.onMap,
+          messages: this.#levelMessages(person, gains),
+        });
+      }
+    }
     person.exp = person.level >= 100 ? 0xff : total % 100;
+  }
+
+  #levelMessages(
+    person: PersonView,
+    gains?: readonly number[],
+  ): BattleMessage[] {
+    const { memory } = this.game;
+    const level = person.level;
+    const summary = `${person.name}升为${level}级`;
+    const messages: BattleMessage[] = gains
+      ? [
+          {
+            style: 0,
+            text: [
+              summary,
+              '',
+              ...gains.map(
+                (value, stat) =>
+                  `${LEVEL_LABELS[stat]}${value < 0 ? '减少了' : '增加了'} ${Math.abs(value)}`,
+              ),
+            ].join('\n'),
+          },
+        ]
+      : [{ style: 2, text: summary }];
+    for (const strategy of this.strategies) {
+      if (!strategy || strategy.id >= 0x90) continue;
+      const learner = findEffectEntry(
+        memory,
+        STRATEGY_LEARNERS,
+        strategy.id,
+        person.id,
+        0,
+      );
+      if (
+        strategy.learn_level_by_class[person.classId] === level ||
+        (learner >= 0 && memory.r8(learner) === level)
+      )
+        messages.push({ style: 2, text: `学会了策略「${strategy.name}」！` });
+    }
+    if (this.#ev(4059) !== 1) {
+      const base = memory.r32(SKILL_LEARNERS);
+      for (let id = 0; id < 0x1b; ++id) {
+        const skill = this.rules.skills?.[id];
+        if (!skill) continue;
+        for (let slot = 0; slot < 5; ++slot) {
+          const entry = base + 16 * id + 3 * slot;
+          if (memory.r16(entry) !== person.id || memory.r8(entry + 2) !== level)
+            continue;
+          messages.push({ style: 2, text: `领悟必杀技「${skill.name}」！` });
+          break;
+        }
+      }
+    }
+    return messages;
   }
 
   gainEquipmentExp(unit: UnitView, slot: 0 | 1, add: number): void {
@@ -247,6 +346,20 @@ export class BattleProgression {
       level: Math.max(equip.level, level),
       exp: level >= max ? 0xff : total % need,
     });
+    if (!this.observeMotion) return;
+    for (let gained = equip.level; gained < level; ++gained) {
+      this.observeMotion({
+        kind: 'equipment-level-up',
+        slot: unit.slot,
+        facing: unit.facing,
+        animate: unit.onMap,
+        equipment: slot === 0 ? 'weapon' : 'armour',
+        message: {
+          style: 2,
+          text: slot === 0 ? '武器等级上升！' : '护具等级上升！',
+        },
+      });
+    }
   }
 
   meritStore(person: PersonView): number | undefined {

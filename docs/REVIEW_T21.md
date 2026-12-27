@@ -1,9 +1,9 @@
 # T21 playtest
 
-[Open the local game](http://127.0.0.1:18765/) in Chrome. The review build is frozen in `build/review-t21`. If the local server has stopped, run this in the Cocos project folder and open the printed address.
+[Open the local game](http://127.0.0.1:18766/) in Chrome. The review build is frozen in `build/review-t21`. If the local server has stopped, run this in the Cocos project folder and open the printed address.
 
 ```sh
-npm run play -- --build build/review-t21
+npm run play -- --build build/review-t21 --port 18766
 ```
 
 Leave the terminal running during play. The export contains the game package and does not need Godot or the Creator editor. Opening the HTML file directly bypasses the local asset server.

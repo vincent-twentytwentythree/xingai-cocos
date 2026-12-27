@@ -1,16 +1,23 @@
 import type { EexItem } from '../../eex/handlers/party';
 import type { CampaignState } from '../../state/records/campaign';
+import { canEquip } from '../../state/records/equipment';
 import { UNIT_COUNT } from '../../state/records/layout';
+import type { PersonView } from '../../state/records/person';
 import type { UnitPosition, UnitView } from '../../state/records/unit';
 import { maximumResource, type DeploymentRules } from '../map/deployment';
 import { EMPTY_MAP_CELL } from '../map/map';
 import { BattleMovement } from '../map/movement';
 import { areaCells, rangeCells } from '../map/range';
 import { battleFamily } from '../map/terrain';
+import type { ObserveBattleMotion } from '../turns/motion';
+import {
+  snapshotBattleResultPanel,
+  type ObserveBattleResult,
+} from '../results';
 import { CombatRolls, hitCurve } from './combat-rolls';
 import { BattleItems, itemValue, type BattleItemController } from './items';
 import { BattleProgression } from './progression';
-import { spendBattleSkill } from './skills';
+import { ATTACK_MODE, spendBattleSkill } from './skills';
 import type { BattleStrategies } from './strategies';
 import { BattleStats, percent } from './stats';
 
@@ -19,7 +26,8 @@ const TARGET_LIST = COMBAT + 0x10;
 const STRIKES = COMBAT + 0x608;
 const COUNTER_DEPTH = 0x492e04;
 const COUNTER_FLAG = 0x501bfa;
-const ATTACK_MODE = 0x500e9a;
+const EXCHANGE_LOCK = 0x501a84;
+const STRATEGY_ITEM = 0x500ad7;
 const SIEGE_PREEMPT = ATTACK_MODE - 1;
 const SIEGE_COUNT = ATTACK_MODE + 2;
 const SIEGE_LIST = ATTACK_MODE + 3;
@@ -39,6 +47,9 @@ const HITS = 0x508a00;
 const PRIMARY_DAMAGE = 0x48e8bd;
 const STATUS_COUNTERS = 0x4240ce;
 const DOOM_CURSOR = 0x501bf5;
+const NO_CRIT_LINE = 0x501a76;
+const CRITICAL_LINE_TEXT = 700;
+const RETREAT_LINE_TEXT = 0x99a;
 const PERSONAL_CRITICAL_LINES = [
   0, 1, 2, 3, 6, 7, 9, 13, 15, 16, 17, 33, 34, 36, 57, 84, 95, 108, 109, 119,
   32,
@@ -110,11 +121,20 @@ export class BattleActions {
     private readonly strategies?: Pick<
       BattleStrategies,
       'canCast' | 'rangeCode' | 'castAt'
-    >,
+    > &
+      Partial<Pick<BattleStrategies, 'records'>>,
+    readonly observeMotion?: ObserveBattleMotion,
+    private readonly observeResult?: ObserveBattleResult,
   ) {
     this.stats = new BattleStats(game, rules, movement);
     this.rolls = new CombatRolls(game);
-    this.progression = new BattleProgression(game, rules, movement.effects);
+    this.progression = new BattleProgression(
+      game,
+      rules,
+      movement.effects,
+      observeMotion,
+      strategies?.records,
+    );
     this.items = new BattleItems(
       game,
       rules,
@@ -123,7 +143,46 @@ export class BattleActions {
       (unit, item, cell) => this.#throwItem(unit, item, cell),
       () => this.postAction(),
       itemController,
+      observeResult ? this.reportResult.bind(this) : undefined,
+      observeMotion,
     );
+  }
+
+  reportResult(
+    slot: number,
+    effectKind: number,
+    hpLoss: number,
+    mpLoss = 0,
+    expGain = 0,
+    weaponExp = 0,
+    armourExp = 0,
+    longWait = true,
+    focus = false,
+  ): void {
+    if (!this.observeResult) return;
+    const result = {
+      kind: 'result-panel',
+      slot,
+      effectKind,
+      hpLoss: hpLoss || 0,
+      mpLoss: mpLoss || 0,
+      expGain,
+      weaponExp,
+      armourExp,
+      longWait,
+    } as const;
+    const panel = snapshotBattleResultPanel(
+      this.game,
+      this.rules,
+      result,
+      focus,
+    );
+    this.observeResult(Object.freeze({ ...result, ...(panel && { panel }) }));
+  }
+
+  focusAttribute(cell: UnitPosition): void {
+    if ((this.game.variables.ev(4087) & 0xff) === 0)
+      this.observeMotion?.({ kind: 'camera', mode: 'attribute', cell });
   }
 
   physicalHitRate(a: UnitView, d: UnitView): number {
@@ -155,6 +214,51 @@ export class BattleActions {
     mode: PhysicalStrikeMode = 0,
   ): PhysicalDamage {
     return this.#physicalDamage(a, d, mode, true);
+  }
+
+  /** The training dialog applies damage without the battlefield's on-hit,
+   * retreat, counter, or equipment progression routines.
+   */
+  trainingExchange(
+    a: UnitView,
+    d: UnitView,
+    onStrike: (strike: PhysicalExchangeStrike) => void,
+  ): void {
+    const { memory } = this.game;
+    memory.w8(COMBAT, a.slot);
+    memory.w8(COMBAT + 1, d.slot);
+    this.movement.face(a, d.position);
+    for (const mode of [0, 2] as const) {
+      if (d.hp > 0) {
+        const result = this.#physicalDamage(a, d, mode, false);
+        const rate = this.#criticalRate(a, d);
+        let damage = result.damage;
+        if (rate) {
+          damage =
+            this.#query(d, 0x30, 0x41, 1, 1) &&
+            !this.#query(a, 0x70, 0x34, 1, 1)
+              ? 0
+              : damage + percent(rate >> 1, damage);
+        }
+        if (mode === 2 && this.#query(d, 0x31, 0x41, 1, 1)) damage = 0;
+        damage = Math.min(damage, d.hp);
+        d.hp -= damage;
+        onStrike({
+          ...result,
+          damage,
+          critical: rate !== 0,
+          attacker: a.slot,
+          target: d.slot,
+          mode,
+          mpDamage: 0,
+          spGain: 0,
+        });
+      }
+      // Godot performs the double roll after the second strike as well.
+      const again =
+        (mode === 0 && this.#query(a, 0x35, 0x42)) || this.#rollDouble(a, d);
+      if (!again || a.statusTurns(2)) break;
+    }
   }
 
   /** Resolve and apply one primary strike. */
@@ -212,6 +316,10 @@ export class BattleActions {
   }
 
   siegeHelpers(a: UnitView, d: UnitView): UnitView[] {
+    return this.#findSiegeHelpers(a, d, false);
+  }
+
+  #findSiegeHelpers(a: UnitView, d: UnitView, player: boolean): UnitView[] {
     const { memory, variables } = this.game;
     const { map } = this.movement;
     const { x, y } = d.position;
@@ -229,6 +337,15 @@ export class BattleActions {
         (helper.ai !== 7 && person.sp >= minimumSp)
       )
         continue;
+      if (player) {
+        if (
+          this.movement
+            .attackRange(helper)
+            .some((cell) => cell.x === x && cell.y === y)
+        )
+          helpers.push(helper);
+        continue;
+      }
       let shape = 0xff;
       for (const code of this.movement.attackCodes(helper)) {
         if (code > 32) continue;
@@ -242,6 +359,24 @@ export class BattleActions {
       if (shape === 2 || shape === index >> 2) helpers.push(helper);
     }
     return helpers;
+  }
+
+  siegeTargets(a: UnitView): UnitView[] {
+    return this.attackCandidates(a).filter(
+      (target) => this.#findSiegeHelpers(a, target, true).length > 0,
+    );
+  }
+
+  playerSiege(a: UnitView, cell: UnitPosition): boolean {
+    const target = this.attackCandidates(a).find(
+      ({ position }) => position.x === cell.x && position.y === cell.y,
+    );
+    if (!target) return false;
+    const helpers = this.#findSiegeHelpers(a, target, true);
+    if (!helpers.length) return false;
+    this.game.memory.w8(0x501bf9, 6);
+    this.#siege(a, target, helpers);
+    return true;
   }
 
   aiSiege(
@@ -258,6 +393,14 @@ export class BattleActions {
       return;
     const helpers = this.siegeHelpers(a, d);
     if (!helpers.length) return;
+    return this.#siege(a, d, helpers);
+  }
+
+  #siege(
+    a: UnitView,
+    d: UnitView,
+    helpers: readonly UnitView[],
+  ): readonly PhysicalExchangeStrike[] {
     const { memory } = this.game;
     const strikes: PhysicalExchangeStrike[] = [];
     memory.fill(SIEGE_LIST, 8, 0xff);
@@ -320,10 +463,7 @@ export class BattleActions {
     const { memory } = this.game;
     const skill = memory.r8(ATTACK_MODE + 1);
     this.movement.face(a, d.position);
-    if (skill >= 1 && skill <= 6) {
-      const stat = skill - 1;
-      a.setBuff(stat, a.buff(stat) < 3 ? 3 : 6);
-    } else if (skill === 7) strategies.applySpecialBuff(a);
+    this.#prepareSkill(a, skill, strategies);
     const strikes: PhysicalExchangeStrike[] = [];
     this.#exchange(a, d, strikes);
     const last = this.#followUp(a, d, strikes);
@@ -334,6 +474,147 @@ export class BattleActions {
     a.flags |= 6;
     memory.w8(0x501bf9, 5);
     return strikes;
+  }
+
+  playerSpecialAttack(
+    a: UnitView,
+    d: UnitView,
+    strategies: BattleStrategies,
+  ): void {
+    const skill = this.#skill();
+    this.game.memory.w8(0x501bf9, 5);
+    this.#prepareSkill(a, skill, strategies);
+    this.attack(a, d, false);
+    spendBattleSkill(this.game, a, this.rules.skills?.[skill]);
+    a.flags |= 6;
+  }
+
+  #prepareSkill(
+    a: UnitView,
+    skill: number,
+    strategies: BattleStrategies,
+  ): void {
+    const text = this.rules.skills?.[skill]?.name;
+    if (text)
+      this.observeMotion?.({
+        kind: 'skill-message',
+        slot: a.slot,
+        message: { text, style: 2 },
+      });
+    if (skill >= 1 && skill <= 6) {
+      const stat = skill - 1;
+      a.setBuff(stat, a.buff(stat) < 3 ? 3 : 6);
+    } else if (skill === 7) strategies.applySpecialBuff(a);
+  }
+
+  canExchange(unit: UnitView): boolean {
+    const { memory, variables } = this.game;
+    const code = variables.ev(4052) & 0xff;
+    if ((code === 0 && unit.kind !== 0) || memory.r8(EXCHANGE_LOCK + unit.slot))
+      return false;
+    const { x, y } = unit.position;
+    let count = 0;
+    for (let dy = -1; dy <= 1; ++dy) {
+      for (let dx = -1; dx <= 1; ++dx) {
+        const slot = this.movement.map.slotAt({ x: x + dx, y: y + dy });
+        if (slot === EMPTY_MAP_CELL) continue;
+        const other = this.game.unit(slot);
+        if (!other.onMap) continue;
+        let kind = other.kind > 6 ? 0 : other.kind;
+        if (kind === 2 && slot < 60) kind = Number(slot >= 20);
+        const matches =
+          code < 4
+            ? kind === code
+            : code === 4
+              ? kind < 2
+              : code === 5
+                ? kind === 2 || kind === 3
+                : code === 6;
+        if (matches && ++count >= 2) return true;
+      }
+    }
+    return false;
+  }
+
+  exchangeTargets(unit: UnitView, equipment: number): UnitPosition[] {
+    if (!this.canExchange(unit)) return [];
+    return rangeCells(
+      this.game.memory,
+      this.movement.map,
+      [1],
+      unit.position,
+    ).filter((cell) => this.#exchangeTarget(unit, equipment, cell));
+  }
+
+  exchangeEquipment(
+    unit: UnitView,
+    equipment: number,
+    cell: UnitPosition,
+  ): boolean {
+    if (
+      !this.exchangeTargets(unit, equipment).some(
+        ({ x, y }) => x === cell.x && y === cell.y,
+      )
+    )
+      return false;
+    const { memory } = this.game;
+    const target = this.game.unit(this.movement.map.slotAt(cell));
+    const own = this.game.person(unit.personId).address + 0x2e + 3 * equipment;
+    const other =
+      this.game.person(target.personId).address + 0x2e + 3 * equipment;
+    memory.w8(STRATEGY_ITEM, 3);
+    try {
+      const length = equipment === 2 ? 1 : 3;
+      const before = memory.slice(own, length);
+      memory.write(own, memory.slice(other, length));
+      memory.write(other, before);
+      if (memory.r8(own) === 0xff && equipment < 2) memory.w16(own + 1, 0xffff);
+      unit.flags |= 6;
+      memory.w8(0x501bf9, 7);
+    } finally {
+      memory.w8(STRATEGY_ITEM, 0);
+    }
+    return true;
+  }
+
+  #exchangeTarget(unit: UnitView, slot: number, cell: UnitPosition): boolean {
+    if (!Number.isInteger(slot) || slot < 0 || slot >= 3) return false;
+    const { memory, variables } = this.game;
+    const targetSlot = this.movement.map.slotAt(cell);
+    if (
+      targetSlot === EMPTY_MAP_CELL ||
+      targetSlot === unit.slot ||
+      memory.r8(EXCHANGE_LOCK + targetSlot)
+    )
+      return false;
+    const target = this.game.unit(targetSlot);
+    if (
+      !target.onMap ||
+      target.side !== unit.side ||
+      ((variables.ev(4052) & 0xff) !== 4 && target.kind !== 0)
+    )
+      return false;
+    const own = this.game.person(unit.personId);
+    const other = this.game.person(target.personId);
+    const item = own.rawEquipment(slot);
+    const theirs = other.rawEquipment(slot);
+    return (
+      !!item &&
+      this.#canEquip(other, item.id) &&
+      (!theirs || this.#canEquip(own, theirs.id))
+    );
+  }
+
+  #canEquip(person: PersonView, id: number): boolean {
+    const item = this.rules.items.get(id);
+    return (
+      !!item &&
+      canEquip(
+        item,
+        person.classId,
+        this.rules.classes.get(person.classId)?.equip_raw,
+      )
+    );
   }
 
   /** Resolve retreat and ailment recovery before the next battle action. */
@@ -351,11 +632,35 @@ export class BattleActions {
       for (let stat = 0; stat < 6; ++stat)
         if (unit.buff(stat) < 3) unit.setBuff(stat, 3);
     }
-    this.movement.map.rebuildOccupancy();
   }
 
-  retreat(unit: UnitView, silent: boolean): void {
+  retreat(unit: UnitView, silent: boolean, animated = false): void {
     if (!unit.onMap) return;
+    const speaker = unit.personId;
+    if (
+      !silent &&
+      unit.kind === 0 &&
+      unit.byte(0x1f) &&
+      speaker >= 0 &&
+      speaker < 49
+    ) {
+      const text = this.rules.texts?.[RETREAT_LINE_TEXT + speaker];
+      if (text)
+        this.observeMotion?.({
+          kind: 'retreat-dialogue',
+          slot: unit.slot,
+          speaker,
+          cell: unit.position,
+          text,
+          focus: (this.game.variables.ev(4087) & 0xff) === 0,
+        });
+    }
+    this.observeMotion?.({
+      kind: 'retreat',
+      unit: { slot: unit.slot, cell: unit.position, facing: unit.facing },
+      silent,
+      ...(!silent && (animated || speaker === 0) && { focus: true }),
+    });
     unit.state = 3;
     unit.status = 0;
     if (!silent && unit.personId >= 0 && this.game.isMember(unit.personId)) {
@@ -370,6 +675,9 @@ export class BattleActions {
       other.target = 0xff;
       other.ai = 1;
     }
+    this.observeResult?.(
+      Object.freeze({ kind: 'remove-unit', slot: unit.slot, silent }),
+    );
   }
 
   attackCandidates(attacker: UnitView, origin = attacker.position): UnitView[] {
@@ -448,11 +756,12 @@ export class BattleActions {
     primary: boolean,
   ): PhysicalStrike {
     const { memory } = this.game;
+    let attributeFocus: UnitPosition | undefined;
     if (memory.r8(ITEM_MODE) === 0) {
       if (damage || mpDamage) {
         const victim =
           !this.#skill() && this.#query(d, 0x12, 0x2a, 1, 1) ? a : d;
-        this.#attackStatuses(a, victim);
+        if (this.#attackStatuses(a, victim)) attributeFocus = victim.position;
       } else {
         const smash = this.#query(a, 0x72, 0x4a);
         if (smash) this.#smash(d, a, 8, smash);
@@ -463,6 +772,31 @@ export class BattleActions {
     const spGain = this.gainSp(d, damage);
     if (primary)
       memory.w32(PRIMARY_DAMAGE, memory.r32(PRIMARY_DAMAGE) + damage);
+    if (this.observeMotion && !memory.r8(0x501a75)) {
+      const family = battleFamily(this.game.person(a.personId).classId);
+      this.observeMotion({
+        kind: 'strike',
+        attacker: { slot: a.slot, cell: a.position, facing: a.facing },
+        target: { slot: d.slot, cell: d.position, facing: d.facing },
+        primary,
+        damage,
+        mpDamage,
+        critical,
+        defeated: d.hp <= damage,
+        soundKind: family < 40 ? memory.r8(0x4d2110 + family) : 0,
+        bow: family < 40 && memory.r8(0x4d2160 + family) !== 0,
+      });
+    }
+    if (attributeFocus) this.focusAttribute(attributeFocus);
+    this.reportResult(
+      d.slot,
+      spGain,
+      damage,
+      mpDamage,
+      0,
+      0,
+      memory.r8(ITEM_MODE) === 0 ? (armourExp ?? 0) : 0,
+    );
     d.hp -= damage;
     d.mp = (d.mp & 0xffff) - mpDamage;
     this.progression.gainEquipmentExp(d, 1, armourExp ?? 0);
@@ -555,7 +889,7 @@ export class BattleActions {
     strikes: PhysicalExchangeStrike[],
   ): void {
     const { attacker } = combat;
-    if (!attacker.active || !target.active) return;
+    // Pursuit runs before defeated units are removed, even after a lethal hit.
     const spell = (this.#query(attacker, 0x5d, 0x77) & 0xff) - 1;
     if (spell < 0) return;
     if (
@@ -595,13 +929,18 @@ export class BattleActions {
     if (!this.#query(attacker, 0x6e, 0x7d))
       this.#transferDamage(combat, pending);
     memory.w8(COMBAT + 1, targets[0].slot);
+    if ((this.game.variables.ev(4087) & 0xff) === 0)
+      this.observeMotion?.({
+        kind: 'camera',
+        cell: attacker.position,
+        mode: 'ensure-visible',
+      });
     if (
       combat.critical &&
-      memory.r8(0x501a76) === 0 &&
-      this.rolls.chance(25, 'physical-critical-line') &&
-      !PERSONAL_CRITICAL_LINES.includes(attacker.personId)
+      memory.r8(NO_CRIT_LINE) === 0 &&
+      this.rolls.chance(25, 'physical-critical-line')
     )
-      this.game.random.draw(3, 'physical-critical-line-variant');
+      this.#criticalDialogue(attacker);
     let pushedPrimary = false;
     for (const [index, strike] of pending.entries()) {
       const { target } = strike;
@@ -644,6 +983,27 @@ export class BattleActions {
     );
   }
 
+  #criticalDialogue(attacker: UnitView): void {
+    const speaker = attacker.personId;
+    const personal = PERSONAL_CRITICAL_LINES.indexOf(speaker);
+    const index =
+      personal >= 0
+        ? personal
+        : PERSONAL_CRITICAL_LINES.length +
+          this.game.person(speaker).voice * 3 +
+          this.game.random.draw(3, 'physical-critical-line-variant');
+    const text = this.rules.texts?.[CRITICAL_LINE_TEXT + index];
+    if (!text || !attacker.onMap) return;
+    this.observeMotion?.({
+      kind: 'critical-dialogue',
+      slot: attacker.slot,
+      speaker,
+      cell: attacker.position,
+      text,
+      focus: (this.game.variables.ev(4087) & 0xff) === 0,
+    });
+  }
+
   #again(combat: Exchange): boolean {
     const { memory } = this.game;
     const {
@@ -655,6 +1015,10 @@ export class BattleActions {
     const strikes = memory.r8(STRIKES);
     if (this.#query(a, 0x35, 0x42) && strikes === 0) return true;
     if (memory.r32(COUNTER_DEPTH) || strikes >= 2) return false;
+    return this.#rollDouble(a, d);
+  }
+
+  #rollDouble(a: UnitView, d: UnitView): boolean {
     const [attack, defense] = this.stats.pair(a, 3, d, 3);
     const rate = this.#query(a, 0x34, 0x42, 1, 1)
       ? 100
@@ -751,7 +1115,7 @@ export class BattleActions {
       cells.map((position) => this.movement.map.slotAt(position)),
     );
     slots.delete(EMPTY_MAP_CELL);
-    const targets = [...slots]
+    const targets = Array.from(slots)
       .map((slot) => this.game.unit(slot))
       .filter((unit) => unit.active);
     if (!targets.length) return false;
@@ -814,7 +1178,9 @@ export class BattleActions {
   }: Exchange): void {
     const { memory } = this.game;
     const primaryDamage = memory.r32(PRIMARY_DAMAGE);
-    if (memory.r8(ITEM_MODE) !== 2) {
+    const thrown = memory.r8(ITEM_MODE) === 2;
+    let hp = a.hp;
+    if (!thrown) {
       const reflected = lastStrike.reduce(
         (total, strike, index) =>
           total +
@@ -826,13 +1192,24 @@ export class BattleActions {
       const hpAfterReflection =
         a.hp - Math.min(Math.max(a.hp - 1, 0), reflected);
       const drain = this.#forced(0x14) || this.#query(a, 0x14, 0x65);
-      a.hp = drain
+      hp = drain
         ? Math.min(
             this.#maximum(a, 5),
             hpAfterReflection +
               percent(Math.min(drain & 0xff, 100), primaryDamage),
           )
         : hpAfterReflection;
+    }
+    this.reportResult(
+      a.slot,
+      0x100,
+      a.hp - hp,
+      0,
+      a.slot < 16 ? exp : 0,
+      weaponExp,
+    );
+    if (!thrown) {
+      a.hp = hp;
       if (this.#query(a, 0x15, 0x5b, 1, 1))
         this.game.gold =
           targets[0].kind < 2
@@ -1018,8 +1395,15 @@ export class BattleActions {
     if (!this.#forced(0x16) && !this.#query(a, 0x61, 0x35, 1, 1)) return false;
     const cell = this.#pushCell(d, a.position);
     if (!cell) return false;
+    const from = d.position;
     d.position = cell;
     this.movement.face(d, a.position);
+    this.observeMotion?.({
+      kind: 'walk',
+      slot: d.slot,
+      from,
+      path: [{ cell, facing: d.facing }],
+    });
     return true;
   }
 
@@ -1184,9 +1568,13 @@ export class BattleActions {
     return [Math.min(damage, target.hp), loss];
   }
 
-  #attackStatuses(a: UnitView, victim: UnitView): void {
-    const lower = (stat: number) =>
+  #attackStatuses(a: UnitView, victim: UnitView): boolean {
+    // The attribute animation focuses the unit even when its buff stays at zero.
+    let loweredBuff = false;
+    const lower = (stat: number) => {
+      loweredBuff = true;
       victim.setBuff(stat, victim.buff(stat) < 4 ? 0 : 3);
+    };
     for (const [stat, effect] of DEBUFF_EFFECTS.entries())
       if (this.#forced(8 + stat) || this.#query(a, 6 + stat, effect, 1, 1))
         lower(stat);
@@ -1220,6 +1608,7 @@ export class BattleActions {
         if (this.rolls.chance(level * scale + base, 'physical-random-status'))
           this.inflict(victim, mask);
     }
+    return loweredBuff;
   }
 
   #smash(
@@ -1234,7 +1623,9 @@ export class BattleActions {
     }
     if (victim.hp > 0) {
       this.inflict(victim, mask);
-      victim.hp -= percent(Math.min(value & 0xff, 100), victim.hp);
+      const damage = percent(Math.min(value & 0xff, 100), victim.hp);
+      this.reportResult(victim.slot, 0, damage);
+      victim.hp -= damage;
     }
   }
 
@@ -1276,8 +1667,8 @@ export class BattleActions {
     return damage + percent(rate, this.#maximum(d, 5));
   }
 
-  strategyCriticalRate(a: UnitView, d: UnitView, terrain = true): number {
-    const [attack, defense] = this.stats.pair(a, 4, d, 4, terrain);
+  strategyCriticalRate(a: UnitView, d: UnitView): number {
+    const [attack, defense] = this.stats.pair(a, 4, d, 4);
     return (
       criticalCurve(defense, attack) +
       (this.#query(a, 0x33, 0x31, 3) & 2 ? 100 : 0)

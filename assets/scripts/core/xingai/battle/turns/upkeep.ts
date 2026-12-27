@@ -7,6 +7,7 @@ import type { BattleMovement } from '../map/movement';
 import { shapeCells } from '../map/range';
 import type { BattleActions } from '../rules/actions';
 import { CombatRolls } from '../rules/combat-rolls';
+import type { BattleStrategies } from '../rules/strategies';
 
 export function terrainRecovery(terrain: number): number {
   if (terrain === 18) return 25;
@@ -18,12 +19,19 @@ export function refreshBattleVisibility(
   game: CampaignState,
   movement: BattleMovement,
 ): void {
+  if (game.memory.r8(0x501bd2) < 2) return;
+  game.memory.write(0x4934b0, battleVisibility(game, movement));
+}
+
+export function battleVisibility(
+  game: CampaignState,
+  movement: BattleMovement,
+): Uint8Array {
   const { memory } = game;
-  if (memory.r8(0x501bd2) < 2) return;
   const { map, effects } = movement;
-  const visibility = 0x4934b0;
-  for (let index = 0; index < map.width * map.height; ++index)
-    memory.w8(visibility + index, memory.r8(visibility + index) & 0xc);
+  const visibility = memory
+    .slice(0x4934b0, map.width * map.height)
+    .map((value) => value & 0xc);
   for (let slot = 0; slot < UNIT_COUNT; ++slot) {
     const unit = game.unit(slot);
     if (!unit.onMap || unit.personId < 0) continue;
@@ -36,10 +44,10 @@ export function refreshBattleVisibility(
       ...shapeCells(memory, map, entry, unit.position),
     ]) {
       if (!map.inBounds(cell)) continue;
-      const address = visibility + cell.x + cell.y * map.width;
-      memory.w8(address, memory.r8(address) | group);
+      visibility[cell.x + cell.y * map.width] |= group;
     }
   }
+  return visibility;
 }
 
 export class BattlePhaseUpkeep {
@@ -50,6 +58,7 @@ export class BattlePhaseUpkeep {
     private readonly rules: DeploymentRules,
     private readonly movement: BattleMovement,
     private readonly actions: BattleActions,
+    private readonly strategies: BattleStrategies,
   ) {
     this.rolls = new CombatRolls(game);
   }
@@ -70,7 +79,8 @@ export class BattlePhaseUpkeep {
     }
     if (side === 0) memory.fill(0x508a00 + 60, UNIT_COUNT - 60, 0);
     else memory.fill(0x508a00, 60, 0);
-    for (const unit of units) if (unit.statusTurns(3)) this.poison(unit, 20);
+    for (const unit of units)
+      if (unit.statusTurns(3)) this.poison(unit, 20, true);
     for (const unit of units) this.regenerate(unit);
   }
 
@@ -132,7 +142,7 @@ export class BattlePhaseUpkeep {
     const { effects } = this.movement;
     if (
       effects
-        .neighbours(unit)
+        .neighbours(unit, true)
         .some(
           (other) =>
             other.onMap &&
@@ -203,54 +213,30 @@ export class BattlePhaseUpkeep {
     );
   }
 
-  private poison(unit: UnitView, percent: number): void {
+  private poison(unit: UnitView, percent: number, showResult = false): void {
     const damage = Math.max(
       Math.trunc((this.maximum(unit, 5) * percent) / 100),
       1,
     );
-    unit.hp = Math.max(unit.hp - damage, 1);
-  }
-
-  private auras(unit: UnitView): void {
-    const { effects } = this.movement;
-    let buffs = 0;
-    for (let index = 0; index < 6; ++index)
-      buffs |= effects.query(unit, 0x97 + index, 0x7f, 3, 0);
-    const auras = [0x52, 0x53, 0, 0].map(
-      (effect, index) => effects.query(unit, 0x65 + index, effect, 0, 0) & 0xff,
-    );
-    for (const other of effects.neighbours(unit)) {
-      if (!other.onMap || other.personId < 0 || other.slot === unit.slot)
-        continue;
-      if (other.side !== unit.side) {
-        if (auras[3]) this.poison(other, auras[3]);
-        continue;
-      }
-      for (let stat = 0; stat < 6; ++stat)
-        if (buffs & (1 << stat)) other.setBuff(stat, 6);
-      if (auras[0])
-        other.hp = Math.min(
-          this.maximum(other, 5),
-          other.hp + Math.trunc((this.maximum(other, 5) * auras[0]) / 100),
-        );
-      if (auras[1]) {
-        const max = this.maximum(other, 6);
-        const mp =
-          auras[1] > 100
-            ? Math.trunc((this.game.person(unit.personId).level + 10) / 10)
-            : Math.trunc((max * auras[1]) / 100);
-        other.mp = Math.min(max, other.mp + mp);
-      }
-      if (auras[2]) {
-        const person = this.game.person(other.personId);
-        person.sp = Math.min(255, person.sp + auras[2]);
-      }
-    }
+    const remaining = Math.max(unit.hp - damage, 1);
+    if (showResult)
+      this.actions.reportResult(
+        unit.slot,
+        0,
+        unit.hp - remaining,
+        0,
+        0,
+        0,
+        0,
+        true,
+        true,
+      );
+    unit.hp = remaining;
   }
 
   private regenerate(unit: UnitView): void {
     const { effects } = this.movement;
-    this.auras(unit);
+    this.strategies.turnAuras(unit);
     for (let index = 0; index < 7; ++index) {
       const stats = effects.query(unit, 0x90 + index, 0x66, 3, 0) & 0xff;
       if (stats === 0x3f) {
@@ -258,9 +244,13 @@ export class BattlePhaseUpkeep {
           for (let stat = 0; stat < 6; ++stat) unit.setBuff(stat, 6);
         break;
       }
-      for (let stat = 0; stat < 6; ++stat)
-        if (stats & (1 << stat) && unit.buff(stat) < 4)
-          unit.setBuff(stat, unit.buff(stat) < 3 ? 3 : 6);
+      for (let stat = 0; stat < 6; ++stat) {
+        const level = unit.buff(stat);
+        if (stats & (1 << stat) && level < 4) {
+          this.actions.focusAttribute(unit.position);
+          unit.setBuff(stat, level < 3 ? 3 : 6);
+        }
+      }
     }
     const maxHp = this.maximum(unit, 5);
     const terrain = terrainRecovery(this.movement.terrainAt(unit.position));
@@ -275,19 +265,40 @@ export class BattlePhaseUpkeep {
       hp >>= 1;
       mp >>= 1;
     }
-    unit.hp += hp > 0 ? Math.min(hp, maxHp - unit.hp) : hp;
-    unit.mp += mp > 0 ? Math.min(mp, this.maximum(unit, 6) - unit.mp) : mp;
+    if (hp > 0) hp = Math.min(hp, maxHp - unit.hp);
+    if (mp > 0) mp = Math.min(mp, this.maximum(unit, 6) - unit.mp);
     const person = this.game.person(unit.personId);
     const sp = effects.query(unit, 0x69, 0, 0, 0);
-    if (sp) person.sp = Math.min(255, person.sp + sp);
-    if (unit.kind !== 0) return;
+    const spGain = Math.min(255 - person.sp, sp);
+    if (sp) person.sp += spGain;
     const { progression } = this.actions;
-    const bonus = 100 + progression.equipmentExpBonus(person);
-    const gains = [0x1d, 0x73, 0x73].map((effect, index) =>
-      Math.trunc((effects.query(unit, 3 + index, effect, 0, 0) * bonus) / 100),
-    );
-    progression.gainExp(unit, gains[0]);
-    progression.gainEquipmentExp(unit, 0, gains[1]);
-    progression.gainEquipmentExp(unit, 1, gains[2]);
+    const bonus =
+      unit.kind === 0 ? 100 + progression.equipmentExpBonus(person) : 0;
+    const [exp, weapon, armour] =
+      unit.kind === 0
+        ? [0x1d, 0x73, 0x73].map((effect, index) =>
+            Math.trunc(
+              (effects.query(unit, 3 + index, effect, 0, 0) * bonus) / 100,
+            ),
+          )
+        : [0, 0, 0];
+    if (Math.max(hp, mp, spGain, exp, weapon, armour) > 0)
+      this.actions.reportResult(
+        unit.slot,
+        spGain || 0x100,
+        -hp,
+        -mp,
+        exp,
+        weapon,
+        armour,
+        true,
+        true,
+      );
+    unit.hp += hp;
+    unit.mp += mp;
+    if (unit.kind !== 0) return;
+    progression.gainExp(unit, exp);
+    progression.gainEquipmentExp(unit, 0, weapon);
+    progression.gainEquipmentExp(unit, 1, armour);
   }
 }

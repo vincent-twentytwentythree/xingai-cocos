@@ -132,7 +132,7 @@ export class AiStrategyScorer {
     const slots = new Set<number>();
     for (const cell of cells) slots.add(this.movement.map.slotAt(cell));
     slots.delete(EMPTY_MAP_CELL);
-    return [...slots]
+    return Array.from(slots)
       .map((slot) => this.context.state.unit(slot))
       .filter(
         (unit) =>
@@ -165,7 +165,7 @@ export class AiStrategyScorer {
     const key = target.slot * 256 + id;
     let rate = this.hitRates.get(key);
     if (rate === undefined) {
-      rate = this.strategies.hitRate(this.caster, target, id, false);
+      rate = this.strategies.hitRate(this.caster, target, id);
       this.hitRates.set(key, rate);
     }
     return rate;

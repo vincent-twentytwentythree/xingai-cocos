@@ -5,6 +5,12 @@ export interface TextGlyph {
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
+export const gbkColumns = (text: string): number =>
+  Array.from(text).reduce(
+    (length, glyph) => length + (glyph.charCodeAt(0) < 0x80 ? 1 : 2),
+    0,
+  );
+
 export function coloredText(source: string): TextGlyph[] {
   const glyphs: TextGlyph[] = [];
   const text = source.replace(/\r/g, '');
@@ -48,7 +54,7 @@ export function textPages(
       if (index !== glyphs.length - 1) nextLine();
       continue;
     }
-    const weight = /^[\u0020-\u007e]$/.test(glyph.text) ? 1 : 2;
+    const weight = gbkColumns(glyph.text);
     if (columns > 0 && width > 0 && width + weight > columns) nextLine();
     pages.at(-1)!.push(glyph);
     width += weight;
@@ -59,12 +65,15 @@ export function textPages(
 export class TextPages {
   private index = 0;
   private shown = 0;
+  private finalTick = false;
 
   constructor(
     private readonly pages: readonly (readonly TextGlyph[])[],
     instant: boolean,
+    private readonly manualAdvance = false,
+    private readonly showFirstGlyphImmediately = false,
   ) {
-    if (instant) this.reveal();
+    this.startPage(instant);
   }
 
   get visible() {
@@ -72,7 +81,7 @@ export class TextPages {
   }
 
   get ready() {
-    return this.shown >= this.page.length;
+    return this.shown >= this.page.length && !this.finalTick;
   }
 
   private get page() {
@@ -80,11 +89,30 @@ export class TextPages {
   }
 
   public tick() {
-    if (!this.ready) this.shown++;
+    if (this.shown < this.page.length) {
+      this.shown++;
+      this.finalTick =
+        this.showFirstGlyphImmediately && this.shown === this.page.length;
+    } else this.finalTick = false;
   }
 
   public reveal() {
     this.shown = this.page.length;
+    this.finalTick = false;
+  }
+
+  public canAutoAdvance(
+    skipHeld: boolean,
+    clickMode: boolean,
+    elapsed: number,
+    speed: number,
+  ): boolean {
+    return (
+      this.ready &&
+      !this.manualAdvance &&
+      (skipHeld ||
+        (!clickMode && elapsed >= ([1500, 1000, 2000][speed] ?? 1500)))
+    );
   }
 
   public confirm(instant: boolean): boolean {
@@ -92,9 +120,15 @@ export class TextPages {
     else if (this.index + 1 === this.pages.length) return true;
     else {
       this.index++;
-      this.shown = 0;
-      if (instant) this.reveal();
+      this.startPage(instant);
     }
     return false;
+  }
+
+  private startPage(instant: boolean) {
+    this.shown = 0;
+    this.finalTick = false;
+    if (instant) this.reveal();
+    else if (this.showFirstGlyphImmediately) this.tick();
   }
 }

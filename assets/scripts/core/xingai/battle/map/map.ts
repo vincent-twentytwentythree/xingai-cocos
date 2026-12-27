@@ -1,4 +1,4 @@
-import { MAP_BUFFER } from '../../state/memory/layout';
+import { MAP_BUFFER, PAGE_SIZE, PERSON_COUNT } from '../../state/memory/layout';
 import type { XingaiMemory } from '../../state/memory/memory';
 import {
   MAP_DIMENSIONS,
@@ -157,6 +157,12 @@ export class BattleMap {
     this.memory.w32(TERRAIN_ORDER, 1);
   }
 
+  clearObstacleOrder(): void {
+    // Undo can shrink the list without freeing its earlier pages.
+    let address = TERRAIN_ORDER;
+    while (this.memory.clearSparsePage(address)) address += PAGE_SIZE;
+  }
+
   placeObstacle(cell: UnitPosition, terrain: number, type: number): void {
     const count = this.#obstacleCount();
     const old = this.rawTerrainAt(cell);
@@ -213,6 +219,44 @@ export class BattleMap {
     if (!this.inBounds(cell)) return;
     const marker = this.memory.r16(TERRAIN_MARKS + 2 * this.#index(cell));
     if (marker) return marker - 1;
+  }
+
+  obstacleArtwork() {
+    const patches: { cell: UnitPosition; patch: number }[] = [];
+    const markers = new Map<number, { cell: UnitPosition; marker: number }>();
+    const order = this.memory.r32(TERRAIN_ORDER);
+    for (let i = 0; i < (order ? order - 1 : UNIT_COUNT); ++i) {
+      const address = order
+        ? this.#obstacleAddress(i)
+        : TERRAIN_RECORDS + i * TERRAIN_RECORD_SIZE;
+      const cell = order
+        ? { x: this.memory.r32(address), y: this.memory.r32(address + 4) }
+        : { x: this.memory.r8(address), y: this.memory.r8(address + 1) };
+      if (!this.inBounds(cell)) continue;
+      const type = this.memory.r8(address + (order ? 9 : 4));
+      const patch = obstaclePatch(type);
+      if (patch !== undefined) patches.push({ cell, patch });
+      else if (!order) markers.set(this.#index(cell), { cell, marker: type });
+    }
+    if (order) {
+      const width = this.width;
+      const count = width * this.height;
+      const bytes = this.memory.slice(TERRAIN_MARKS, count * 2);
+      const active = new DataView(
+        bytes.buffer,
+        bytes.byteOffset,
+        bytes.byteLength,
+      );
+      for (let index = 0; index < count; ++index) {
+        const stored = active.getUint16(index * 2, true);
+        if (stored)
+          markers.set(index, {
+            cell: { x: index % width, y: Math.floor(index / width) },
+            marker: stored - 1,
+          });
+      }
+    }
+    return { patches, markers: Array.from(markers.values()) };
   }
 
   #setMarker(cell: UnitPosition, type = -1): void {
@@ -280,6 +324,52 @@ export class BattleMap {
     return this.inBounds(cell)
       ? this.memory.r8(OCCUPANCY_BASE + this.#index(cell))
       : EMPTY_MAP_CELL;
+  }
+
+  matchesCheckpoint(
+    map: Pick<BattleMapDefinition, 'width' | 'height'>,
+  ): boolean {
+    const order = this.memory.r32(TERRAIN_ORDER);
+    const size = map.width * map.height;
+    if (
+      this.width !== map.width ||
+      this.height !== map.height ||
+      order === 0 ||
+      !this.memory.hasSparsePages(TERRAIN_BASE, size) ||
+      !this.memory.hasSparsePages(OCCUPANCY_BASE, size) ||
+      !this.memory.hasSparsePages(
+        TERRAIN_ORDER,
+        TERRAIN_ENTRIES - TERRAIN_ORDER + (order - 1) * TERRAIN_ORDER_SIZE,
+      )
+    )
+      return false;
+
+    const units = Array.from(
+      { length: UNIT_COUNT },
+      (_, slot) => new UnitView(this.memory, slot),
+    );
+    for (let index = 0; index < size; ++index) {
+      const slot = this.memory.r8(OCCUPANCY_BASE + index);
+      if (slot === EMPTY_MAP_CELL) continue;
+      const unit = units[slot];
+      if (
+        !unit?.onMap ||
+        !this.inBounds(unit.position) ||
+        this.#index(unit.position) !== index
+      )
+        return false;
+    }
+    // Traversal can leave an on-map unit's cell empty in the saved grid.
+    for (const unit of units) {
+      if (unit.state !== UNIT_ON_MAP) continue;
+      if (
+        unit.personId < 0 ||
+        unit.personId >= PERSON_COUNT ||
+        !this.inBounds(unit.position)
+      )
+        return false;
+    }
+    return true;
   }
 
   rebuildOccupancy(): void {

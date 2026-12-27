@@ -13,6 +13,8 @@ import { EMPTY_MAP_CELL } from '../map/map';
 import { BattleMovement } from '../map/movement';
 import { areaCells, rangeCells } from '../map/range';
 import { battleFamily, FORCED_MOVE } from '../map/terrain';
+import type { ObserveBattleMotion } from '../turns/motion';
+import type { ObserveBattleResult } from '../results';
 import { BattleActions } from './actions';
 import { CombatRolls, hitCurve } from './combat-rolls';
 import type { BattleItemController } from './items';
@@ -190,6 +192,8 @@ export class BattleStrategies {
     readonly records: readonly StrategyRecord[],
     private readonly movement = new BattleMovement(game, rules),
     private readonly controller: StrategyController = {},
+    private readonly observeMotion?: ObserveBattleMotion,
+    observeResult?: ObserveBattleResult,
   ) {
     this.stats = new BattleStats(game, rules, movement);
     this.rolls = new CombatRolls(game);
@@ -199,6 +203,8 @@ export class BattleStrategies {
       movement,
       {
         itemDuel: controller.itemDuel,
+        canTargetEmpty: (user, id, cell) =>
+          this.targetsFor(user, id, cell).length > 0,
         castItem: (user, strategy, target, value) => {
           const previous = this.#itemValue;
           this.#itemValue = value;
@@ -210,6 +216,8 @@ export class BattleStrategies {
         },
       },
       this,
+      observeMotion,
+      observeResult,
     );
   }
 
@@ -380,8 +388,12 @@ export class BattleStrategies {
       ).some(({ x, y }) => x === center.x && y === center.y)
     )
       return false;
+    // A hypothetical move claims its destination. At the caster's current
+    // position the grid can already belong to another unit.
     const target =
-      center.x === origin.x && center.y === origin.y
+      center.x === origin.x &&
+      center.y === origin.y &&
+      (origin.x !== caster.position.x || origin.y !== caster.position.y)
         ? caster
         : this.#unitAt(center);
     if (pick === 'cell') return !target;
@@ -453,6 +465,7 @@ export class BattleStrategies {
     id: number,
     center: UnitPosition,
     origin = caster.position,
+    primary?: UnitView,
   ): UnitView[] {
     const strategy = this.record(id);
     if (!strategy) return [];
@@ -471,7 +484,7 @@ export class BattleStrategies {
           targets.push(target);
       }
     } else {
-      const primary = this.#unitAt(center);
+      primary ??= this.#unitAt(center);
       if (primary) targets.push(primary);
       const area = [26, 27, 37, 38].includes(dispatch)
         ? 0
@@ -504,9 +517,14 @@ export class BattleStrategies {
   playerTargets(caster: UnitView, id: number): UnitPosition[] {
     const preview = this.preview(caster, id);
     if (!preview || preview.pickerBlock) return [];
-    return preview.cells.filter((cell) =>
-      this.#playerTargetAllowed(caster, id, cell, preview.pick),
-    );
+    // Godot's highlight dictionary keeps the first occurrence of each cell.
+    const seen = new Set<string>();
+    return preview.cells.filter((cell) => {
+      const key = `${cell.x},${cell.y}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return this.#playerTargetAllowed(caster, id, cell, preview.pick);
+    });
   }
 
   playerTargetLegal(caster: UnitView, id: number, cell: UnitPosition): boolean {
@@ -618,12 +636,7 @@ export class BattleStrategies {
   }
 
   /** Raw strategy hit rating used by handlers that perform a chance roll. */
-  hitRate(
-    caster: UnitView,
-    target: UnitView,
-    id: number,
-    terrain = true,
-  ): number {
+  hitRate(caster: UnitView, target: UnitView, id: number): number {
     const strategy = this.record(id);
     if (!strategy) return 0;
     const { memory } = this.game;
@@ -634,8 +647,8 @@ export class BattleStrategies {
     if (strategy.target === 0 && this.#query(target, 0x63, 0x4f, 1, 1))
       return 0;
 
-    const [aSpirit, dSpirit] = this.stats.pair(caster, 2, target, 2, terrain);
-    const [aMorale, dMorale] = this.stats.pair(caster, 4, target, 4, terrain);
+    const [aSpirit, dSpirit] = this.stats.pair(caster, 2, target, 2);
+    const [aMorale, dMorale] = this.stats.pair(caster, 4, target, 4);
     let rate = hitCurve(aSpirit + aMorale, dSpirit + dMorale);
     rate = Math.max(rate - this.#query(target, 0x1d, 0x29), 0);
     rate = Math.min(this.stats.directionBonus(caster, target, rate), 100);
@@ -731,6 +744,7 @@ export class BattleStrategies {
     const strategy = this.record(id);
     if (!strategy) return fail('unknown-strategy');
     if (!this.#supports(id)) return fail('unsupported-handler');
+    this.#initializeContext(caster, id);
     const menu = this.game.memory.r8(0x500fcc)
       ? undefined
       : this.#menuBlock(caster, id);
@@ -738,24 +752,17 @@ export class BattleStrategies {
     const handler = this.extension(id, 'effect_index');
     const { memory, variables } = this.game;
     if (handler >= RESULT_CODES.length) {
-      this.#initializeCast(caster, strategy, handler, preset?.slot ?? 0xff);
+      this.#prepareCast(strategy, handler, preset?.slot ?? 0xff);
       this.#resetCastTotals();
       return fail(menu ?? situation);
     }
     if (menu || situation) return fail(menu ?? situation);
+    this.#prepareCast(strategy, handler, preset?.slot ?? 0xff);
     const pick = this.pickMode(id);
     let primary: UnitView | undefined;
     let targets: UnitView[];
     if (pick === 'none') {
       targets = this.targetsFor(caster, id, caster.position);
-      if (
-        handler === 1 &&
-        !targets.length &&
-        !Array.from({ length: UNIT_COUNT }, (_, slot) =>
-          this.game.unit(slot),
-        ).some((unit) => unit.state === 2 && unit.side !== caster.side)
-      )
-        return fail();
     } else if (pick === 'cell') {
       if (!center) return fail('missing-target');
       if (!this.movement.map.inBounds(center)) return fail('out-of-range');
@@ -778,21 +785,31 @@ export class BattleStrategies {
         primary = preset;
         if (!primary.onMap) return fail('empty');
       } else {
+        primary = this.#unitAt(center);
         if (caster.ai !== 7 && id === 0x21) {
           if (!this.aiCastLegal(caster, id, center))
             return fail('out-of-range');
         } else {
-          const preview = this.preview(caster, id, center);
-          if (preview?.targetBlock && preview.targetBlock !== 'command-target')
-            return fail(preview.targetBlock);
+          const block = this.preview(caster, id, center)?.targetBlock;
+          if (block === 'out-of-range' || block === 'wrong-side') {
+            this.#resetCastTotals();
+            return fail(block);
+          }
         }
-        primary = this.#unitAt(center);
       }
-      targets = this.targetsFor(caster, id, center);
+      targets = this.targetsFor(caster, id, center, caster.position, primary);
       const checked = primary ?? targets[0];
-      if (!checked) return fail('empty');
+      if (!checked) {
+        this.#resetCastTotals();
+        return fail('empty');
+      }
+      // AI scoring uses this slot even when target validation rejects the cast.
+      memory.w8(CONTEXT + 0xc, checked.slot);
       const invalid = this.targetBlock(caster, checked, id);
-      if (invalid) return fail(invalid);
+      if (invalid) {
+        this.#resetCastTotals();
+        return fail(invalid);
+      }
       if (
         !preset &&
         primary &&
@@ -817,27 +834,18 @@ export class BattleStrategies {
           ).some(
             (cell) =>
               cell.x === caster.position.x && cell.y === caster.position.y,
-          )
+          ) &&
+          this.canCast(primary, earlyId)
         ) {
           const reaction = this.castAt(primary, caster, earlyId);
           if (
             reaction.performed &&
             (!caster.hp || caster.statusTurns(2) || !this.canCast(caster, id))
           ) {
-            // The interrupted dispatcher finishes the reaction's shared context again.
-            const latest = [];
-            for (let index = 0; index < 0xfb; ++index) {
-              const slot = memory.r8(CONTEXT + 0xd + index);
-              if (slot === 0xff) break;
-              latest.push({
-                slot,
-                value: memory.r32(CONTEXT + 0x108 + index * 4) | 0,
-                code: memory.r8(CONTEXT + 0x401 + index),
-              });
-            }
-            this.#finishCast(primary, resolved, 0, latest);
-            memory.w8(0x501bf9, 2);
             caster.flags |= 6;
+            // The interrupted dispatcher finishes the reaction's shared context again.
+            this.#finishCast(primary, resolved, 0, this.#contextResults());
+            memory.w8(0x501bf9, 2);
             return {
               performed: true,
               block: 'preempted',
@@ -853,19 +861,43 @@ export class BattleStrategies {
       const invalid = this.targetBlock(caster, caster, id);
       if (invalid) return fail(invalid);
     }
-    if (interactive && center) this.movement.face(caster, center);
-    this.#initializeCast(caster, strategy, handler, preset?.slot ?? 0xff);
+    // The native picker resets its context after checking a chosen unit.
+    // Command restores the preset byte it saved before opening the picker.
+    const pickedUnit =
+      primary &&
+      handler !== 12 &&
+      handler !== 38 &&
+      (variables.ev(4087) & 0xff) !== 1;
+    this.#initializeContext(caster, id);
+    this.#prepareCast(
+      strategy,
+      handler,
+      preset?.slot ?? (pickedUnit ? 0 : 0xff),
+    );
+    if (
+      handler === 1 &&
+      !targets.length &&
+      !Array.from({ length: UNIT_COUNT }, (_, slot) =>
+        this.game.unit(slot),
+      ).some((unit) => unit.state === 2 && unit.side !== caster.side)
+    ) {
+      this.#strategyIntro(caster, strategy.name, caster.position);
+      return fail();
+    }
     if (handler === 24)
       memory.w32(CONTEXT + 0x10c, Math.min(caster.hp - 1, 50));
     const passes: StrategyTargetResult[] = [];
     let total = 0;
     let latest: StrategyTargetResult[] = [];
+    let finishingCaster = caster;
+    let finishingStrategy: StrategyRecord | undefined = strategy;
     if ([31, 34, 35, 36, 38].includes(handler)) {
       const performed =
         handler === 36
           ? this.#summon(caster, strategy)
           : yield* this.#controllerCast(
               caster,
+              strategy,
               handler,
               interactive,
               primary ?? targets[0],
@@ -875,7 +907,12 @@ export class BattleStrategies {
         return fail(handler === 38 ? 'command-target' : undefined);
       }
       const current = memory.r8(CONTEXT + 0xc);
-      if (handler !== 34)
+      if (handler === 34) {
+        // Combo attacks can leave a nested strategy in the shared context.
+        finishingCaster = this.game.unit(memory.r8(CONTEXT + 1));
+        finishingStrategy = this.record(memory.r8(CONTEXT));
+        latest = this.#contextResults();
+      } else {
         this.#castReward(
           caster,
           strategy,
@@ -883,21 +920,29 @@ export class BattleStrategies {
           0,
           handler === 38 ? 0 : undefined,
         );
-      const slot = memory.r8(CONTEXT + 0xd);
-      if (slot !== EMPTY_MAP_CELL)
-        latest = [
-          {
-            slot,
-            code: memory.r8(CONTEXT + 0x401),
-            value: memory.r32(CONTEXT + 0x108) | 0,
-          },
-        ];
+        const slot = memory.r8(CONTEXT + 0xd);
+        if (slot !== EMPTY_MAP_CELL)
+          latest = [
+            {
+              slot,
+              code: memory.r8(CONTEXT + 0x401),
+              value: memory.r32(CONTEXT + 0x108) | 0,
+            },
+          ];
+      }
     } else if (handler === 27 && center) {
+      this.movement.face(caster, center);
+      this.#strategyName(caster, strategy.name);
       this.#placeObject(caster, strategy, center);
       memory.w8(CONTEXT + 0xc, caster.slot);
       memory.w8(CONTEXT + 0xd, caster.slot);
       this.#castReward(caster, strategy, caster, 0);
     } else if (handler === 22) {
+      if (memory.r8(0x501a75) === 0) {
+        if (memory.r8(0x500e9b) !== 1)
+          this.#strategyIntro(caster, strategy.name);
+        this.#writeAnimationContext(caster.position);
+      }
       this.#changeWeather(id);
       this.#castReward(
         caster,
@@ -907,6 +952,8 @@ export class BattleStrategies {
       );
     } else if (handler === 37) {
       const target = targets[0];
+      this.movement.face(caster, target.position);
+      this.#strategyIntro(caster, strategy.name, target.position);
       const position = caster.position;
       caster.position = target.position;
       target.position = position;
@@ -976,8 +1023,16 @@ export class BattleStrategies {
         memory.w8(REPEAT, 1);
       }
     }
+    if ([22, 27, 31, 34, 35, 36, 37, 38].includes(handler))
+      this.presentCast(caster, strategy, handler, latest, center);
     let cost = 0;
-    if (caster.onMap) cost = this.#finishCast(caster, strategy, total, latest);
+    if (finishingCaster.onMap && finishingStrategy)
+      cost = this.#finishCast(
+        finishingCaster,
+        finishingStrategy,
+        total,
+        latest,
+      );
     else {
       memory.w32(CONTEXT + 0x550, 1);
       this.#resetCastTotals();
@@ -989,8 +1044,24 @@ export class BattleStrategies {
     return { performed: true, mpCost: cost, targets: passes };
   }
 
+  #contextResults(): StrategyTargetResult[] {
+    const { memory } = this.game;
+    const results: StrategyTargetResult[] = [];
+    for (let index = 0; index < 0xfb; ++index) {
+      const slot = memory.r8(CONTEXT + 0xd + index);
+      if (slot === EMPTY_MAP_CELL) break;
+      results.push({
+        slot,
+        value: memory.r32(CONTEXT + 0x108 + index * 4) | 0,
+        code: memory.r8(CONTEXT + 0x401 + index),
+      });
+    }
+    return results;
+  }
+
   *#controllerCast(
     caster: UnitView,
+    strategy: StrategyRecord,
     handler: number,
     interactive: boolean,
     target?: UnitView,
@@ -1002,6 +1073,8 @@ export class BattleStrategies {
       if (target.ai !== 7 || target.acted) return false;
       const saved = memory.slice(CONTEXT, 16);
       memory.w8(CONTEXT + 0xd, target.slot);
+      this.movement.face(caster, target.position);
+      this.#strategyIntro(caster, strategy.name, target.position);
       yield* this.#moveSelect(target, [], 0);
       target.flags &= ~4;
       yield* this.#attackStep(target, interactive);
@@ -1010,6 +1083,7 @@ export class BattleStrategies {
       return true;
     }
     if (handler === 34) {
+      this.#strategyName(caster, strategy.name);
       const steps = this.game.random.draw(3, 'strategy-combo-count') + 2;
       const saved = this.#aiTarget;
       let performed = false;
@@ -1040,8 +1114,9 @@ export class BattleStrategies {
         memory.w8(FORCED_MOVE, 0);
       }
     }
-    memory.w8(CONTEXT + 0xc, caster.slot);
-    memory.w8(CONTEXT + 0xd, caster.slot);
+    const contextCaster = memory.r8(CONTEXT + 1);
+    memory.w8(CONTEXT + 0xc, contextCaster);
+    memory.w8(CONTEXT + 0xd, contextCaster);
     return true;
   }
 
@@ -1075,6 +1150,7 @@ export class BattleStrategies {
         }
       }
       if (slot === end) break;
+      if (!made) this.#strategyName(caster, strategy.name);
       const entry = deploymentEntry(slot);
       memory.w32(entry, person);
       memory.w8(entry + 2, 2);
@@ -1135,14 +1211,12 @@ export class BattleStrategies {
     return true;
   }
 
-  #initializeCast(
-    caster: UnitView,
+  #prepareCast(
     strategy: StrategyRecord,
     handler: number,
     preset: number,
   ): void {
     const { memory } = this.game;
-    this.#initializeContext(caster, strategy.id);
     memory.w8(CONTEXT + 2, preset);
     if (![27, 31, 34, 35, 36, 37, 38].includes(handler))
       memory.w8(CONTEXT + 0x400, RESULT_CODES[handler] ?? 0);
@@ -1187,15 +1261,27 @@ export class BattleStrategies {
     this.#initializeContext(unit, 0x3b);
     memory.w8(0x500c41, index);
     unit.facing = 2;
+    this.#strategyName(
+      unit,
+      this.rules.skills?.[0x50 + index]?.name ?? '',
+      true,
+    );
     const friendly = index !== 2 && index !== 5;
     let caster = unit;
     let targets: UnitView[];
+    let motionTargets: StrategyTargetResult[];
     if (index === 3) {
       caster = this.game.unit(60);
       this.#initializeContext(caster, 0);
       targets = this.#familyPoisonTargets(unit);
+      motionTargets = targets.map(({ slot }) => ({
+        slot,
+        code: 0x40,
+        value: 0,
+      }));
     } else if (index === 7) {
-      targets = this.#familyXuanwu(unit);
+      motionTargets = this.#familyXuanwu(unit);
+      targets = motionTargets.map(({ slot }) => this.game.unit(slot));
     } else {
       const global = unit.kind >= 2;
       targets = this.#familyRange(unit, global ? 10 : 12, friendly);
@@ -1240,7 +1326,13 @@ export class BattleStrategies {
         memory.w8(CONTEXT + 0xd + k, target.slot);
         memory.w8(CONTEXT + 0x401 + k, code);
       }
+      motionTargets = targets.map(({ slot }, k) => ({
+        slot,
+        code,
+        value: values[k] ?? 0,
+      }));
     }
+    if (unit.ai === 7) this.#presentFamilySpecial(unit, index, motionTargets);
     const playerTargets =
       index === 3 ? unit.side !== 1 : index !== 7 && friendly === unit.kind < 2;
     unit.flags |= 6;
@@ -1248,6 +1340,39 @@ export class BattleStrategies {
     memory.w8(0x501bf9, 5);
     spendBattleSkill(this.game, unit, this.rules.skills?.[0x4f + familySkill]);
     return true;
+  }
+
+  #presentFamilySpecial(
+    unit: UnitView,
+    index: number,
+    results: readonly StrategyTargetResult[],
+  ): void {
+    const { memory, variables } = this.game;
+    if (!this.observeMotion || memory.r8(0x501a75)) return;
+    const effects = [10, 0x11, 0x12, 0x31, 0x11, 0x12, 10, 0xff, 0x1d];
+    const followup = [0xff, 0x26, 0x27, 0xff, 0x26, 0x27, 0xff, 0xff, 0x2c];
+    const mcall = index === 7 ? this.extension(0x33, 'mcall') : 0xff;
+    const meff =
+      index === 7 && mcall !== 0xff
+        ? this.extension(0x33, 'meff')
+        : index === 3 && (variables.ev(4043) || !results.length)
+          ? 0xff
+          : effects[index];
+    this.observeMotion({
+      kind: 'strategy',
+      caster: { slot: unit.slot, cell: unit.position, facing: unit.facing },
+      cell: unit.position,
+      meff,
+      followupMeff: followup[index],
+      mcall: mcall >= 100 && mcall !== 0xff ? mcall % 100 : 0xff,
+      targets: results.map(({ slot, value, code }) => ({
+        slot,
+        cell: this.game.unit(slot).position,
+        value,
+        code,
+        mp: false,
+      })),
+    });
   }
 
   applySpecialBuff(unit: UnitView): void {
@@ -1262,6 +1387,73 @@ export class BattleStrategies {
     else this.#buffs(unit, 5, 4);
   }
 
+  turnAuras(unit: UnitView): void {
+    const { memory } = this.game;
+    const { effects } = this.movement;
+    let buffs = 0;
+    for (let stat = 0; stat < 6; ++stat)
+      buffs |= effects.query(unit, 0x97 + stat, 0x7f, 3, 0);
+    // The aura dispatcher initializes the shared strategy context for all six
+    // buff slots when any buff aura is active, including empty trailing slots.
+    if (buffs) {
+      for (let stat = 0; stat < 6; ++stat) {
+        this.#initializeContext(unit, 0x43);
+        if (!(buffs & (1 << stat))) continue;
+        memory.w8(CONTEXT + 0x400, 0x50);
+        const targets = this.#familyRange(unit, 1, true).filter(
+          (target) => target.slot !== unit.slot,
+        );
+        for (const [index, target] of targets.entries()) {
+          memory.w8(CONTEXT + 0xc, target.slot);
+          memory.w8(CONTEXT + 0xd + index, target.slot);
+          memory.w8(CONTEXT + 0x401 + index, 0x50);
+          target.setBuff(stat, 6);
+        }
+      }
+    }
+    const auraEffects = [0x52, 0x53, 0, 0];
+    for (const [kind, effect] of auraEffects.entries()) {
+      const power = effects.query(unit, 0x65 + kind, effect, 0, 0) & 0xff;
+      if (!power) continue;
+      this.#initializeContext(unit, 0x43);
+      const code = [0x50, 0x51, 0x52, 0x40][kind];
+      memory.w8(CONTEXT + 0x400, code);
+      const targets = this.#familyRange(unit, 1, kind !== 3).filter(
+        (target) => target.slot !== unit.slot,
+      );
+      this.#writeResults(
+        targets.map((target) => {
+          let value: number;
+          if (kind === 0) {
+            const max = this.#maximum(target, 5);
+            value = -Math.min(max - target.hp, percent(power, max));
+            memory.w8(CONTEXT + 0xc, target.slot);
+            target.hp -= value;
+          } else if (kind === 1) {
+            const max = this.#maximum(target, 6);
+            const gain =
+              power > 100
+                ? Math.trunc((this.game.person(unit.personId).level + 10) / 10)
+                : percent(power, max);
+            value = -Math.min(max - target.mp, gain);
+            target.mp -= value;
+          } else if (kind === 2) {
+            const person = this.game.person(target.personId);
+            value = -Math.min(power, 255 - person.sp);
+            person.sp -= value;
+          } else {
+            value = Math.min(
+              target.hp - 1,
+              Math.max(1, percent(power, this.#maximum(target, 5))),
+            );
+            target.hp -= value;
+          }
+          return { slot: target.slot, code, value };
+        }),
+      );
+    }
+  }
+
   #familyRange(unit: UnitView, code: number, friendly: boolean): UnitView[] {
     const { map } = this.movement;
     const cells = rangeCells(
@@ -1273,7 +1465,7 @@ export class BattleStrategies {
     );
     const slots = new Set(cells.map((cell) => map.slotAt(cell)));
     slots.delete(EMPTY_MAP_CELL);
-    return [...slots]
+    return Array.from(slots)
       .map((slot) => this.game.unit(slot))
       .filter(
         (target) => target.hp && (target.side === unit.side) === friendly,
@@ -1304,7 +1496,7 @@ export class BattleStrategies {
     return targets;
   }
 
-  #familyXuanwu(caster: UnitView): UnitView[] {
+  #familyXuanwu(caster: UnitView): StrategyTargetResult[] {
     const strategy = this.record(0x33);
     if (!strategy) return [];
     const { memory, random } = this.game;
@@ -1327,11 +1519,7 @@ export class BattleStrategies {
       results.push({ slot, code, value });
     }
     const first = results[0] ? this.game.unit(results[0].slot) : caster;
-    if (!memory.r8(0x501a75)) {
-      memory.w8(CONTEXT + 0x4fd, first.position.x);
-      memory.w8(CONTEXT + 0x4fe, first.position.y);
-      if (memory.r32(CONTEXT + 0x554)) memory.w32(CONTEXT + 0x554, 0);
-    }
+    if (!memory.r8(0x501a75)) this.#writeAnimationContext(first.position);
     const sorted = [
       ...results.slice(0, 1),
       ...results.slice(1).sort((a, b) => {
@@ -1347,7 +1535,7 @@ export class BattleStrategies {
       else if (code === 0x48) this.#buffs(target, 0, 4);
       else this.actions.inflict(target, [8, 0x10, 2, 4][code - 0x49]);
     }
-    return sorted.map(({ slot }) => this.game.unit(slot));
+    return sorted;
   }
 
   #familyReward(
@@ -1478,6 +1666,9 @@ export class BattleStrategies {
           strategy,
           hit && caster.side === 1,
         );
+      else
+        // Buff and debuff handlers write the result code, leaving the shared value intact.
+        value = this.game.memory.r32(CONTEXT + 0x108 + index * 4) | 0;
     }
     return { slot: target.slot, code, value };
   }
@@ -1515,7 +1706,6 @@ export class BattleStrategies {
         target,
         effect,
         coefficient,
-        aiHitRate !== undefined,
         cache?.spiritDifference,
       );
       cache?.base.set(key, damage);
@@ -1531,11 +1721,7 @@ export class BattleStrategies {
       if (target.slot === memory.r8(CONTEXT + 0xd)) {
         let rate = cache?.criticalRate.get(target.slot);
         if (rate === undefined) {
-          rate = this.actions.strategyCriticalRate(
-            caster,
-            target,
-            aiHitRate === undefined,
-          );
+          rate = this.actions.strategyCriticalRate(caster, target);
           cache?.criticalRate.set(target.slot, rate);
         }
         if (
@@ -1560,7 +1746,6 @@ export class BattleStrategies {
     target: UnitView,
     effect: number,
     coefficient: number,
-    ai: boolean,
     spiritDifference?: Map<number, number>,
   ): number {
     const { memory } = this.game;
@@ -1571,7 +1756,7 @@ export class BattleStrategies {
         2,
         target,
         2,
-        ai,
+        false,
       );
       difference = spirit - opposingSpirit;
       spiritDifference?.set(target.slot, difference);
@@ -1665,6 +1850,8 @@ export class BattleStrategies {
         candidates[centerIndex],
         candidates[0],
       ];
+    if (randomTargets && candidates.length)
+      this.#strategyIntro(caster, strategy.name, caster.position);
     let latest: StrategyTargetResult[] = [];
     for (
       let hits = 0;
@@ -1700,6 +1887,76 @@ export class BattleStrategies {
     }
   }
 
+  private presentCast(
+    caster: UnitView,
+    strategy: StrategyRecord,
+    handler: number,
+    results: readonly StrategyTargetResult[],
+    center?: UnitPosition,
+  ): void {
+    if (!this.observeMotion || this.game.memory.r8(0x501a75) !== 0) return;
+    const mcall = this.extension(strategy.id, 'mcall');
+    const targets = results.map(({ slot, value, code }) => ({
+      slot,
+      cell: this.game.unit(slot).position,
+      value,
+      code,
+      mp: [3, 14, 24].includes(handler),
+    }));
+    this.observeMotion({
+      kind: 'strategy',
+      caster: {
+        slot: caster.slot,
+        cell: caster.position,
+        facing: caster.facing,
+      },
+      cell: center ?? targets[0]?.cell ?? caster.position,
+      meff: mcall === 0xff ? 0xff : this.extension(strategy.id, 'meff'),
+      mcall: mcall >= 100 && mcall !== 0xff ? mcall % 100 : 0xff,
+      targets,
+    });
+  }
+
+  #strategyName(caster: UnitView, text: string, family?: true): void {
+    if (!text) return;
+    this.observeMotion?.({
+      kind: 'strategy-popup',
+      caster: {
+        slot: caster.slot,
+        cell: caster.position,
+        facing: family ? 2 : caster.facing,
+      },
+      text,
+      family,
+    });
+  }
+
+  #strategyIntro(caster: UnitView, text: string, first?: UnitPosition): void {
+    if (!this.observeMotion) return;
+    const { memory, variables } = this.game;
+    const actor = {
+      slot: caster.slot,
+      cell: caster.position,
+      facing: caster.facing,
+    };
+    const intro = {
+      focus: memory.r8(CONTEXT + 0x400) & 0x70 ? first : undefined,
+      critical: memory.r8(CONTEXT + 3) === 1,
+    };
+    this.observeMotion(
+      text && (variables.ev(4087) & 0xff) === 0
+        ? { kind: 'strategy-popup', caster: actor, text, intro }
+        : { kind: 'strategy-intro', caster: actor, ...intro },
+    );
+  }
+
+  #writeAnimationContext({ x, y }: UnitPosition): void {
+    const { memory } = this.game;
+    memory.w8(CONTEXT + 0x4fd, x);
+    memory.w8(CONTEXT + 0x4fe, y);
+    if (memory.r32(CONTEXT + 0x554)) memory.w32(CONTEXT + 0x554, 0);
+  }
+
   #applyResults(
     caster: UnitView,
     strategy: StrategyRecord,
@@ -1707,12 +1964,37 @@ export class BattleStrategies {
     results: readonly StrategyTargetResult[],
   ): void {
     const { memory, variables } = this.game;
-    if (
-      memory.r8(0x501a75) === 0 &&
-      variables.ev(4087) === 0 &&
-      memory.r8(CONTEXT + 3) === 1
-    )
-      this.rolls.chance(25, 'strategy-critical-line');
+    if (memory.r8(0x501a75) === 0) {
+      const first = results[0] && this.game.unit(results[0].slot).position;
+      if (variables.ev(4087) === 0 && memory.r8(CONTEXT + 3) === 1)
+        this.rolls.chance(25, 'strategy-critical-line');
+      // Facing from the cast intro affects subsequent strategy and physical damage.
+      if (
+        memory.r8(0x500e9b) !== 1 &&
+        (handler !== 26 || strategy.effect !== 25)
+      ) {
+        if (handler === 28 || handler === 29) caster.facing = 2;
+        else if (first) this.movement.face(caster, first);
+        this.#strategyIntro(caster, strategy.name, first);
+      }
+      this.presentCast(caster, strategy, handler, results);
+      this.#writeAnimationContext(first ?? caster.position);
+      // The hit frame consumes the critical marker before a repeated pass.
+      if (
+        memory.r8(CONTEXT + 3) &&
+        this.extension(strategy.id, 'mcall') !== 0xff &&
+        this.extension(strategy.id, 'meff') !== 0xff &&
+        results.some(
+          ({ code, value }) =>
+            value > 0 &&
+            code !== 0x41 &&
+            (code === 0 ||
+              (code === memory.r8(CONTEXT + 0x400) &&
+                [0x40, 0x50].includes(code & 0x70))),
+        )
+      )
+        memory.w8(CONTEXT + 3, 0);
+    }
     this.#writeResults(results);
     for (const [index, { slot, value, code }] of results.entries()) {
       const target = this.game.unit(slot);
@@ -1725,20 +2007,46 @@ export class BattleStrategies {
       }
       if (handler === 29 && !code) continue;
       this.#resultCode(caster, target, strategy, code, value);
+      const armour = index < 0x42 ? memory.r8(CONTEXT + 0x50a + index) : 0;
+      const longWait = memory.r8(CONTEXT + 0x4fc) === 0;
       if (handler === 3 || handler === 14 || handler === 24) {
+        const paid = handler === 24 && value ? Math.min(caster.hp - 1, 50) : 0;
+        const spGain = paid ? this.actions.gainSp(target, paid) : 0;
+        if (value)
+          this.actions.reportResult(
+            slot,
+            spGain,
+            paid,
+            value,
+            0,
+            0,
+            armour,
+            longWait,
+          );
         target.mp = (target.mp & 0xffff) - value;
         if (handler === 24 && value) {
-          const paid = Math.min(caster.hp - 1, 50);
-          this.actions.gainSp(target, paid);
           target.hp -= paid;
           if (paid > 0 && target.hp) this.items.react(target);
         }
-      } else if (value) {
-        const damage = Math.min(
-          target.hp,
-          Math.max(value, target.hp - this.#maximum(target, 5)),
+      } else if (value && handler !== 32) {
+        // The dispatcher caps the remaining HP using an unsigned 32-bit comparison.
+        const hp = target.hp;
+        const remaining = (hp - value) >>> 0;
+        const damage = hp - Math.min(remaining, this.#maximum(target, 5));
+        const spGain =
+          damage > 0 && handler !== 29
+            ? this.actions.gainSp(target, damage)
+            : 0;
+        this.actions.reportResult(
+          slot,
+          spGain,
+          damage,
+          0,
+          0,
+          0,
+          armour,
+          longWait,
         );
-        if (damage > 0 && handler !== 29) this.actions.gainSp(target, damage);
         target.hp -= damage;
         if (damage > 0 && target.hp) this.items.react(target);
       }
@@ -1943,11 +2251,21 @@ export class BattleStrategies {
         ? cap(total, this.#maximum(caster, 6) - (mp - cost))
         : 0;
     if (cost > mpGain) this.actions.gainSp(caster, (cost - mpGain) * 2);
+    const exp = memory.r32(CONTEXT + 0x502);
+    const weaponExp = memory.r32(CONTEXT + 0x506);
+    this.actions.reportResult(
+      caster.slot,
+      0x100,
+      -hpGain,
+      cost - mpGain,
+      exp,
+      weaponExp,
+    );
     caster.hp += hpGain;
     caster.mp = mp - cost + mpGain;
     const progression = this.actions.progression;
-    progression.gainExp(caster, memory.r32(CONTEXT + 0x502));
-    progression.gainEquipmentExp(caster, 0, memory.r32(CONTEXT + 0x506));
+    progression.gainExp(caster, exp);
+    progression.gainEquipmentExp(caster, 0, weaponExp);
     progression.addMerit(caster, 2);
     progression.convertMerit(caster, [2]);
     return cost;

@@ -18,19 +18,41 @@ import type {
   EexPending,
   EexReply,
 } from '../../../core/xingai/eex/machine/host';
-import { coloredText, textPages, TextPages, type TextGlyph } from './text';
 import {
-  choiceBox,
+  coloredText,
   gbkColumns,
+  textPages,
+  TextPages,
+  type TextGlyph,
+} from './text';
+import {
+  battleTalkBox,
+  battleTalkSide,
+  dialogueThreeTop,
+  battleGoalBox,
+  battleGoalLineHeight,
+  battleGoalTextWidth,
+  choiceBox,
   messageBox,
+  sortieCandidateRect,
+  sortieDialogRect,
+  sortieLayout,
   talkBox,
   type WindowRect,
 } from './layout';
+import type { UnitPosition } from '../../../core/xingai/state/records/unit';
+import type {
+  BattleMessage,
+  BattleSpokenLine,
+} from '../../../core/xingai/battle/turns/motion';
+import { settingsForm } from './settings';
+import type { Settings } from '../../../core/xingai/state/records/settings';
 import { windowStyles } from './theme';
+import { BATTLE_TICK_MILLISECONDS } from '../battle/effects';
 import { createPartyWindow, type PartyWindow, type SubmitParty } from './party';
 import { createTradeWindow, tradeTitle, type SubmitTrade } from './trade';
 
-const sortieSortNames = ['順', '武將名', '等級', '攻擊', '防禦', '精神'];
+const sortieSortNames = ['顺', '武将名', '等级', '攻击', '防御', '精神'];
 
 function place(element: HTMLElement, { x, y, width, height }: WindowRect) {
   Object.assign(element.style, {
@@ -66,7 +88,7 @@ export class CampaignWindows {
   private readonly equipment: HTMLButtonElement;
   private readonly trade: Record<TradeMode, HTMLButtonElement>;
   private sortieAvailable = false;
-  private sortieAssets?: AbortController;
+  private modalAssets?: AbortController;
   private modal?: HTMLElement;
   private cancelPrompt?: () => void;
   private data?: CampaignWindowData;
@@ -74,6 +96,8 @@ export class CampaignWindows {
   private captionY = 368;
   private talkLeft = true;
   private lastSpeaker: number | null = null;
+  private battleTalkLeft = true;
+  private lastBattleSpeaker: number | null = null;
   private story = true;
   private skipHeld = false;
 
@@ -85,6 +109,9 @@ export class CampaignWindows {
       sortie(): void;
       trade(mode: TradeMode): void;
       party(mode: PartyWindow): void;
+      training(): boolean;
+      slots(mode: 'save' | 'load', restoreFocus: () => void): void;
+      settingsChanged(settings: Settings): void;
     },
   ) {
     const style = document.createElement('style');
@@ -104,11 +131,11 @@ export class CampaignWindows {
     this.sortie.setAttribute('aria-label', '出征');
     this.sortie.hidden = true;
     this.texture('gfx/ui/exe/344.png', [this.sortie], this.cleanup.signal);
-    this.equipment = button('裝備', () => {
+    this.equipment = button('装备', () => {
       if (!this.modal && !this.equipment.hidden) open.party('equipment');
     });
     this.equipment.dataset.xingaiEquipmentToolbar = '';
-    this.equipment.title = '裝備';
+    this.equipment.title = '装备';
     this.equipment.hidden = true;
     this.texture('gfx/ui/exe/343.png', [this.equipment], this.cleanup.signal);
     const tradeButton = (mode: TradeMode, icon: number) => {
@@ -153,6 +180,7 @@ export class CampaignWindows {
         if (event.key === 'Control') this.skipHeld = true;
         if (
           event.key === 'Escape' &&
+          !event.repeat &&
           !event.defaultPrevented &&
           !this.menu.hidden &&
           !this.modal
@@ -205,7 +233,7 @@ export class CampaignWindows {
       this.trade[mode].hidden = !idle || !this.data?.tradeEnabled(mode);
     if (
       !idle &&
-      (this.sortieAssets ||
+      (this.modalAssets ||
         this.modal?.dataset.xingaiWindowModal === 'trade' ||
         this.modal?.dataset.xingaiWindowModal === 'party')
     )
@@ -214,6 +242,10 @@ export class CampaignWindows {
 
   get menuOpen(): boolean {
     return this.modal !== undefined;
+  }
+
+  releaseHeldInput(): void {
+    this.skipHeld = false;
   }
 
   clearPrompt() {
@@ -240,6 +272,120 @@ export class CampaignWindows {
     this.enter();
     this.cleanup.abort();
     this.surface.remove();
+  }
+
+  async showBattleReward(
+    reward: Extract<CommonEffect, { kind: 'battle-reward' }>,
+    stage: AbortSignal,
+    fastForward: () => boolean,
+  ) {
+    if (stage.aborted) return;
+    const events = new AbortController();
+    const { signal } = events;
+    stage.addEventListener('abort', () => events.abort(), {
+      once: true,
+      signal,
+    });
+    const panel = document.createElement('section');
+    panel.dataset.battleReward = '';
+    panel.setAttribute('aria-label', '作战奖励');
+    const artwork = document.createElement('div');
+    const advance = button('', () => round?.abort());
+    advance.dataset.battleRewardAdvance = '';
+    advance.setAttribute('aria-label', '繼續');
+    let round: AbortController | undefined;
+    panel.append(artwork, advance);
+    this.surface.append(panel);
+    advance.focus({ preventScroll: true });
+    panel.addEventListener(
+      'contextmenu',
+      (event) => {
+        event.preventDefault();
+        round?.abort();
+      },
+      { signal },
+    );
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (['Enter', ' ', 'Escape', 'Control'].includes(event.key)) {
+          if (!event.repeat) round?.abort();
+          if (event.key !== 'Control') event.preventDefault();
+        }
+      },
+      { signal, capture: true },
+    );
+    const ticks = (count: number) =>
+      this.wait(count * BATTLE_TICK_MILLISECONDS, signal);
+    const rounds = async () => {
+      if (signal.aborted || this.skipHeld || fastForward()) return;
+      const input = new AbortController();
+      round = input;
+      signal.addEventListener('abort', () => input.abort(), {
+        once: true,
+        signal: input.signal,
+      });
+      try {
+        await this.wait(30 * 2 * BATTLE_TICK_MILLISECONDS, input.signal);
+      } finally {
+        input.abort();
+        round = undefined;
+      }
+    };
+    const writeTitle = (text: string, top: number, color: number) => {
+      const line = document.createElement('p');
+      line.dataset.battleRewardTitle = '';
+      line.textContent = text;
+      line.style.top = `${top}px`;
+      line.style.color = this.color(color, color === 0x43 ? '#ffff00' : '#fff');
+      artwork.append(line);
+    };
+    try {
+      panel.dataset.battleRewardPhase = 'title';
+      writeTitle(reward.mode ? '全程作战结束' : '作战结束', 24, 0x12);
+      await ticks(10);
+      if (signal.aborted) return;
+      writeTitle(
+        reward.mode
+          ? '恭贺您实现统一大业'
+          : `酬金   ${String(reward.gold).padStart(5, ' ')}`,
+        216,
+        reward.mode ? 0x12 : 0x43,
+      );
+      await rounds();
+      const count = reward.items.filter((item) => item.id < 0x200).length;
+      if (signal.aborted || reward.mode || count === 0) return;
+      panel.dataset.battleRewardPhase = 'loot';
+      artwork.replaceChildren();
+      writeTitle('战利品', 24, 0x12);
+      let y = count < 3 ? 336 : 240;
+      for (const item of reward.items) {
+        await ticks(20);
+        if (signal.aborted) return;
+        this.sand(artwork, { x: 200, y, width: 240, height: 48 }, signal);
+        if (item.icon !== undefined) {
+          this.texture(
+            `gfx/icons/items/large/${String(item.icon).padStart(3, '0')}.png`,
+            [this.art(artwork, { x: 216, y: y + 8, width: 32, height: 32 })],
+            signal,
+          );
+        }
+        const name = this.text(
+          artwork,
+          { x: 280, y: y + 16, width: 160, height: 16 },
+          0xac,
+        );
+        name.textContent = item.consumable
+          ? `${item.name}×${item.level + 1}`
+          : item.name;
+        y += 96;
+      }
+      await ticks(20);
+      await rounds();
+    } finally {
+      events.abort();
+      panel.remove();
+    }
   }
 
   async effect(effect: CommonEffect, stage: AbortSignal): Promise<void> {
@@ -269,7 +415,9 @@ export class CampaignWindows {
           this.trade.buy.hidden =
           this.trade.sell.hidden =
             true;
-    } else if (effect.kind === 'background') this.clearCaption();
+    } else if (effect.kind === 'dialogue-speaker')
+      this.storySpeaker(effect.speaker);
+    else if (effect.kind === 'background') this.clearCaption();
     else if (effect.kind === 'caption') await this.showCaption(effect, stage);
     else if (effect.kind === 'label') await this.showLabel(effect, stage);
   }
@@ -292,26 +440,51 @@ export class CampaignWindows {
     modal.querySelector('button')?.focus({ preventScroll: true });
   }
 
-  showParty(mode: PartyWindow, selection: PartySelection, submit: SubmitParty) {
+  showParty(
+    mode: PartyWindow,
+    selection: PartySelection,
+    submit: SubmitParty,
+    restoreFocus = () =>
+      (mode === 'equipment' ? this.equipment : this.menu).focus({
+        preventScroll: true,
+      }),
+  ) {
     const data = this.data;
     if (!data) return;
     if (mode === 'equipment' && !selection.equipmentEnabled) {
       submit(selection, { kind: 'cancel' });
       return;
     }
-    const modal = createPartyWindow(mode, selection, submit, data, () => {
-      this.dismiss();
-      (mode === 'equipment' ? this.equipment : this.menu).focus({
-        preventScroll: true,
-      });
-    });
     this.dismiss();
+    const assets = mode === 'equipment' ? new AbortController() : undefined;
+    this.modalAssets = assets;
+    const modal = createPartyWindow(
+      mode,
+      selection,
+      submit,
+      data,
+      () => {
+        this.dismiss();
+        restoreFocus();
+      },
+      assets && {
+        content: this.content,
+        signal: assets.signal,
+        texture: (key, nodes) => {
+          void this.texture(key, nodes, assets.signal);
+        },
+      },
+    );
     this.modal = modal;
     this.blockToolbar(true);
     this.surface.append(modal);
     modal.querySelector<HTMLElement>('[data-xingai-party-done]')?.focus({
       preventScroll: true,
     });
+  }
+
+  showHistory(restoreFocus: () => void) {
+    this.showMenu('history', restoreFocus);
   }
 
   showSortie(
@@ -327,55 +500,69 @@ export class CampaignWindows {
     const modal = document.createElement('section');
     modal.dataset.xingaiWindowModal = 'sortie';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', '選擇武將');
+    modal.setAttribute('aria-label', '选择武将');
     modal.setAttribute('aria-modal', 'true');
+    place(modal, sortieLayout.outerFrame);
+    modal.style.setProperty(
+      '--sortie-scale',
+      String(sortieLayout.pictureScale),
+    );
     const title = document.createElement('header');
-    title.textContent = '選擇武將';
+    title.textContent = '选择武将';
     const roster = document.createElement('div');
     roster.dataset.xingaiSortieRoster = '';
+    place(roster, sortieLayout.roster);
     const lineup = document.createElement('div');
     lineup.dataset.xingaiSortieLineup = '';
-    const detail = document.createElement('div');
-    detail.dataset.xingaiSortieDetail = '';
-    const sidePanel = document.createElement('aside');
-    sidePanel.dataset.xingaiSortieSide = '';
-    const sortControls = (['left', 'right'] as const).map((side) => {
+    place(lineup, sortieLayout.lineup);
+    const inspect = this.sortieInspector(modal, data, assets.signal);
+    const sortControls = (['left', 'right'] as const).map((side, index) => {
       const control = button('', () => {
         const next = sort(side);
         if (next) paintOrder(next);
       });
       control.dataset.xingaiSortieSort = side;
+      place(control, { x: 408, y: 244 + index * 22, width: 88, height: 16 });
+      control.append(document.createElement('span'));
       return { side, control };
     });
-    sidePanel.append(detail, ...sortControls.map(({ control }) => control));
     const count = document.createElement('div');
     count.dataset.xingaiSortieCount = '';
     count.setAttribute('aria-live', 'polite');
-    const actions = document.createElement('footer');
+    place(count, sortieLayout.count);
     const complete = (action: SortieAction) => {
       if (!submit(action)) return;
       this.dismiss();
       if (action.kind === 'cancel') this.sortie.focus({ preventScroll: true });
     };
-    const confirm = button('決定', () =>
+    const confirm = button('决定', () =>
       complete({ kind: 'confirm', people: chosen }),
     );
     confirm.dataset.xingaiSortieConfirm = '';
+    place(confirm, sortieLayout.confirm);
     const cancel = button('取消', () => complete({ kind: 'cancel' }));
     cancel.dataset.xingaiSortieCancel = '';
-    const position = button('戰場位置', () => undefined);
+    place(cancel, sortieLayout.cancel);
+    const position = button('战场位置', () => undefined);
+    place(position, sortieLayout.position);
     position.disabled = true;
-    actions.append(position, confirm, cancel);
     this.texture('gfx/ui/u_select/03.jpg', [roster], assets.signal);
     this.texture('gfx/ui/u_select/04.jpg', [lineup], assets.signal);
     const slots = Array.from({ length: maximum }, (_, index) => {
       const slot = document.createElement('div');
+      place(slot, {
+        x: (index % 10) * 51,
+        y: Math.floor(index / 10) * 64,
+        width: 51,
+        height: 64,
+      });
       const frame =
         index < locked.length ? '02' : index < minimum ? '01' : '00';
       this.texture(`gfx/ui/u_select/${frame}.png`, [slot], assets.signal);
       lineup.append(slot);
       return slot;
     });
+    let hovered: HTMLButtonElement | undefined;
     const units = new Map(
       candidates.map((person) => {
         const unit = data.sortiePerson(person);
@@ -384,19 +571,23 @@ export class CampaignWindows {
         const deployed = button('', () => toggle(person));
         const sprites: HTMLElement[] = [];
         control.dataset.xingaiSortieCandidate = String(person);
+        if (fixed) control.dataset.xingaiSortieForced = '';
         deployed.dataset.xingaiSortieSelected = String(person);
-        const inspect = () => {
-          detail.textContent = `${unit.name} · ${unit.className} · Lv ${unit.level}`;
+        const highlight = () => {
+          if (control === hovered) return;
+          hovered?.removeAttribute('data-xingai-sortie-hovered');
+          hovered = control;
+          control.dataset.xingaiSortieHovered = '';
+          inspect(person, unit);
         };
         for (const entry of [control, deployed]) {
           entry.disabled = fixed;
           entry.setAttribute('aria-label', unit.name);
-          entry.title = fixed ? `${unit.name}（必須出征）` : unit.name;
           const sprite = document.createElement('span');
           sprite.dataset.xingaiSortieSprite = '';
           entry.append(sprite);
           sprites.push(sprite);
-          entry.onpointerenter = entry.onfocus = inspect;
+          entry.onpointerenter = entry.onfocus = highlight;
         }
         this.texture(unit.sprite, sprites, assets.signal);
         const name = document.createElement('span');
@@ -404,17 +595,20 @@ export class CampaignWindows {
         const level = document.createElement('span');
         level.textContent = String(unit.level);
         control.append(level, name);
-        return [person, { person, control, deployed, fixed, inspect }] as const;
+        return [person, { person, control, deployed, fixed }] as const;
       }),
     );
     function paintOrder(order: SortieSelection) {
-      for (const person of order.candidates)
-        roster.append(units.get(person)!.control);
+      order.candidates.forEach((person, index) => {
+        const control = units.get(person)!.control;
+        place(control, sortieCandidateRect(index));
+        roster.insertBefore(control, sortControls[0].control);
+      });
       for (const { side, control } of sortControls) {
         const key = order.sort?.[side];
         control.hidden = key === undefined;
         if (key === undefined) continue;
-        control.textContent = `<${sortieSortNames[key]}>`;
+        control.firstElementChild!.textContent = `<${sortieSortNames[key]}>`;
         control.setAttribute(
           'aria-pressed',
           String(key === order.sort?.current),
@@ -430,7 +624,7 @@ export class CampaignWindows {
         if (index >= 0) slots[index].append(deployed);
         else deployed.remove();
       }
-      count.textContent = `出征武將 ${chosen.length}/${maximum}（至少 ${minimum} 人）`;
+      count.textContent = `出阵武将  - ${String(chosen.length).padStart(2)}/${String(maximum).padStart(2)}`;
       confirm.disabled = chosen.length < minimum;
     }
     function toggle(person: number) {
@@ -440,7 +634,8 @@ export class CampaignWindows {
       else if (chosen.length < maximum) chosen.push(person);
       paint();
     }
-    modal.append(title, roster, sidePanel, count, lineup, actions);
+    roster.append(...sortControls.map(({ control }) => control));
+    modal.append(title, roster, count, lineup, position, confirm, cancel);
     modal.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -448,13 +643,227 @@ export class CampaignWindows {
       }
     });
     this.modal = modal;
-    this.sortieAssets = assets;
+    this.modalAssets = assets;
     this.blockToolbar(true);
     this.surface.append(modal);
     paintOrder(selection);
     paint();
-    units.values().next().value?.inspect();
     cancel.focus({ preventScroll: true });
+  }
+
+  private sortieInspector(
+    modal: HTMLElement,
+    data: CampaignWindowData,
+    signal: AbortSignal,
+  ) {
+    const field = (
+      rect: WindowRect,
+      text = '',
+      kind = 'text',
+      parent = modal,
+    ) => {
+      const node = document.createElement('div');
+      node.dataset.xingaiSortieInfo = kind;
+      node.textContent = text;
+      place(node, rect);
+      parent.append(node);
+      return node;
+    };
+    const group = (rect: WindowRect, label: string) => {
+      const node = field(
+        { ...rect, y: rect.y + 6, height: rect.height - 6 },
+        '',
+        'group',
+      );
+      const legend = document.createElement('span');
+      legend.textContent = label;
+      node.append(legend);
+    };
+    group(sortieDialogRect(348, 1, 125, 294), '武将情报');
+    const face = field(sortieDialogRect(352, 12, 80, 80), '', 'face');
+    const name = field(sortieDialogRect(434, 13, 38, 10));
+    const className = field(sortieDialogRect(434, 23, 35, 8));
+    const abilities = ['Lv', '武力', '统率', '智力', '敏捷', '运气'].map(
+      (label, index) => {
+        const y = [33, 44, 54, 64, 74, 84][index];
+        field(sortieDialogRect(434, y, 21, 8), label);
+        return field(sortieDialogRect(456, y, 14, 8), '', 'value');
+      },
+    );
+    const barColors = ['#40c840', '#2878d0', '#e2c82c', '#32c1d2'];
+    const gauges = [
+      'HP',
+      'MP',
+      'Exp',
+      '攻击',
+      '防御',
+      '精神',
+      '爆发',
+      '士气',
+      '移动',
+    ].map((label, index) => {
+      const y = 94 + 22 * index;
+      group(sortieDialogRect(352, y, 117, 21), label);
+      const bar =
+        index < 8
+          ? field(sortieDialogRect(356, y + 9, 87, 7), '', 'bar')
+          : undefined;
+      if (bar) {
+        bar.hidden = true;
+        bar.style.setProperty(
+          '--sortie-bar-color',
+          barColors[Math.min(index, 3)],
+        );
+      }
+      return {
+        bar,
+        value: field(sortieDialogRect(446, y + 8, 18, 8), '', 'value'),
+      };
+    });
+    return (
+      person: number,
+      unit: ReturnType<CampaignWindowData['sortiePerson']>,
+    ) => {
+      const portrait = data.portrait(person).resource;
+      face.replaceChildren();
+      if (portrait) {
+        const image = document.createElement('div');
+        face.append(image);
+        void this.texture(portrait, [image], signal);
+      }
+      name.textContent = unit.name;
+      className.textContent = unit.className;
+      const { abilities: raw, exp, stats } = data.sortieDetail(person);
+      const attributes = [unit.level, ...raw];
+      abilities.forEach((field, index) => {
+        field.textContent = String(attributes[index]);
+      });
+      const values = [
+        stats[5],
+        stats[6],
+        exp === 0xff ? 100 : exp,
+        ...stats.slice(0, 5),
+        stats[7],
+      ];
+      gauges.forEach(({ bar, value }, index) => {
+        value.textContent =
+          index === 2 && exp === 0xff ? 'MAX' : String(values[index]);
+        if (bar) {
+          const maximum = [1000, 255, 100][index] ?? 1200;
+          bar.style.setProperty(
+            '--sortie-bar-fill',
+            `${Math.min(100, (values[index] / maximum) * 100)}%`,
+          );
+          bar.hidden = false;
+        }
+      });
+    };
+  }
+
+  showBattleDialogue(
+    motion: BattleSpokenLine,
+    stage: AbortSignal,
+    camera: UnitPosition,
+    beforeScroll: UnitPosition,
+  ): Promise<void> {
+    if (stage.aborted) return Promise.resolve();
+    const { speaker, text, cell } = motion;
+    const { panel, signal, cancel } = this.inputPanel('dialogue', stage);
+    panel.dataset.xingaiBattleSpeaker = String(speaker);
+    panel.dataset.xingaiBattleText = text;
+    // Keep the battle controls above the full-screen advance button.
+    this.prompt.prepend(panel);
+    return new Promise<void>((resolve) => {
+      signal.addEventListener('abort', () => resolve(), { once: true });
+      this.dialogue(
+        panel,
+        {
+          kind: 'dialogue',
+          speaker,
+          text,
+          style: 0,
+          battleAnchor: { person: speaker, cell },
+        },
+        signal,
+        cancel,
+        undefined,
+        camera,
+        beforeScroll,
+        true,
+      );
+    });
+  }
+
+  showStrategyPopup(text: string, stage: AbortSignal): Promise<void> {
+    if (stage.aborted) return Promise.resolve();
+    const line = text.split('\n')[0];
+    const { panel, signal, cancel } = this.inputPanel('strategy-popup', stage);
+    panel.setAttribute('aria-label', line);
+    this.prompt.prepend(panel);
+    const layout = messageBox(line, true);
+    this.sand(panel, layout.box, signal, true);
+    this.write(this.text(panel, layout.text, 0xac), coloredText(line));
+    panel.dataset.xingaiTextState = 'ready';
+    this.advanceButton(panel, () => {
+      if (!this.modal) cancel();
+    });
+    return this.wait((this.speed() + 1) * 1000, signal).then(cancel);
+  }
+
+  showBattleMessage(message: BattleMessage, stage: AbortSignal): Promise<void> {
+    if (stage.aborted) return Promise.resolve();
+    const { panel, signal, cancel } = this.inputPanel('message', stage);
+    panel.dataset.xingaiBattleMessage = '';
+    this.prompt.prepend(panel);
+    const advance = () => {
+      if (!this.modal) cancel();
+    };
+    if (message.style === 2) {
+      this.paintMessage(panel, message.text, true, signal, advance);
+    } else {
+      this.system(
+        panel,
+        { kind: 'message', ...message },
+        false,
+        signal,
+        advance,
+      );
+    }
+    panel.dataset.xingaiTextState = 'ready';
+    const duration =
+      message.style === 2 ? (this.speed() + 1) * 1000 : undefined;
+    return this.wait(duration, signal).then(cancel);
+  }
+
+  private paintMessage(
+    panel: HTMLElement,
+    text: string,
+    battle: boolean,
+    signal: AbortSignal,
+    advance: () => void,
+  ) {
+    const line = text.split('\n')[0];
+    const layout = messageBox(line, battle);
+    this.sand(panel, layout.box, signal);
+    this.write(this.text(panel, layout.text, 0xac), coloredText(line));
+    this.advanceButton(panel, advance);
+  }
+
+  private inputPanel(
+    kind: CommonInput['kind'] | 'strategy-popup',
+    stage: AbortSignal,
+  ) {
+    const events = new AbortController();
+    const { signal } = events;
+    const cancel = () => events.abort();
+    stage.addEventListener('abort', cancel, { once: true, signal });
+    this.cancelPrompt = cancel;
+    const panel = document.createElement('section');
+    panel.dataset.xingaiWait = kind;
+    panel.setAttribute('aria-label', '劇情視窗');
+    panel.tabIndex = -1;
+    signal.addEventListener('abort', () => panel.remove(), { once: true });
+    return { panel, signal, cancel };
   }
 
   show(
@@ -462,19 +871,13 @@ export class CampaignWindows {
     stage: AbortSignal,
     reply: (value: EexReply<CommonEexProtocol>) => boolean,
     actorAnchor?: ActorAnchor,
+    battleCamera?: UnitPosition,
+    dialogueCamera?: UnitPosition,
   ) {
     if (pending.request.kind !== 'input' || stage.aborted) return;
     this.clearPrompt();
     const input = pending.request.payload;
-    const events = new AbortController();
-    const { signal } = events;
-    const cancel = () => events.abort();
-    stage.addEventListener('abort', cancel, { once: true, signal });
-    this.cancelPrompt = cancel;
-    const panel = document.createElement('section');
-    panel.dataset.xingaiWait = input.kind;
-    panel.setAttribute('aria-label', '劇情視窗');
-    panel.tabIndex = -1;
+    const { panel, signal, cancel } = this.inputPanel(input.kind, stage);
     const submit = (payload: CommonInputReply) => {
       if (
         !signal.aborted &&
@@ -484,24 +887,30 @@ export class CampaignWindows {
       )
         cancel();
     };
-    signal.addEventListener('abort', () => panel.remove(), { once: true });
     this.prompt.append(panel);
     if (input.kind === 'dialogue') {
-      this.dialogue(panel, input, signal, submit, actorAnchor);
+      this.dialogue(
+        panel,
+        input,
+        signal,
+        submit,
+        actorAnchor,
+        battleCamera,
+        dialogueCamera,
+      );
     } else if (input.kind === 'dialogue-three') {
       this.dialogueThree(panel, input, signal, submit);
+    } else if (input.kind === 'choice' && input.layout) {
+      this.trainingChoice(panel, input, signal, submit);
     } else if (input.kind === 'choice' && !input.modal) {
       this.choice(panel, input, signal, submit);
     } else if (
       input.kind === 'grant' ||
       (input.kind === 'message' && input.style === 2)
     ) {
-      const line = input.text.split('\n')[0];
-      const layout = messageBox(line, !this.story);
-      this.sand(panel, layout.box, signal);
-      const text = this.text(panel, layout.text, 0xac);
-      this.write(text, coloredText(line));
-      this.advanceButton(panel, () => submit({ kind: 'ack' }));
+      this.paintMessage(panel, input.text, !this.story, signal, () =>
+        submit({ kind: 'ack' }),
+      );
       void this.wait((this.speed() + 1) * 1000, signal).then(() =>
         submit({ kind: 'ack' }),
       );
@@ -528,7 +937,10 @@ export class CampaignWindows {
     return this.data?.color(index) ?? fallback;
   }
 
-  private advanceButton(panel: HTMLElement, advance: () => void) {
+  private advanceButton(
+    panel: HTMLElement,
+    advance: (event?: MouseEvent) => void,
+  ) {
     const hit = button('', advance);
     hit.dataset.xingaiAdvance = '';
     hit.setAttribute('aria-label', '繼續');
@@ -546,6 +958,15 @@ export class CampaignWindows {
       event.preventDefault();
       if (!this.modal) advance();
     };
+    return hit;
+  }
+
+  private storySpeaker(person: number | null): void {
+    if (person !== this.lastSpeaker) {
+      this.lastSpeaker = person;
+      this.talkLeft = !this.talkLeft;
+    }
+    if (person === 0) this.talkLeft = true;
   }
 
   private dialogue(
@@ -554,16 +975,74 @@ export class CampaignWindows {
     signal: AbortSignal,
     submit: (payload: CommonInputReply) => void,
     actorAnchor?: ActorAnchor,
+    battleCamera?: UnitPosition,
+    dialogueCamera?: UnitPosition,
+    manualAdvance = false,
   ) {
+    if (input.layout === 'battle-goal') {
+      this.battleGoal(panel, input.text, signal, submit);
+      return;
+    }
     const person =
       input.speaker !== null && input.speaker >= 0 && input.speaker < 1024
         ? input.speaker
         : null;
-    if (person !== this.lastSpeaker) {
-      this.lastSpeaker = person;
-      this.talkLeft = !this.talkLeft;
+    const battlePerson = input.battleAnchor?.person ?? person;
+    if (!this.story && battlePerson !== null) {
+      this.battleTalkLeft = battleTalkSide(
+        this.battleTalkLeft,
+        this.lastBattleSpeaker,
+        battlePerson,
+        input.speaker,
+      );
+      this.lastBattleSpeaker = battlePerson;
+      panel.dataset.xingaiDialogueCameras = JSON.stringify({
+        beforeScroll: dialogueCamera,
+        destination: battleCamera,
+      });
+      const layout = battleTalkBox(
+        this.battleTalkLeft,
+        battleCamera ?? { x: 0, y: 0 },
+        input.battleAnchor?.cell,
+        dialogueCamera,
+      );
+      panel.dataset.xingaiTextState = 'typing';
+      const art = [
+        layout.mark &&
+          this.texture(
+            'gfx/ui/mark/09.png',
+            [this.art(panel, layout.mark)],
+            signal,
+          ),
+        this.portrait(panel, battlePerson, layout.portrait, signal),
+        this.texture(
+          `gfx/ui/u_select/${this.battleTalkLeft ? '09' : '10'}.png`,
+          [this.art(panel, layout.box)],
+          signal,
+        ),
+      ];
+      const name = this.text(panel, layout.name, 0x3a);
+      this.write(
+        name,
+        coloredText(this.data?.portrait(battlePerson).name ?? ''),
+      );
+      const text = this.text(panel, layout.text, 0x1f);
+      void Promise.all(art).then(() => {
+        if (signal.aborted) return;
+        this.dialoguePages(
+          panel,
+          text,
+          input.text,
+          3,
+          signal,
+          submit,
+          Math.floor(layout.text.width / 8),
+          manualAdvance,
+        );
+      });
+      return;
     }
-    if (person === 0) this.talkLeft = true;
+    this.storySpeaker(person);
     let target: HTMLElement;
     if (person !== null) {
       const anchor = actorAnchor?.(person);
@@ -591,7 +1070,12 @@ export class CampaignWindows {
       this.write(name, coloredText(this.data?.portrait(person).name ?? ''));
       target = this.text(panel, layout.text, 0x1f);
     } else {
-      this.sand(panel, { x: 160, y: 179, width: 336, height: 144 }, signal);
+      this.sand(
+        panel,
+        { x: 160, y: 179, width: 336, height: 144 },
+        signal,
+        !this.story,
+      );
       target = this.text(
         panel,
         { x: 184, y: 195, width: 312, height: 128 },
@@ -606,7 +1090,49 @@ export class CampaignWindows {
       person === null ? 4 : 3,
       signal,
       submit,
+      0,
+      manualAdvance,
     );
+  }
+
+  private battleGoal(
+    panel: HTMLElement,
+    source: string,
+    signal: AbortSignal,
+    submit: (payload: CommonInputReply) => void,
+  ) {
+    panel.dataset.xingaiBattleGoal = '';
+    const [glyphs] = textPages(source, battleGoalTextWidth >> 3, Infinity);
+    const lines = 1 + glyphs.filter(({ text }) => text === '\n').length;
+    const layout = battleGoalBox(lines);
+    const frame = this.art(panel, layout.box);
+    frame.dataset.xingaiBattleGoalFrame = '';
+    void this.texture('gfx/ui/mark/01.png', [frame], signal);
+    const target = this.text(panel, layout.text, 0x12);
+    target.style.lineHeight = `${battleGoalLineHeight}px`;
+    const page = new TextPages([glyphs], false, true);
+    const paint = () => {
+      this.write(target, page.visible);
+      panel.dataset.xingaiTextState = page.ready ? 'ready' : 'typing';
+    };
+    const advance = () => {
+      if (this.modal) return;
+      if (page.confirm(false)) submit({ kind: 'ack' });
+      else paint();
+    };
+    this.advanceButton(panel, advance);
+    paint();
+    const timer = window.setInterval(() => {
+      if (this.modal) return;
+      if (this.skipHeld) advance();
+      else if (!page.ready) {
+        page.tick();
+        paint();
+      }
+    }, 1000 / 60);
+    signal.addEventListener('abort', () => window.clearInterval(timer), {
+      once: true,
+    });
   }
 
   private dialogueThree(
@@ -617,7 +1143,7 @@ export class CampaignWindows {
   ) {
     const [left, middle, right] = input.persons;
     const spacing = left >= 0 && middle >= 0 && right < 0 ? 72 : 6;
-    const y = this.story ? 84 : 180;
+    const y = dialogueThreeTop(this.story);
     const names: string[] = [];
     input.persons.forEach((person, index) => {
       if (person < 0) return;
@@ -664,22 +1190,48 @@ export class CampaignWindows {
     lines: number,
     signal: AbortSignal,
     submit: (payload: CommonInputReply) => void,
+    columns = 0,
+    manualAdvance = false,
   ) {
-    const page = new TextPages(textPages(text, 0, lines), this.speed() === 0);
+    const page = new TextPages(
+      textPages(text, columns, lines),
+      this.speed() === 0,
+      manualAdvance,
+      this.story,
+    );
     const paint = () => {
       this.write(target, page.visible);
       panel.dataset.xingaiTextState = page.ready ? 'ready' : 'typing';
     };
     let waitMs = 0;
-    let tickMs = 0;
-    const advance = () => {
+    const extraTick = () => !page.ready && page.visible.at(-1)?.text === '、';
+    let tickMs = extraTick() ? 50 : 0;
+    let pressedWhileTyping = false;
+    const advance = (event?: MouseEvent) => {
+      const reveal = event && event.detail > 0 && pressedWhileTyping;
+      if (event) pressedWhileTyping = false;
       if (this.modal) return;
       waitMs = 0;
-      if (page.confirm(this.speed() === 0 || this.skipHeld))
+      if (reveal) {
+        page.reveal();
+        paint();
+      } else if (page.confirm(this.speed() === 0 || this.skipHeld)) {
         submit({ kind: 'ack' });
-      else paint();
+      } else {
+        tickMs = extraTick() ? 50 : 0;
+        paint();
+      }
     };
-    this.advanceButton(panel, advance);
+    const hit = this.advanceButton(panel, advance);
+    if (this.story) {
+      hit.onpointerdown = (event) => {
+        if (event.isPrimary && event.button === 0)
+          pressedWhileTyping = !page.ready;
+      };
+      hit.onpointercancel = () => {
+        pressedWhileTyping = false;
+      };
+    }
     const timer = window.setInterval(() => {
       if (this.modal) return;
       if (!page.ready) {
@@ -689,15 +1241,14 @@ export class CampaignWindows {
           return;
         } else {
           page.tick();
-          if (page.visible.at(-1)?.text === '、') tickMs = 50;
+          if (extraTick()) tickMs = 50;
         }
         paint();
-      } else if (
-        this.skipHeld ||
-        (!this.clickMode() &&
-          (waitMs += 50) >= ([1500, 1000, 2000][this.speed()] ?? 1500))
-      ) {
-        advance();
+      } else {
+        const clickMode = this.clickMode();
+        if (!clickMode) waitMs += 50;
+        if (page.canAutoAdvance(this.skipHeld, clickMode, waitMs, this.speed()))
+          advance();
       }
     }, 50);
     signal.addEventListener('abort', () => window.clearInterval(timer), {
@@ -914,6 +1465,76 @@ export class CampaignWindows {
     this.arrows(panel, signal);
   }
 
+  private trainingChoice(
+    panel: HTMLElement,
+    input: Extract<CommonInput, { kind: 'choice' }>,
+    signal: AbortSignal,
+    submit: (payload: CommonInputReply) => void,
+  ) {
+    const choosingMode = input.layout === 'training-mode';
+    const modes = ['normal', 'duel', 'auto', 'cancel'];
+    const menu = document.createElement('div');
+    menu.dataset.xingaiTrainingChoice = choosingMode ? 'mode' : 'person';
+    this.texture('gfx/ui/mark/01.png', [menu], signal);
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', choosingMode ? '练武场' : '选择武将');
+    if (!choosingMode) {
+      const title = document.createElement('header');
+      title.textContent = '练武场';
+      menu.append(title);
+    }
+    const controls = input.options.map((label, index) => {
+      const row = button(label, () =>
+        submit({ kind: 'choice', selected: [index] }),
+      );
+      row.dataset.xingaiTrainingOption = String(index);
+      if (choosingMode) row.dataset.xingaiTrainingMode = modes[index];
+      menu.append(row);
+      return row;
+    });
+    const cancel = () =>
+      submit({
+        kind: 'choice',
+        selected: choosingMode ? [modes.indexOf('cancel')] : [],
+      });
+    panel.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          cancel();
+        }
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const index = controls.findIndex(
+            (control) => control === document.activeElement,
+          );
+          const step = event.key === 'ArrowDown' ? 1 : -1;
+          controls[(index + step + controls.length) % controls.length]?.focus();
+        }
+      },
+      { signal },
+    );
+    panel.addEventListener(
+      'contextmenu',
+      (event) => {
+        event.preventDefault();
+        if (!choosingMode) cancel();
+      },
+      { signal },
+    );
+    panel.addEventListener(
+      'click',
+      (event) => {
+        if (!choosingMode && event.target === panel) cancel();
+      },
+      { signal },
+    );
+    panel.append(menu);
+    controls[0]?.focus({ preventScroll: true });
+  }
+
   private arrows(panel: HTMLElement, signal: AbortSignal) {
     panel.addEventListener(
       'keydown',
@@ -1023,9 +1644,12 @@ export class CampaignWindows {
       this.caption.replaceChildren();
     }
     const dismiss = new AbortController();
-    const stop = () => dismiss.abort();
+    // Each caption line has a separate Win66.type_page call.
+    let revealed: boolean;
+    const stop = () => {
+      if (!this.modal) revealed = true;
+    };
     window.addEventListener('pointerdown', stop, {
-      once: true,
       signal: dismiss.signal,
     });
     window.addEventListener(
@@ -1044,6 +1668,8 @@ export class CampaignWindows {
       const glyphs = coloredText(effect.text);
       let offset = 0;
       for (const [index, raw] of lines.entries()) {
+        revealed = false;
+        this.caption.dataset.typingLine = String(index);
         const line = this.text(
           this.caption,
           {
@@ -1056,12 +1682,12 @@ export class CampaignWindows {
         );
         let end = offset;
         while (end < glyphs.length && glyphs[end].text !== '\n') end++;
-        if (this.speed() === 0 || this.skipHeld || dismiss.signal.aborted)
+        if (this.speed() === 0 || this.skipHeld)
           this.write(line, glyphs.slice(offset, end));
         else {
           for (let at = offset; at < end; at++) {
             if (stage.aborted) return;
-            if (dismiss.signal.aborted) {
+            if (revealed || this.skipHeld) {
               this.write(line, glyphs.slice(at, end), false);
               break;
             }
@@ -1077,6 +1703,7 @@ export class CampaignWindows {
         }
       }
     } finally {
+      delete this.caption.dataset.typingLine;
       dismiss.abort();
     }
     if (!stage.aborted && effect.style) {
@@ -1210,7 +1837,7 @@ export class CampaignWindows {
     const key = this.data?.portrait(person).resource;
     if (!key) return;
     parent.dataset.portrait = '';
-    this.texture(key, [this.art(parent, rect)], signal);
+    return this.texture(key, [this.art(parent, rect)], signal);
   }
 
   private texture(
@@ -1219,7 +1846,7 @@ export class CampaignWindows {
     signal: AbortSignal,
     fallback?: string,
   ) {
-    void this.content
+    return this.content
       .read(key)
       .catch((error: unknown) => {
         if (!fallback || signal.aborted) throw error;
@@ -1227,7 +1854,7 @@ export class CampaignWindows {
           element.style.backgroundPosition = 'center bottom';
         return this.content.read(fallback);
       })
-      .then((bytes) => {
+      .then(async (bytes) => {
         if (signal.aborted) return;
         const url = URL.createObjectURL(
           new Blob([new Uint8Array(bytes)], {
@@ -1237,36 +1864,49 @@ export class CampaignWindows {
         signal.addEventListener('abort', () => URL.revokeObjectURL(url), {
           once: true,
         });
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        if (signal.aborted) return;
         for (const element of elements)
           element.style.backgroundImage = `url("${url}")`;
       })
       .catch(() => undefined);
   }
 
-  private sand(parent: HTMLElement, rect: WindowRect, signal: AbortSignal) {
+  private sand(
+    parent: HTMLElement,
+    rect: WindowRect,
+    signal: AbortSignal,
+    individualTiles = false,
+  ) {
     const backdrop = this.art(parent, rect);
     backdrop.dataset.xingaiSand = '';
+    backdrop.toggleAttribute('data-xingai-sand-tiles', individualTiles);
     backdrop.style.setProperty('--sand-light', this.color(0x80, '#fff5b7'));
     backdrop.style.setProperty('--sand-shade', this.color(0x83, '#9f8b48'));
     backdrop.style.setProperty('--sand-shadow', this.color(0x85, '#837037'));
     backdrop.style.setProperty('--sand-edge', this.color(0x87, '#6a5925'));
     const strips: HTMLElement[] = [];
+    const step = individualTiles ? 48 : rect.width;
     for (let y = 0; y < rect.height; y += 48) {
-      const strip = this.art(backdrop, {
-        x: 0,
-        y,
-        width: rect.width,
-        height: Math.min(48, rect.height - y),
-      });
-      strip.style.backgroundRepeat = 'repeat-x';
-      strips.push(strip);
+      for (let x = 0; x < rect.width; x += step) {
+        const strip = this.art(backdrop, {
+          x,
+          y,
+          width: Math.min(step, rect.width - x),
+          height: Math.min(48, rect.height - y),
+        });
+        strip.style.backgroundRepeat = 'repeat-x';
+        strips.push(strip);
+      }
     }
     this.texture('gfx/ui/mark/07.png', strips, signal);
   }
 
   private dismiss() {
-    this.sortieAssets?.abort();
-    this.sortieAssets = undefined;
+    this.modalAssets?.abort();
+    this.modalAssets = undefined;
     this.modal?.remove();
     this.modal = undefined;
     this.blockToolbar(false);
@@ -1284,7 +1924,13 @@ export class CampaignWindows {
       control.inert = inert;
   }
 
-  private showMenu(mode: 'main' | 'history' | 'settings') {
+  private showMenu(
+    mode: 'main' | 'history' | 'settings',
+    restoreFocus = () =>
+      (
+        this.prompt.querySelector<HTMLElement>('button:enabled') ?? this.menu
+      ).focus({ preventScroll: true }),
+  ) {
     if (!this.data) return;
     this.dismiss();
     const modal = document.createElement('section');
@@ -1292,48 +1938,59 @@ export class CampaignWindows {
     modal.setAttribute('role', 'dialog');
     const close = () => {
       this.dismiss();
-      (
-        this.prompt.querySelector<HTMLElement>('button:enabled') ?? this.menu
-      ).focus({ preventScroll: true });
+      restoreFocus();
     };
     if (mode === 'main') {
+      const slots = (mode: 'save' | 'load', label: string) => {
+        const control = button(label, () => {
+          this.dismiss();
+          this.open.slots(mode, restoreFocus);
+        });
+        control.dataset.xingaiCampSystemCommand = mode;
+        return control;
+      };
       modal.append(
         button('武將一覽', () => this.open.party('roster')),
         button('持有道具一覽', () => this.open.party('inventory')),
         button('歷史', () => this.showMenu('history')),
         button('設定', () => this.showMenu('settings')),
+        slots('save', '保存'),
+        slots('load', '讀取'),
       );
+      if (this.story && !this.menu.hidden) {
+        const training = button('练武场', () => {
+          if (this.open.training()) this.dismiss();
+        });
+        training.dataset.xingaiOpenTraining = '';
+        modal.prepend(training);
+      }
     } else if (mode === 'history') {
       const items = this.data.history();
+      const log = document.createElement('div');
+      log.dataset.xingaiHistory = '';
+      log.tabIndex = 0;
+      log.setAttribute('aria-label', '歷史情報');
       for (const item of items) {
         const line = document.createElement('p');
         line.style.whiteSpace = 'pre-wrap';
         this.write(line, coloredText(item));
-        modal.append(line);
+        log.append(line);
       }
-      if (!items.length) modal.append('尚無歷史記錄');
+      if (!items.length) log.textContent = '尚無歷史記錄';
+      modal.append(log);
     } else {
-      const label = document.createElement('label');
-      const speed = document.createElement('select');
-      speed.dataset.xingaiTextSpeed = '';
-      ['即時', '快速', '普通'].forEach((name, index) => {
-        const option = document.createElement('option');
-        option.value = String(index);
-        option.textContent = name;
-        speed.append(option);
-      });
-      speed.value = String(this.data.textSpeed());
-      speed.onchange = () => this.data?.setTextSpeed(Number(speed.value));
-      label.append('文字速度', speed);
-      const waitLabel = document.createElement('label');
-      const wait = document.createElement('input');
-      wait.type = 'checkbox';
-      wait.checked = this.data.clickMode();
-      wait.onchange = () => this.data?.setClickMode(wait.checked);
-      waitLabel.append('按鍵翻頁', wait);
-      modal.append(label, waitLabel);
+      modal.append(
+        settingsForm(
+          this.data.settings(),
+          (settings) => {
+            this.data?.applySettings(settings);
+            this.open.settingsChanged(settings);
+          },
+          close,
+        ),
+      );
     }
-    modal.append(button('關閉', close));
+    if (mode !== 'settings') modal.append(button('關閉', close));
     modal.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -1341,7 +1998,7 @@ export class CampaignWindows {
       }
     });
     this.modal = modal;
-    this.prompt.inert = true;
+    this.blockToolbar(true);
     this.surface.append(modal);
     modal
       .querySelector<HTMLElement>('select, button')

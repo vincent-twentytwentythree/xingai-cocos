@@ -1,0 +1,3995 @@
+{
+  "scope": "chrome-opening",
+  "main": "d1890e45a56d8eab7785baf77a71c2b8fab44f79bcc8561be484e04174d29c22",
+  "passed": 249,
+  "pending": [],
+  "runs": [
+    ".xingai/evidence/t29-combat/openings"
+  ],
+  "scenarios": [
+    {
+      "id": "R_000",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_000.json",
+        "sha256": "254dd8cb8a99eccb3643adc32833ee5e4ceb80f3e1fb5a7743be80d6fa8d7fe9"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_001"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_000.json",
+      "status": "passed",
+      "contrast": 49.27,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_000.png",
+      "sha256": "4b747a2e31469deda5a4aeac19e3e1074c9338dc6f9e018db1e3f1165840ccdd"
+    },
+    {
+      "id": "R_001",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_001.json",
+        "sha256": "7eec695a7181cdf89371c684b82fd0b4155d7ad3600ddeb50a2ca9834f9719d6"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_150"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_001.json",
+      "status": "passed",
+      "contrast": 49.27,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_001.png",
+      "sha256": "4b747a2e31469deda5a4aeac19e3e1074c9338dc6f9e018db1e3f1165840ccdd"
+    },
+    {
+      "id": "R_002",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_002.json",
+        "sha256": "d1411391c52f3b73421e3c21c2ce33f40952289931cdd7f6d924a969f9abd6b1"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "决战虎牢关"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_002.json",
+      "status": "passed",
+      "contrast": 48.86,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_002.png",
+      "sha256": "f22bc3e173ac2d193b0b793b51c457d6265a7966d2c934985610da8c2ba2a91b"
+    },
+    {
+      "id": "R_003",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_003.json",
+        "sha256": "2b6c98c40dab7429820bec6388363a345b5da5ebb540321e43b3d958b13e775d"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "洛阳大火"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_003.json",
+      "status": "passed",
+      "contrast": 48.25,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_003.png",
+      "sha256": "b32d42c5edec13d359796528390a412e7a4987c9f6290f6b2ae8023342892978"
+    },
+    {
+      "id": "R_004",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_004.json",
+        "sha256": "221c26fa1591e83e9d4d666f82f1d1003883a56b7df996ed68e8314e00479669"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "王允之死"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_004.json",
+      "status": "passed",
+      "contrast": 41.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_004.png",
+      "sha256": "5c6df44de76ad7f804fb587acd410f6d8e3dace146be6233e262a0daa7abc07f"
+    },
+    {
+      "id": "R_005",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_005.json",
+        "sha256": "5eabdc7989cec65ceeef1cd06f9d8ffd327abf8a525cfc52375d75d9ae41b632"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "父亲之死"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_005.json",
+      "status": "passed",
+      "contrast": 51.48,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_005.png",
+      "sha256": "c0d5f2fc3447831374356db420fbd52214cb13f4404e641cd599fe2095e2263f"
+    },
+    {
+      "id": "R_006",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_006.json",
+        "sha256": "6ad5a284868c130865fc82b35a228e05d9c64abbe7d4c435cf4613eeef6798c6"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "当曹操正与徐州的陶谦交战时，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_006.json",
+      "status": "passed",
+      "contrast": 43.43,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_006.png",
+      "sha256": "66019333d275a21ce37d4244fe7ebf4a39c3c0a461adf41ccbf61f15b0f3d389"
+    },
+    {
+      "id": "R_007",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_007.json",
+        "sha256": "c2b88d2b7b1cbca964bbb2e9c2023c86f6e73d46d8120f5edcf9c44a3b756035"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "书信"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_007.json",
+      "status": "passed",
+      "contrast": 44.56,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_007.png",
+      "sha256": "c7b58340db5c93740b9fcf93b9f671d4853347667c726c71448ce0e9a78ab99c"
+    },
+    {
+      "id": "R_008",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_008.json",
+        "sha256": "5cdae89acf260e314276def0f2bd45c3f65e72d42e6f2a5a2d065651595b9693"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "虎狼之将"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_008.json",
+      "status": "passed",
+      "contrast": 44.48,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_008.png",
+      "sha256": "fb15fca54e6c910add1f1effa4b23f7259643c60dc3589671a11055e01fcc9cb"
+    },
+    {
+      "id": "R_009",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_009.json",
+        "sha256": "d6f1414b6e8674bd22acefcc441a4e04673c661a7336ea34981be93b47ccca65"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "献帝"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_009.json",
+      "status": "passed",
+      "contrast": 50.69,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_009.png",
+      "sha256": "49ebf5f7060596fa5cb42ba147a4c8b062555d3bca6caea43aa135cba63e14a4"
+    },
+    {
+      "id": "R_010",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_010.json",
+        "sha256": "7fa9c67f2a05dacd0f557c5a677e9b495f619d8fe3d279491c7ec6de262ff6f0"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "胡笳的弦音"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_010.json",
+      "status": "passed",
+      "contrast": 45.43,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_010.png",
+      "sha256": "3449041321a441ee5b439ddb8daa37c2e92e29977c8e8581b6c1db1c0436484a"
+    },
+    {
+      "id": "R_011",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_011.json",
+        "sha256": "a6bcd6f831fe73070836e85567d74c2906c3512ca6afb9b3a90bc98d98c96e54"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操遭到張繡和賈詡的突襲，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_011.json",
+      "status": "passed",
+      "contrast": 42.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_011.png",
+      "sha256": "534b568ae9f6e84f0ffa22dbf49243f89dd4bbee150d34d321f72a8ce6656893"
+    },
+    {
+      "id": "R_012",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_012.json",
+        "sha256": "5fdc91871dbb7eaffe7ffc834bf21acbe8c4cb822ec96cd2fbe1e81a89b68462"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "声东击西"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_012.json",
+      "status": "passed",
+      "contrast": 53.48,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_012.png",
+      "sha256": "8d42736f795bc77a9010f724419fe84f54ac4a087aa8828d32f97d4781435370"
+    },
+    {
+      "id": "R_013",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_013.json",
+        "sha256": "83ba3614035d214827eadab9a2d3c76b445a06e66fe110f8345584573f7ed8e1"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操讨伐张绣再次失利，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_013.json",
+      "status": "passed",
+      "contrast": 44.06,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_013.png",
+      "sha256": "5faf7f8e1e8c620cee3eb1f6858e65041d81ee42e14e5e6ef121103ef4daf69e"
+    },
+    {
+      "id": "R_014",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_014.json",
+        "sha256": "bd6198f7b356beea48412b100d5eb57364d6f9c102111e56377f49d090367e68"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "吕布与貂蝉"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_014.json",
+      "status": "passed",
+      "contrast": 51.42,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_014.png",
+      "sha256": "be3d99762cb20f4dee14bef88534bb87bde62a323c6508ed6fef22155adf60e4"
+    },
+    {
+      "id": "R_015",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_015.json",
+        "sha256": "683498503d31c11f833c6e07194f875861ef8e4f0cb63fcc7f500d6b27ee1117"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "白門樓事件"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_015.json",
+      "status": "passed",
+      "contrast": 45.59,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_015.png",
+      "sha256": "00510a28c98860a574c98a45bdb9f9731da7dab31cbb8e12127575997e341e28"
+    },
+    {
+      "id": "R_016",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_016.json",
+        "sha256": "e113ab59f934a4dd04a7fbf1c9d828021de07ff6f6ca9fab34f005c372c07844"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "想念刘备"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_016.json",
+      "status": "passed",
+      "contrast": 44.5,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_016.png",
+      "sha256": "0896030c15ca5be1b345c23037b7916b195aa9e9b98b34591cd2ad24eaebaf72"
+    },
+    {
+      "id": "R_017",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_017.json",
+        "sha256": "cfdd097839b4eb624dccb8b9ab265d9ed013d05d229773ed24b4be0d23316255"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_064"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_017.json",
+      "status": "passed",
+      "contrast": 47.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_017.png",
+      "sha256": "2d21064f4fd9f85a6faa2721acb8567ca6383eb9d55168616b1fc74048dc387a"
+    },
+    {
+      "id": "R_018",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_018.json",
+        "sha256": "f5aaac21c30fda816edc54a3dd28240efc09793073e6844184ae69baf8c03465"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_063"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_018.json",
+      "status": "passed",
+      "contrast": 48.24,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_018.png",
+      "sha256": "ae977772915b6f285dbcb4f182d56ba2fa2bd42f04963b8105a1599720a2f05e"
+    },
+    {
+      "id": "R_019",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_019.json",
+        "sha256": "06a3260e42c1b9564e303eaef8c1c27ac8bd0b25722154902cf17dd572c636d2"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "河北之雄袁紹，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_019.json",
+      "status": "passed",
+      "contrast": 81.11,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_019.png",
+      "sha256": "f9cb351fe81029d2b1586a1b3ffe31eb37717e023744d8a740459b9befc76eaf"
+    },
+    {
+      "id": "R_020",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_020.json",
+        "sha256": "ce08cf3dc87764d5afc9f9a19d19f7cfaabbf6b5130f9562046fe3979392000f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "袁绍之死"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_020.json",
+      "status": "passed",
+      "contrast": 42.86,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_020.png",
+      "sha256": "c39fcd8fb29f2dbeefa3aaacffeb08c7692a4ac739a6fa759324605201daba10"
+    },
+    {
+      "id": "R_021",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_021.json",
+        "sha256": "b942ce805b49c367adc114cca2e9104996390df9b5d481af8912f175730da1e8"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "袁绍之子"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_021.json",
+      "status": "passed",
+      "contrast": 50.65,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_021.png",
+      "sha256": "d1f1b3e684bd5371cebf6a0410447f3d71d32fcaa38244ca0ec923ddca8fa38d"
+    },
+    {
+      "id": "R_022",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_022.json",
+        "sha256": "66b142441c1ba3c1d98953715819da868a956a48025c8637450462727e74da6a"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "等待内讧"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_022.json",
+      "status": "passed",
+      "contrast": 44.57,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_022.png",
+      "sha256": "479f14baa44cfdc6d67be58666897e78b62da9427c3ed5ed654fc49c7feacaa5"
+    },
+    {
+      "id": "R_023",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_023.json",
+        "sha256": "1cb1626ed88b30b371d84ae47db8d44278418a1b2053da6ba76890d1d5e59fe7"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "特权"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_023.json",
+      "status": "passed",
+      "contrast": 52.26,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_023.png",
+      "sha256": "6b73b0b164f77c32e3021ce339f4982eb8e36b279ff70f07c833199602475a94"
+    },
+    {
+      "id": "R_024",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_024.json",
+        "sha256": "48e8c6a055f856630ca889b63474763eed60ab618fe1ca71a35477398d44df44"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_024.json",
+      "status": "passed",
+      "contrast": 41.25,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_024.png",
+      "sha256": "3e732f51ef6d41045977ceab68041ce66b4142a3f999b48b3b8353a452309831"
+    },
+    {
+      "id": "R_025",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_025.json",
+        "sha256": "0db4b9ed542579a1e21d30336aad70607fd272088d191f563ee04d6c0c9ade89"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_066"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_025.json",
+      "status": "passed",
+      "contrast": 45.59,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_025.png",
+      "sha256": "00510a28c98860a574c98a45bdb9f9731da7dab31cbb8e12127575997e341e28"
+    },
+    {
+      "id": "R_026",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_026.json",
+        "sha256": "74a2f8b3637d3d601dcd891cf8b408e78719f2600b35baa1cd751cd27fae2c27"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "曹操南下"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_026.json",
+      "status": "passed",
+      "contrast": 39.57,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_026.png",
+      "sha256": "e1a154fac1db218e9943a378df8bb1cd9576cb7e463f039e7def9006cab0a40e"
+    },
+    {
+      "id": "R_027",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_027.json",
+        "sha256": "9a56dc74552d281a525e11ca23cd952cd57e130f5649d5742505bad2f3b65a61"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "许都 曹丕府"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_027.json",
+      "status": "passed",
+      "contrast": 45.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_027.png",
+      "sha256": "59feaf3bda19740e273fb909e7675b7ebd7b305ef7d7051563f63b5d26e93f7b"
+    },
+    {
+      "id": "R_028",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_028.json",
+        "sha256": "098f8ac0fdd793929fe40d94e8ee85913b72ed0d68cfe9076b4e874fc5791b7e"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "無敵張翼德"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_028.json",
+      "status": "passed",
+      "contrast": 71.17,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_028.png",
+      "sha256": "2797fb5509d88cc9c02303ca299f3610391f6068b36395aadf9b7ecff84a262b"
+    },
+    {
+      "id": "R_029",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_029.json",
+        "sha256": "f86f1e1f822b782478eef100abb8da9f2cc6d622f1d0a84a9fc9128b20ad921f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "关羽的誓约"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_029.json",
+      "status": "passed",
+      "contrast": 56.53,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_029.png",
+      "sha256": "29ec1f65b0647b0d85e1bed99eab3a0851afe92bc986199286c3b8d0dabbcaac"
+    },
+    {
+      "id": "R_030",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_030.json",
+        "sha256": "c605737f4c5459aeb42d94495f29f5aa0addb606f178dc62ba6034d2a3618b01"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操帶領大軍南征，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_030.json",
+      "status": "passed",
+      "contrast": 65.73,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_030.png",
+      "sha256": "5d52512712fc5107c5d7d8ee241a4c677875264e7aa874707822bbf61f858223"
+    },
+    {
+      "id": "R_031",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_031.json",
+        "sha256": "8805081023fc7ceb81264b71a4c9cb5bcd96a42ee5a5a9b3b9423f62bdca3b18"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_077"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_031.json",
+      "status": "passed",
+      "contrast": 46.02,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_031.png",
+      "sha256": "9e4153204a0e9da2badeaceb526f160991ed9df1bf59a9a991caaaf6620841b2"
+    },
+    {
+      "id": "R_032",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_032.json",
+        "sha256": "16c482cab3e181f2ddcc594dde58c46f0ddc1f08653794804e042c31c5147385"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "馬騰入京被殺，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_032.json",
+      "status": "passed",
+      "contrast": 83.93,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_032.png",
+      "sha256": "4d336136d75c16499c2b43435008635e87d160f07b5217dd8ac062cabb694e16"
+    },
+    {
+      "id": "R_033",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_033.json",
+        "sha256": "e0a39d863d9f652a5799e13e093ac4de90a39ccc5c07ef664162b8cc6e03f26a"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "孔明的计策"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_033.json",
+      "status": "passed",
+      "contrast": 45.9,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_033.png",
+      "sha256": "33fcc8210d34e61b56b74a297562d754d4e2e7b37b9684353c70286d378bf0c7"
+    },
+    {
+      "id": "R_034",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_034.json",
+        "sha256": "c7ba653f2a3479f8aef4d4d05d8e9c68a5a238da91bf881f2f658d72ff4e944b"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "程昱的自白"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_034.json",
+      "status": "passed",
+      "contrast": 58.52,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_034.png",
+      "sha256": "ea15d8045a7706e77ef9d10d90f66395de9098997d32029fb7d55cdbe830b106"
+    },
+    {
+      "id": "R_035",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_035.json",
+        "sha256": "6f9324c51eeb45d04855d1db0bfdc31bde24d9314a9aff45c6e502427021d1f6"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "同样的天空下"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_035.json",
+      "status": "passed",
+      "contrast": 58.12,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_035.png",
+      "sha256": "ac050c922cc94d8c41e182e5f5e802cd2b0d0038d1ff164125cbf52ef2ade79b"
+    },
+    {
+      "id": "R_036",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_036.json",
+        "sha256": "732f1615eec6a428f3dd733686078541094502f4b15a6fa27a59303621cb8cdb"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "汉中  曹操军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_036.json",
+      "status": "passed",
+      "contrast": 58.51,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_036.png",
+      "sha256": "8986c29457c8f53fdbce4652cfd1910ff8a8843aab3f664b61b46a3375322da9"
+    },
+    {
+      "id": "R_037",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_037.json",
+        "sha256": "868db428140a371641408f3cbdaf4894a4224d15fc0311e7654b0a8c71b6a982"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "守卫粮仓"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_037.json",
+      "status": "passed",
+      "contrast": 57.65,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_037.png",
+      "sha256": "7f5b7a35590c907101c4cf305740554e7655acb768ccaf468f5971cde5b67045"
+    },
+    {
+      "id": "R_038",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_038.json",
+        "sha256": "46e41f7b8a5cd827f12268a019e3aef01af3797a46b175496869dbb3db110192"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "魏吴秘密同盟"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_038.json",
+      "status": "passed",
+      "contrast": 45.37,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_038.png",
+      "sha256": "088ecb925a0ff0abc758f3b239f8c114193566083d9393f0bd902b1b02f3849c"
+    },
+    {
+      "id": "R_039",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_039.json",
+        "sha256": "425de9a09351d27638073c93cf221fbdfe14e27b9929ff178e3cd217df04a0d7"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "遭曹军击败的关羽"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_039.json",
+      "status": "passed",
+      "contrast": 43.53,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_039.png",
+      "sha256": "b9e3f72ce7231e3cc5983486efad904b7059201228a62cec0631eacf6c60b065"
+    },
+    {
+      "id": "R_040",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_040.json",
+        "sha256": "11de1b2898d0bb7e09d6521b80ef900065c45d32ef63c53f86ef0597c6f7c921"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "在阳平关战败的蜀军"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_040.json",
+      "status": "passed",
+      "contrast": 44.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_040.png",
+      "sha256": "919522723b4b38a0db026f72c8214cfc2524825a7b08660013488c50be02ff60"
+    },
+    {
+      "id": "R_041",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_041.json",
+        "sha256": "3a4b7e2a33ea08c1daa4867ecf682bb4a636bc48756ebeed977f37b136035466"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "蜀军"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_041.json",
+      "status": "passed",
+      "contrast": 43.85,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_041.png",
+      "sha256": "9bc4d67f1a1e8d132f5443991ae78c64a6cef6ac18cf929e8b4a11140458d1a8"
+    },
+    {
+      "id": "R_042",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_042.json",
+        "sha256": "2b63084e6494dfa9bb1d2d1c4b655baf23279f3836be205f7e89ad3bafd81fa4"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_042.json",
+      "status": "passed",
+      "contrast": 41.71,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_042.png",
+      "sha256": "01ac2e1042f47d4370efc1102d1761a9e8bb0b4d6eae89e414d7e26a4b8392d8"
+    },
+    {
+      "id": "R_043",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_043.json",
+        "sha256": "65921c474fce90b2340f2ba9853e6578dc31b7a795c14c77bd6bd7e9f305161d"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_043.json",
+      "status": "passed",
+      "contrast": 42.34,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_043.png",
+      "sha256": "2d564047a4e9af614298e0c0c1318bfa165be6b376d25a4272355d063afb52d3"
+    },
+    {
+      "id": "R_044",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_044.json",
+        "sha256": "a07ca7ce8a899e695e6507be03f5585b0f533a2758ed19e9ee76b0b7d79ef3b7"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "在赤壁战败的东吴军"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_044.json",
+      "status": "passed",
+      "contrast": 43.26,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_044.png",
+      "sha256": "e2ad44fd659b411b30b3d1c08a416e62b85294776c733341c77b90577ec87cc9"
+    },
+    {
+      "id": "R_045",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_045.json",
+        "sha256": "6057b8c4bf8f8bb87f896e7272b46357c94ff73c6b176ff53072ae34f5258a7d"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "险要之地濡须口被攻陷的吴军"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_045.json",
+      "status": "passed",
+      "contrast": 43.65,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_045.png",
+      "sha256": "7d121627e15ad983a2a465b1368e0f13638de7a7df53b9fde719314e605fb372"
+    },
+    {
+      "id": "R_046",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_046.json",
+        "sha256": "140bb2b01f86fda679240be113ff84e7d713e8c7db7e1e9441e0011d8834410f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "死兆星的光芒"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_046.json",
+      "status": "passed",
+      "contrast": 42.68,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_046.png",
+      "sha256": "7ce5b98697700cf69b6cc84f5816f2fbb4ef51028469ea988884d24e21ed91f5"
+    },
+    {
+      "id": "R_047",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_047.json",
+        "sha256": "a4a23dd542464bec259b8021cf23e2a22600d593dd10134aa47dd3b00b2e1bf7"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "桃园梦断"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_047.json",
+      "status": "passed",
+      "contrast": 50.61,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_047.png",
+      "sha256": "3bc096e6f8165bc46a49991494c0df42c58297982d819e2f259b6006a3c7df14"
+    },
+    {
+      "id": "R_048",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_048.json",
+        "sha256": "2bcb3459726fc7f46f780120eaabdbd4a4112c6230b2dcc90d0fdd53ad5ae762"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "关羽降曹"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_048.json",
+      "status": "passed",
+      "contrast": 50.65,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_048.png",
+      "sha256": "ea66f2801a6b1a052f0680ec4c5fa4bbf958d3edf1872f055d3cad73d397e9bd"
+    },
+    {
+      "id": "R_049",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_049.json",
+        "sha256": "0f93a4b34846576daa7affdc21303393438754baa470674f418320084ec93540"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "红色祭坛"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_049.json",
+      "status": "passed",
+      "contrast": 44.52,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_049.png",
+      "sha256": "d2df16085f294a22a97f6cebadc665edb3f78b16034c78a71557196953d31d56"
+    },
+    {
+      "id": "R_050",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_050.json",
+        "sha256": "722fd38d8e6cbbde9f98ee3d0137e0c785a6584933fae4ce6d7f9292e6ca907f"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "夏侯惇與司馬懿至地穴調查神秘祭壇，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_050.json",
+      "status": "passed",
+      "contrast": 29.63,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_050.png",
+      "sha256": "48cabd1dad354142e61a8a0f31237ddd1128e9726f66404214ed85a1d9eccb97"
+    },
+    {
+      "id": "R_051",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_051.json",
+        "sha256": "20cade2f85ad2219ffbf3d7690a5d600e1f6a07c1b83c1033aca8bb9399ba5ef"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "周瑜败走"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_051.json",
+      "status": "passed",
+      "contrast": 50.62,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_051.png",
+      "sha256": "7b2f5e9493d24392cd3fb3ec0438b281c7ee64393a72384683d3899a1bef7c53"
+    },
+    {
+      "id": "R_052",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_052.json",
+        "sha256": "9bd7bc07eae2817adb529f70b67d8ef46e928463cd64d37ee59cd9d5e97e4c80"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "吳的滅亡"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_052.json",
+      "status": "passed",
+      "contrast": 69.54,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_052.png",
+      "sha256": "7ff491bcef5fd96aab9af3b117326c129469c90a285cee0e0aec744df95495c6"
+    },
+    {
+      "id": "R_053",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_053.json",
+        "sha256": "a12cd9a25d7ad7fd41179163ad7b5a6b10a8ced23a6a4b0fa4dfadab0db5a943"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "洛神赋"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_053.json",
+      "status": "passed",
+      "contrast": 44.85,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_053.png",
+      "sha256": "6682ab2f2709eea1beb1fd6703628367f1a0350cf6040300762365fe096ffac8"
+    },
+    {
+      "id": "R_054",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_054.json",
+        "sha256": "58d3b9ad62f91dd5f39a67cfa80f4974263c33a08619a6f5ef2e0a1390d09003"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操击破了蜀军，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_054.json",
+      "status": "passed",
+      "contrast": 41.93,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_054.png",
+      "sha256": "f6ada7e1991e01ba307a6140a419f3e36fd457ea24729d6cdc2575006b0ae4e6"
+    },
+    {
+      "id": "R_055",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_055.json",
+        "sha256": "013261aec27720e93161ff399234f0ba47499ad88e183742b604bb88cc2f44ff"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "蜀军由成都北上，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_055.json",
+      "status": "passed",
+      "contrast": 43.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_055.png",
+      "sha256": "234a7a70da2616d89a04e6b0b87e670136bcbf316569d8a279c100eb29d8898c"
+    },
+    {
+      "id": "R_056",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_056.json",
+        "sha256": "e89773ae68e23c754b441152b40ff667218f4a132542f5806185f4ec30efaffe"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_097"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_056.json",
+      "status": "passed",
+      "contrast": 44.71,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_056.png",
+      "sha256": "3ceef8d1c233a6e64129cc16db7a7083578bc6123a8a04d2bccf719ed4b568b5"
+    },
+    {
+      "id": "R_057",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_057.json",
+        "sha256": "4d79d0ee56f7f1881a24d0502ae81297b3a59203a8ddaff151e564822d567535"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "似夢非夢"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_057.json",
+      "status": "passed",
+      "contrast": 53.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_057.png",
+      "sha256": "f8f79c16da71d98ac5cb30ccf8063391486a884dcd0a97d84a4573b50d3ca377"
+    },
+    {
+      "id": "R_058",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_058.json",
+        "sha256": "28c304a602412f433a98663412cf1e09327d4146530a7c0b5ddbb64a09dda468"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "走向新时代"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_058.json",
+      "status": "passed",
+      "contrast": 38.92,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_058.png",
+      "sha256": "87075d2238530cfad0425ce2babbab84cd2eb1fe37955f8e57cbe6e316b49738"
+    },
+    {
+      "id": "R_059",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_059.json",
+        "sha256": "7104420af3d84506d880c613b890e847e9769c81834de4799c636dfe0bb6c1e7"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "麥城  張遼军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_059.json",
+      "status": "passed",
+      "contrast": 58.96,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_059.png",
+      "sha256": "4df99517ea543904f8cb52e59d440464e3d87faa371ca46cc7936af2a3b6339b"
+    },
+    {
+      "id": "R_060",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_060.json",
+        "sha256": "127ee7aa9be54f0b663b736c67404b4df496d645edd668f6560f70d953d1517b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "看來計畫進行得很順利， 劉備的身上有著強烈的帝王氣運， 而且性格不太強硬，比較容易控制。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_060.json",
+      "status": "passed",
+      "contrast": 48.17,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_060.png",
+      "sha256": "969e0cef52940b0514e71fd9aedd19c01d38705b2834d5bc4cf22fbe6649f86b"
+    },
+    {
+      "id": "R_061",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_061.json",
+        "sha256": "44efa562fce905a91d71023069239203d5a2214c7c172fc3b7c00296e0430ea0"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "长安  王允府"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_061.json",
+      "status": "passed",
+      "contrast": 58.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_061.png",
+      "sha256": "228280181a22ceb0bf7d8d1e4f9ad38665838386f62c8cc84fdc236f25c8409c"
+    },
+    {
+      "id": "R_062",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_062.json",
+        "sha256": "8a4cf90651924f823a39f96aebfa890a775d89c9a75deb5feb291aa32c7b840d"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "连环计"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_062.json",
+      "status": "passed",
+      "contrast": 48.31,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_062.png",
+      "sha256": "e9366102631dc160579292e34041f835678c6257cc9bcb492c8de13e921a0abd"
+    },
+    {
+      "id": "R_063",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_063.json",
+        "sha256": "b17801d9dd722e69796fe19f6a5e567430f4b4112ea8bc06ac3a5a6559af78e9"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "分别"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_063.json",
+      "status": "passed",
+      "contrast": 48.24,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_063.png",
+      "sha256": "ae977772915b6f285dbcb4f182d56ba2fa2bd42f04963b8105a1599720a2f05e"
+    },
+    {
+      "id": "R_064",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_064.json",
+        "sha256": "43ec3d42594ac13ffce1c5f8a57b5054a7749fd62a8ec4f04eb1ed0c7b6a5b6f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "疑惑"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_064.json",
+      "status": "passed",
+      "contrast": 47.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_064.png",
+      "sha256": "2d21064f4fd9f85a6faa2721acb8567ca6383eb9d55168616b1fc74048dc387a"
+    },
+    {
+      "id": "R_065",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_065.json",
+        "sha256": "5fa26178287f017b7fe643f060070e90f8054d754012f43b5bb1d86bc8960449"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "下邳城外  曹操军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_065.json",
+      "status": "passed",
+      "contrast": 46.14,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_065.png",
+      "sha256": "be50fd35b780f7e785fed733b4432ab94f38ea858c62d120bf112c78ab59ab62"
+    },
+    {
+      "id": "R_066",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_066.json",
+        "sha256": "e3720da97462db95393af05f57fafec6ac0d719451fe2c57d1e34135350e4400"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_015"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_066.json",
+      "status": "passed",
+      "contrast": 45.59,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_066.png",
+      "sha256": "00510a28c98860a574c98a45bdb9f9731da7dab31cbb8e12127575997e341e28"
+    },
+    {
+      "id": "R_067",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_067.json",
+        "sha256": "0efc10c84bc1bb6e2e8306f5341d1a5cf8467df1d898955068da2a44bcfc2375"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "白馬 蔡琰住處"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_067.json",
+      "status": "passed",
+      "contrast": 54.22,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_067.png",
+      "sha256": "6c457c9a035b91b0f750c64da2367d6fe3a8710892358b4c218705c5a7693055"
+    },
+    {
+      "id": "R_068",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_068.json",
+        "sha256": "b82b9b6f67a88af679db81273bd46268206283518dc664e1b63d6ec45e94bd75"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "飞将末路"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_068.json",
+      "status": "passed",
+      "contrast": 61.81,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_068.png",
+      "sha256": "220997d106580cfd58e8a883497d1bd8b8d5ba78e699f5319c177b80390d99e7"
+    },
+    {
+      "id": "R_069",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_069.json",
+        "sha256": "d95dfffe5006c4ae84fed585c4cf25545d863c840e08a656f0cceb27813e0f2f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "下邳城外  曹操军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_069.json",
+      "status": "passed",
+      "contrast": 46.14,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_069.png",
+      "sha256": "be50fd35b780f7e785fed733b4432ab94f38ea858c62d120bf112c78ab59ab62"
+    },
+    {
+      "id": "R_070",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_070.json",
+        "sha256": "4199ef443159582333062d54dd26ce6dc0b0478d82c3b8a1cd7a4352fc792501"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "雒城外  劉備军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_070.json",
+      "status": "passed",
+      "contrast": 46.71,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_070.png",
+      "sha256": "3b12102d038e534c0dbecb04bd07cd22de539f79c657740649147bf4b454ef63"
+    },
+    {
+      "id": "R_071",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_071.json",
+        "sha256": "258fb7af9a29a69ab95f5e613306402579253c9eef00548450c1ac24db82b859"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "武聖悲歌"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_071.json",
+      "status": "passed",
+      "contrast": 44.94,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_071.png",
+      "sha256": "72fbfb71641951b1ffcf364aefa373de8c6d597d7580eea3078ce854ff4fee4b"
+    },
+    {
+      "id": "R_072",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_072.json",
+        "sha256": "325647de6b0302c2b4bbf9df889b70dd41943750c3d7d06e6a5b1bef44b25e6c"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "設置"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_072.json",
+      "status": "passed",
+      "contrast": 48.85,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_072.png",
+      "sha256": "9d3da6b80c72c38ccf75a88bf1534388c2bf217306d4975f27fbabdb5a4db800"
+    },
+    {
+      "id": "R_073",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_073.json",
+        "sha256": "a3a1fa579dba777f3886f964edcb56e84ffdcd74479765d6a22528bb242bf26b"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "曹操接受了王允的委托，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_073.json",
+      "status": "passed",
+      "contrast": 42.31,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_073.png",
+      "sha256": "02afe296643ef725adc4fe3287176ace34de82768f7f5608f5c592027399cb78"
+    },
+    {
+      "id": "R_074",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_074.json",
+        "sha256": "deb4effeb96689e3d8ba59462748f7746dac490b8cd9981fa1e867aad454e98d"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "徐州城外  劉備军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_074.json",
+      "status": "passed",
+      "contrast": 49.74,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_074.png",
+      "sha256": "72940d125afb882be3c64c1c3d68e9f043753dc10c9410223a78186f34456c20"
+    },
+    {
+      "id": "R_075",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_075.json",
+        "sha256": "5e66bfdff62f9100c79bc1e51ecb090ce8354d1c07acea64b07a6c860b0208c7"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "呂布殞命"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_075.json",
+      "status": "passed",
+      "contrast": 45.58,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_075.png",
+      "sha256": "61d8e759989c81a2743620c14169e424d611d24a37f36cd318af167a4613b978"
+    },
+    {
+      "id": "R_076",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_076.json",
+        "sha256": "d2cd8e24e61476d77158bd7c616627a81f386b3762320813ff4fa3a1ae6a5417"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "董卓殘暴無度，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_076.json",
+      "status": "passed",
+      "contrast": 78.58,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_076.png",
+      "sha256": "d2c409f73b57575acf606f2c9f42207cb8c541727cf19301e0e4b5ee5d60c5e8"
+    },
+    {
+      "id": "R_077",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_077.json",
+        "sha256": "91a31eb903fff5676e0476ffd55e6df1edfb2fd77a300922386064a628ec2aad"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "西涼軍的奇襲"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_077.json",
+      "status": "passed",
+      "contrast": 46.02,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_077.png",
+      "sha256": "9e4153204a0e9da2badeaceb526f160991ed9df1bf59a9a991caaaf6620841b2"
+    },
+    {
+      "id": "R_078",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_078.json",
+        "sha256": "af5a114b4b4131379e9e5074c8f792fc7ebfbb0d6fd2ef67f450f53d01014b2d"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "大意失荊州"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_078.json",
+      "status": "passed",
+      "contrast": 70.13,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_078.png",
+      "sha256": "812159264327e350c7a54f724f0ee7034ffe8eab4fb89b26640eefde309a68f6"
+    },
+    {
+      "id": "R_079",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_079.json",
+        "sha256": "0418927a7abae93f4ea8359b58b1595c4ee825aaf9575ea2e94d49a77d3e6168"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "遭到魏吳聯軍军击败的关羽"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_079.json",
+      "status": "passed",
+      "contrast": 42.82,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_079.png",
+      "sha256": "302c949451ce6d4d90a252639242f7a4a6dd6e17b22de4aa9c02f12637757fc3"
+    },
+    {
+      "id": "R_080",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_080.json",
+        "sha256": "ea0d77a0b333b20c35c280deac6ffbee5e7c3c0e0641c627a0f07d96b060590e"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "絕望之火"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_080.json",
+      "status": "passed",
+      "contrast": 39.6,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_080.png",
+      "sha256": "aebcf60c265c0ef3265015ebf669c39710ae9a0ddb89a24c879a04c0dd5842f0"
+    },
+    {
+      "id": "R_081",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_081.json",
+        "sha256": "0c7a005cf7b88bea62e8015a87d64e7ce1c95f16244d7b6bae837bfe3b4a65bc"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "汜水關的強敵"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_081.json",
+      "status": "passed",
+      "contrast": 75.11,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_081.png",
+      "sha256": "a15b01aac716d20fcfdf62131ce00bd6ebafa9cf6ab6aae0c2d0ae7f80bf54a5"
+    },
+    {
+      "id": "R_082",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_082.json",
+        "sha256": "86f439bc7ccea2f399ee1e62e67987ec9e8fc5d5025e096ac4ab631b8625f904"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "螳螂捕蟬"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_082.json",
+      "status": "passed",
+      "contrast": 78.34,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_082.png",
+      "sha256": "bcc51d815cb08b5d3e9463fb93423b839f6fad443ffc7037f3c8f0deefb76b4e"
+    },
+    {
+      "id": "R_083",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_083.json",
+        "sha256": "cbbdeed301d88932d4d647c59ba5719946c639516d4f4992577660bdbe3e5708"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "孫權的陰謀"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_083.json",
+      "status": "passed",
+      "contrast": 65.18,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_083.png",
+      "sha256": "38c5f8b6fc8e2e38f00a5f44174859095e28139620e77fd0e684fc4d5fc8e808"
+    },
+    {
+      "id": "R_084",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_084.json",
+        "sha256": "07d294902b1555d20fe4090b731f4919501fa8d61d22b9d7f947ecd01838204b"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "兵敗虎牢关"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_084.json",
+      "status": "passed",
+      "contrast": 49.16,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_084.png",
+      "sha256": "906f6d5973ccbb47a8a972ff96d6bb387a809f89614e26fc2729d3166854a3a5"
+    },
+    {
+      "id": "R_085",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_085.json",
+        "sha256": "10fc618c35c99a059e9d570c13c5b16de73f3b8e83551b950cfcb6a3c7d7bc97"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "董卓焚城"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_085.json",
+      "status": "passed",
+      "contrast": 48.28,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_085.png",
+      "sha256": "4bf6785cac315e9ae133d5409fc6903196852d2fcd77d2e08566bcb097d27743"
+    },
+    {
+      "id": "R_086",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_086.json",
+        "sha256": "53960f341d456496273a90e419610d8fe8f3483dc5dbb23b34e58777d4ce9999"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "当曹操正与徐州的陶谦交战时，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_086.json",
+      "status": "passed",
+      "contrast": 43.43,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_086.png",
+      "sha256": "66019333d275a21ce37d4244fe7ebf4a39c3c0a461adf41ccbf61f15b0f3d389"
+    },
+    {
+      "id": "R_087",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_087.json",
+        "sha256": "ae798f5f925d8728475dd9bce86703a9a18b0d27f27660c6f1960d748435072d"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "呂布趁著曹操不在時偷襲濮陽，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_087.json",
+      "status": "passed",
+      "contrast": 77.2,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_087.png",
+      "sha256": "23ae2b8a148afbc4ac6b1fad103dff02d340866cd6b80d9486504ccd06c996e7"
+    },
+    {
+      "id": "R_088",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_088.json",
+        "sha256": "614015bc8ec602e127fd34218957e6f19ab27cd94d1f44e4639b7aba18035f91"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "因為呂布的背叛，劉備軍面臨腹背受敵 的窘境。劉備無奈之下，只好主動與呂 布和解，希望呂布能夠網開一面。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_088.json",
+      "status": "passed",
+      "contrast": 56.69,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_088.png",
+      "sha256": "834fb390b3eaaccc71cd5a7c89540cc6f29f9645d97e026f7fe4bcc647fdb6b5"
+    },
+    {
+      "id": "R_089",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_089.json",
+        "sha256": "44838f7b59658c6d5d79ff5358c0b75a07814e9bedc33dbd1829ada82e411a9d"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "五丈原 魏軍軍營"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_089.json",
+      "status": "passed",
+      "contrast": 49.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_089.png",
+      "sha256": "ad3e91032c27159a4b3a78c118697b9f844d145bf7f10eb8385ae716a926a937"
+    },
+    {
+      "id": "R_090",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_090.json",
+        "sha256": "681c4153fde8c4a5c2b023d3a843cc1e45f41a816e49436e3dc34c63f7e1bf9f"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "五丈原 魏軍軍營"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_090.json",
+      "status": "passed",
+      "contrast": 49.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_090.png",
+      "sha256": "ad3e91032c27159a4b3a78c118697b9f844d145bf7f10eb8385ae716a926a937"
+    },
+    {
+      "id": "R_091",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_091.json",
+        "sha256": "d40a455e0ec0a86c44b3e61dfa39ae8e6d9c4439496ee6f729106405a54903ec"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "魔王的反擊"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_091.json",
+      "status": "passed",
+      "contrast": 58.31,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_091.png",
+      "sha256": "242a7c2062d9ddb085b63bacefc11cec3bac923fd3f5fa9319a2acd1c97040cd"
+    },
+    {
+      "id": "R_092",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_092.json",
+        "sha256": "82240c17f2abfb28e340b524961d94c3f13cc9169ef4b6da466d002f3e530272"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "五丈原  曹操军主营"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_092.json",
+      "status": "passed",
+      "contrast": 58.78,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_092.png",
+      "sha256": "1919fb9ee3d5c3f2f85c5a107de7e8069df5e2b452cce99adbc22cbb38a3a6d4"
+    },
+    {
+      "id": "R_093",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_093.json",
+        "sha256": "4d9372cc78994133b63ab5464d5a1ded4c4073e0f4295273fe93122d0cf295c8"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "夢幻關卡"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_093.json",
+      "status": "passed",
+      "contrast": 53.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_093.png",
+      "sha256": "5122eba142242d91c7230eed46dfab8ff89b2b6d134f5cabb0e9d2fce19940df"
+    },
+    {
+      "id": "R_094",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_094.json",
+        "sha256": "de78f142242e499e1cae8b18ea12c1d38c73353f57414edfc18a30740332a2be"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "過河拆橋"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_094.json",
+      "status": "passed",
+      "contrast": 47.6,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_094.png",
+      "sha256": "4eff061792a8f2278f3ef5a3e364cde666b0d3a46af64acc822f64d002e67945"
+    },
+    {
+      "id": "R_095",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_095.json",
+        "sha256": "ab45394281c6c13deef12a3b23325b2aa4452b98b5c2005173117b2b4a635ed3"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "穰山郊外"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_095.json",
+      "status": "passed",
+      "contrast": 50.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_095.png",
+      "sha256": "6606f157c8502aa755d6336124fd06c8f0d2239890175f5cc49c274358a1a44c"
+    },
+    {
+      "id": "R_096",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_096.json",
+        "sha256": "35a2380be4f450479766f2f13b2b901248719a598d886833fb361bd1fff26b9b"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "鄴 呂舞衣軍軍營"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_096.json",
+      "status": "passed",
+      "contrast": 49.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_096.png",
+      "sha256": "89368b446adc7f6d4bacd6c168469862d8f77ab32206297c20d2cb81a5b8355e"
+    },
+    {
+      "id": "R_097",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_097.json",
+        "sha256": "28d5b4be4ff6cf660fb69384e2e4377313c95584f1ff40f027848f44cc9e44cb"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "關嫣的決心"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_097.json",
+      "status": "passed",
+      "contrast": 44.71,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_097.png",
+      "sha256": "3ceef8d1c233a6e64129cc16db7a7083578bc6123a8a04d2bccf719ed4b568b5"
+    },
+    {
+      "id": "R_098",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_098.json",
+        "sha256": "cb7da135fc40b066a678349b2411b3b8b5e9c1bcad2abc4d926acc9978addbad"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "魔王的幫兇"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_098.json",
+      "status": "passed",
+      "contrast": 58.27,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_098.png",
+      "sha256": "f9906f0bb369227e46b9be58e987a4aff95e80ddf070999de561c468c66d371e"
+    },
+    {
+      "id": "R_099",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_099.json",
+        "sha256": "ee523825875b050547106dc10b1c3990b899c9d0e2ffee70a072af336d526120"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "華山 樹林裡"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_099.json",
+      "status": "passed",
+      "contrast": 51.4,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_099.png",
+      "sha256": "ce5bfc76fa476ba79c0867ba6fff9ab4ae3a01f9fb19b91e9f0a94c8847fb830"
+    },
+    {
+      "id": "R_101",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_101.json",
+        "sha256": "f13b740e0eb0ff5db3047cc2b2d9478ff7b27458914f78778d648864c24cc722"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "以德報怨"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_101.json",
+      "status": "passed",
+      "contrast": 44.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_101.png",
+      "sha256": "385f73586da66c41c689328b01958e36ea43d9e7ba02ac940bcde4a8bd713c61"
+    },
+    {
+      "id": "R_102",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_102.json",
+        "sha256": "5b15f25db7b1183fd7a49428d85743088975c8eaddb7957f89ed7228053c11de"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "荊州 劉表官邸"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_102.json",
+      "status": "passed",
+      "contrast": 51.97,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_102.png",
+      "sha256": "7f21682eb7e7e674bbcf00558648e4f1fb38f92ed79d0ff2839d7705e220d65e"
+    },
+    {
+      "id": "R_103",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_103.json",
+        "sha256": "99e10c62ca8fb3cd20cfd093adb2c8872d437011b7f5c441618432c9c77e2a64"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "通關條件"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_103.json",
+      "status": "passed",
+      "contrast": 43.84,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_103.png",
+      "sha256": "9261f5a1cd04129a126931d6ea5504131b5f926f699a5d971f5f91f6904c8c6f"
+    },
+    {
+      "id": "R_104",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_104.json",
+        "sha256": "6c14db9f1c0820162adb806a3dca7413cd6a21f784cdfbac8c0dd3b7e18d02df"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "呂舞衣的下場"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_104.json",
+      "status": "passed",
+      "contrast": 51.53,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_104.png",
+      "sha256": "727da709f0c872b0325a8ba463c5503508d1cb2b24ab0e83ac46b140b0e7a66f"
+    },
+    {
+      "id": "R_105",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_105.json",
+        "sha256": "1cd5e23c60be2ee9ebaefd96c39c79935174ae65e7160127760762c9b85fef1b"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "戰後"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_105.json",
+      "status": "passed",
+      "contrast": 48.02,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_105.png",
+      "sha256": "e8d14856bbd95701d324da47d31e1e2bb8a1ba0c43a9b251522a09c3e9d8ad47"
+    },
+    {
+      "id": "R_106",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_106.json",
+        "sha256": "3973e0c1c52cf4b833cfb84acd647652deccd45bd7ca1509c70bd759c9d52fab"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "擊敗了凌霄與項羽以後， 曹操等人立刻在現場搜索劉備的蹤跡， 但是僅僅只找到相關的私人物品。 看來左慈等人提前一步將劉備給帶走了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_106.json",
+      "status": "passed",
+      "contrast": 59.16,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_106.png",
+      "sha256": "c1bae1e680882e92d1b0e8434d3de712a17fe9bfabfcfc20bb5701f63b679d1d"
+    },
+    {
+      "id": "R_107",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_107.json",
+        "sha256": "4076079dad9fe364db0123024a9386e828b0f204076a8ab30006fdc6f8223ec3"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "大家好，我是本關的主持人許子將。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_107.json",
+      "status": "passed",
+      "contrast": 50.44,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_107.png",
+      "sha256": "6428cc891257684d27366d9c796747006268dfa9f506a035ecc803dbdfc6c522"
+    },
+    {
+      "id": "R_108",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_108.json",
+        "sha256": "930d9f1c133b5238f720ec0fad6ec685e307ddc25ba7fbb75e19a01e66916a1c"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "title"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_108.json",
+      "status": "passed",
+      "contrast": 82.82,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_108.png",
+      "sha256": "9bd4ef552165b3772ee8443119a075dfd8db5b7ccb0687f9d78aa3b8736f0999"
+    },
+    {
+      "id": "R_110",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_110.json",
+        "sha256": "01b519a975226f3618e301099ac61c579508b44ce0649a2ea5546b5dde56f0cd"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "預告！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_110.json",
+      "status": "passed",
+      "contrast": 65.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_110.png",
+      "sha256": "5789b43ed595ad66caa05398b2b2bc1079150b291857b2cf513e874462cf4966"
+    },
+    {
+      "id": "R_111",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_111.json",
+        "sha256": "952b9fada899aaf900b594be21ff9a1dc4f31bfc2c712172ba3f503d23f84e5c"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "師徒絕"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_111.json",
+      "status": "passed",
+      "contrast": 48.19,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_111.png",
+      "sha256": "a9244ec0f24374965252de406da7122da4362cc9b7f08b7b4587be78296860e3"
+    },
+    {
+      "id": "R_112",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_112.json",
+        "sha256": "d40f9b8da3b596fd60901c98a88fe9807f2e293b7e636753882fda7dca495407"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "公孫瓚屯兵盤河，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_112.json",
+      "status": "passed",
+      "contrast": 84.28,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_112.png",
+      "sha256": "54621fe5154cde8b38ab1ee04d15f274f59bd28b640430d82b6c70c6c2d7fdb0"
+    },
+    {
+      "id": "R_113",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_113.json",
+        "sha256": "5d16161becadae5d8c4bd74782832e37c3986ad5f48eb441f4c9628151d7cf08"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "助北海"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_113.json",
+      "status": "passed",
+      "contrast": 51.61,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_113.png",
+      "sha256": "03f81b7a2fe38dd4e457154f0ee781e25b5fba151af06b1586a4cfbc37d79b15"
+    },
+    {
+      "id": "R_114",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_114.json",
+        "sha256": "d94918db6ecc6acc60f47f5f0c2d8182903566464569dcef16604e8ac13b3a10"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "黃雀在後"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_114.json",
+      "status": "passed",
+      "contrast": 63.38,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_114.png",
+      "sha256": "48ee94e8eb70db4c0f903e64fe26a0aefc90182c5363baaa2920f4eb718c8562"
+    },
+    {
+      "id": "R_115",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_115.json",
+        "sha256": "377dde17b8f0a701a3d1e4faca676f2054deb62084d17896fc832aae85b74348"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "最後的瘋狂"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_115.json",
+      "status": "passed",
+      "contrast": 49.15,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_115.png",
+      "sha256": "85e31f11f77da4f24673858c898b97d7f929ab65c3da27688e4e2fb0207d03d5"
+    },
+    {
+      "id": "R_116",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_116.json",
+        "sha256": "f381e7f8e8f3f2ce59420d968a0f93ee465b2b0684188b42c3e4695c9e9efb42"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "舞衣！妳就幫爹說幾句好話吧！ 求求您了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_116.json",
+      "status": "passed",
+      "contrast": 51.47,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_116.png",
+      "sha256": "e04403075971c16c74d19181dc41be6e2e40929bf0d07cac8910c863c948d820"
+    },
+    {
+      "id": "R_117",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_117.json",
+        "sha256": "2572360f8d48e716b7098c938907ffb1be307e884f22e83021e3f34ab8094f1a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "！！！！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_117.json",
+      "status": "passed",
+      "contrast": 78.95,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_117.png",
+      "sha256": "2b7bbb01f6932d4e4df28f804ae83d3b4bf81c65ad82752e033823f64dbcf592"
+    },
+    {
+      "id": "R_118",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_118.json",
+        "sha256": "8066047cead2a07b366155f935969c91354dee356e7b1ded1a307e7eaaad67a0"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "向前邁進"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_118.json",
+      "status": "passed",
+      "contrast": 72.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_118.png",
+      "sha256": "748272ba68443bd4d199a2aa22afbe6ebeccd5ef31565e8e1d5e5f22457f74c9"
+    },
+    {
+      "id": "R_119",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_119.json",
+        "sha256": "5e1c4b3ae07d2f269b91108d27fbadb59a53b294bafa0a6516440785dc52eca1"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "趙雲降劉"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_119.json",
+      "status": "passed",
+      "contrast": 43.17,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_119.png",
+      "sha256": "fe0cb72591d4e0949e3d3972370e2e9fada5fad03f7a231ac57c00d844a9c768"
+    },
+    {
+      "id": "R_120",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_120.json",
+        "sha256": "c7544ab5a8ea54b2635fe2e861624b8fd870ea531a96b0d8d8179c5310aec465"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "劉辟的去留"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_120.json",
+      "status": "passed",
+      "contrast": 51.43,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_120.png",
+      "sha256": "dce9791a2d8d99b67448e02f896cc9315cd6af9111f84707e264503ec9f426ba"
+    },
+    {
+      "id": "R_121",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_121.json",
+        "sha256": "d8dafaae62804a9aabd442420cf982d1f7476eafb3912df8e129b9c22ce93315"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "很好，終於擊退了敵軍，我們勝利了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_121.json",
+      "status": "passed",
+      "contrast": 54.42,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_121.png",
+      "sha256": "14fe5a1309a9acd8c22b7c22c52f19348dc20aab5cab205aa6d020fbfa2a4536"
+    },
+    {
+      "id": "R_122",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_122.json",
+        "sha256": "5cf80f985097882990013940f3b91b767e7dc2e4abdc745882a69dbc15663a2d"
+      },
+      "prompt": {
+        "kind": "transition",
+        "next": "R_123"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_122.json",
+      "status": "passed",
+      "contrast": 118.97,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_122.png",
+      "sha256": "e4115bc343dd774e0c65d60dfbb5a598e74fce10b505d85ea83b752ef6792d8b"
+    },
+    {
+      "id": "R_123",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_123.json",
+        "sha256": "33ef271b1bb9dba6016032a9883b12693aa7a1120ca4cd541a46041326420561"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "逃離大牢！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_123.json",
+      "status": "passed",
+      "contrast": 118.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_123.png",
+      "sha256": "0f4dddf067dd4cbbfdb05e6fd61e4ed86a495c3938a0dafdb881cdf20ef7cb1f"
+    },
+    {
+      "id": "R_124",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_124.json",
+        "sha256": "e231322186dc8747772d81f642228cd806a92db0e38a1f6aa0e64aec0a05da94"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "經過一番奮戰，以及張荷的付出，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_124.json",
+      "status": "passed",
+      "contrast": 94.07,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_124.png",
+      "sha256": "3b2754acb8a8effaf22e4521576b7a966274f44a8bc019d50042d58dd0eda44a"
+    },
+    {
+      "id": "R_125",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_125.json",
+        "sha256": "0b6d3f5c284ac43b955f34fa34d80e68114b5fc7cf795f65fdfa26c0f87822e6"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "生死選擇題"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_125.json",
+      "status": "passed",
+      "contrast": 81.63,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_125.png",
+      "sha256": "9871a77a0886a651455bdea9fa1a0f70ecc222a38150d8009a031f53c3d65b99"
+    },
+    {
+      "id": "R_126",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_126.json",
+        "sha256": "a5f0494894452981d510c4d25a9bc3491891d3481cbf3cc149d57a47fd882449"
+      },
+      "prompt": {
+        "kind": "caption",
+        "text": "在關嫣的奮戰下，"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_126.json",
+      "status": "passed",
+      "contrast": 83.95,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_126.png",
+      "sha256": "e0b78734bcb8649ae9bc8a80ff15a22bb933b56f733d93e302d46dde97ba2ada"
+    },
+    {
+      "id": "R_150",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/R_150.json",
+        "sha256": "a5eac093720315ddc3538fc6b41cff93418170ffe8a000b8f4157ef92d3d3d19"
+      },
+      "prompt": {
+        "kind": "message",
+        "text": "命運的選擇"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/R_150.json",
+      "status": "passed",
+      "contrast": 49.27,
+      "screenshot": ".xingai/evidence/t29-combat/openings/R_150.png",
+      "sha256": "4b747a2e31469deda5a4aeac19e3e1074c9338dc6f9e018db1e3f1165840ccdd"
+    },
+    {
+      "id": "S_000",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_000.json",
+        "sha256": "07a04ed0151d06c055ade7fc4bb8326065a36890b82be1fa7f8864ff7ca65abe"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "去死吧！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_000.json",
+      "status": "passed",
+      "contrast": 39.32,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_000.png",
+      "sha256": "738782b55fd936e321189927995f49c7ca83564af4a37084a77d56956279d197"
+    },
+    {
+      "id": "S_001",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_001.json",
+        "sha256": "6a06b906152c2dcb0644aee515dee7b2c640cdc9bd84f39081bedaf80278698f"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "现在要进攻董卓据守的汜水关， 大家一鼓作气攻下去，直指洛阳。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_001.json",
+      "status": "passed",
+      "contrast": 45.11,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_001.png",
+      "sha256": "70415aec2c71be1407dcea5d3d47c397746ce4df45c8ac8e6b3aacbdd1a075d2"
+    },
+    {
+      "id": "S_002",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_002.json",
+        "sha256": "8ab7ceee7a4182a971e918ee52408fc246e1a8ec65fcf97398ca753c5b108d1a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "传令全军，引诱同盟军深入，然后再攻击。 没有下令，谁也不准擅自出击。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_002.json",
+      "status": "passed",
+      "contrast": 43.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_002.png",
+      "sha256": "0ef9b2a13c848877b4b43e0c4f3b66f1a87ef4978bbaba68d8a66c970340d796"
+    },
+    {
+      "id": "S_003",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_003.json",
+        "sha256": "7fb28bb2b7ae33c7cbeed68ac233b889183764a6fb1bb76f88ce2a8883198630"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "追！不要放过董卓！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_003.json",
+      "status": "passed",
+      "contrast": 42.01,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_003.png",
+      "sha256": "bb365d2f24e999509fbfc7f03285a6ec900d4cc6745ca081642b53ac2315ce65"
+    },
+    {
+      "id": "S_004",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_004.json",
+        "sha256": "9d78dd2a1be1015bb73fa7478c8abd9990ffd40a3b83894a8a5bd7fe4d3cfb75"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "官军又攻过来了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_004.json",
+      "status": "passed",
+      "contrast": 41.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_004.png",
+      "sha256": "2b95fca5303680d88f4eb8c872729d2c8bd913d77797bab07c1a90a532b4fc19"
+    },
+    {
+      "id": "S_005",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_005.json",
+        "sha256": "56ed213e1f42554b2b01b43792c1d20a8a03a7d1bae97e0e488eadb6a966d4ca"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "现在开始进攻徐州。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_005.json",
+      "status": "passed",
+      "contrast": 40.73,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_005.png",
+      "sha256": "cc760124f40b6fb1e1644ae15f8ffe5755d6e7e5c33e291b492e017121647c33"
+    },
+    {
+      "id": "S_006",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_006.json",
+        "sha256": "835cd563ef83768a7238ee9924867e1a95aeae8c8aa08a30d94000c92e5683ce"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "吕将军，如今曹兵远来疲困， 我们应该速战速决， 以免曹军养成气力。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_006.json",
+      "status": "passed",
+      "contrast": 44.85,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_006.png",
+      "sha256": "48f8002a6e41d98fcf22a44ff934640e3535b33027ac584f9e8d7b2b5ad1b0bf"
+    },
+    {
+      "id": "S_007",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_007.json",
+        "sha256": "41c524a3175b34a73d87d6ca115ced7f3e433fb288e798f4f4eaa336a07a943b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "来吧，曹大人，请往这走。 我们得趁吕布不在，赶紧行动！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_007.json",
+      "status": "passed",
+      "contrast": 40.37,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_007.png",
+      "sha256": "6ce23dfaebf1645bee4bbccd26561a45b7fdee2b031148e4c6123a66afc422bd"
+    },
+    {
+      "id": "S_008",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_008.json",
+        "sha256": "7095e05df439c0c55d87528971440513ff6ee09df5fa589a9323ad9895efa325"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呂布！你已經无路可逃了， 納命來！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_008.json",
+      "status": "passed",
+      "contrast": 34.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_008.png",
+      "sha256": "9fa598d51d4e9012dacd4de5682a3721d954b55abb2d91e4dd7575f7ea460c94"
+    },
+    {
+      "id": "S_009",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_009.json",
+        "sha256": "4432455987d7a539e90ce12fb183e795694ade7f50c8bfd88cc882c26a42c524"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "占婆听了上天说的话， 说我李傕需要皇帝支持才能得天下。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_009.json",
+      "status": "passed",
+      "contrast": 44.26,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_009.png",
+      "sha256": "5da74ccb3a1be7237a7a413f410857d5237e85e9991fa97954a67431d1e87c80"
+    },
+    {
+      "id": "S_010",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_010.json",
+        "sha256": "36aa504dc521cef61dc8cb8166d88e609a484a655259a5127e839a863ed0d52b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "西门的守兵看来很薄弱。 父亲，您赶快走！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_010.json",
+      "status": "passed",
+      "contrast": 54.37,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_010.png",
+      "sha256": "f4154f6c5c740f7441b6a999b668242554ffde9f12874b7b98b4afdac9cab2ab"
+    },
+    {
+      "id": "S_011",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_011.json",
+        "sha256": "593df4c6ad76b3dfb99f017eb71f2aaafc2e5f4a12f1b360bd878d499adb47c9"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "主公，大事不好了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_011.json",
+      "status": "passed",
+      "contrast": 36.0,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_011.png",
+      "sha256": "ecd216e94fe816c5e0f9a835725245ea9c62cd94844eefce08ef1286ee7a5418"
+    },
+    {
+      "id": "S_012",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_012.json",
+        "sha256": "b5bf6afa0b8ae653315fc35c836544c099a10b0cc6af2219caeab70ce2dbf21b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹军已连续三天攻打西门……。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_012.json",
+      "status": "passed",
+      "contrast": 38.84,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_012.png",
+      "sha256": "4265081098c1cbbccae447b74e011ae758736376adb3ead4bb9b07ea82c5f5f7"
+    },
+    {
+      "id": "S_013",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_013.json",
+        "sha256": "00917bf1dd1b29744bf78e0780434bc40ccadcc3620310a5cca8b9c781d86355"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "看来好像赶上了。 元让，你要在主力军到达之前， 死守小沛！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_013.json",
+      "status": "passed",
+      "contrast": 40.49,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_013.png",
+      "sha256": "8b28dbe1ac7ab5ce433deccfc3ad38b528e3110576c500bf88dccfa5efc049d4"
+    },
+    {
+      "id": "S_014",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_014.json",
+        "sha256": "62178c40b3a5c1d3dd23083600994f100203c76d2b16d375a30fdb9ee7d836fd"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "如今刘备的援军也已到达， 这座下邳城连只飞虫都出不来了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_014.json",
+      "status": "passed",
+      "contrast": 54.31,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_014.png",
+      "sha256": "e853ba24ef0b8e29d1f6c16c7e9311a7fa487d58cc485438ad89926f1209670b"
+    },
+    {
+      "id": "S_015",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_015.json",
+        "sha256": "d08d00b16cb939d4a7db3f61007e0b5296c2a1016525b216bb5d2e9cad90a54a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹操就要进攻了， 主公有消息吗？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_015.json",
+      "status": "passed",
+      "contrast": 40.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_015.png",
+      "sha256": "e4bec1b608e8128136bd1349222c6e142c2e0b4d6db885171fb78b0a898a50f4"
+    },
+    {
+      "id": "S_016",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_016.json",
+        "sha256": "499b11d8f0246302ebd1f67bd9052739431585ef5ae4a44a581276dbf7fabd81"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "颜良啊，曹军的战斗力如何？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_016.json",
+      "status": "passed",
+      "contrast": 37.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_016.png",
+      "sha256": "0c559ccf8c25f94d51c7a9a5e02cd72d1e635e3fccac26f8d89b121da2bed69f"
+    },
+    {
+      "id": "S_017",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_017.json",
+        "sha256": "604414c150d0b67be5979ad26b8c918a2785022d861c196956ab26a559002af6"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "沮授，战况如何？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_017.json",
+      "status": "passed",
+      "contrast": 38.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_017.png",
+      "sha256": "255e0494f24b012c6df90c116c171bde25849d7fed568114788af1b64e190edb"
+    },
+    {
+      "id": "S_018",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_018.json",
+        "sha256": "017d8e2fdc905ddbc334aee762b9d427d57e757764d9ec846a9d219b15f824d3"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "审配，叫你准备的事做得怎么样了？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_018.json",
+      "status": "passed",
+      "contrast": 49.85,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_018.png",
+      "sha256": "afeae969bcb894e0c81f9a5ea2cdae7c56a6256adcb541d788006fdd20fb8e67"
+    },
+    {
+      "id": "S_019",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_019.json",
+        "sha256": "0d1e7fb8c91c4e597a231d36ee28fa3aa322882f65d2230a8fd5a41bcc087e4b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "虽然曹操害得我好苦， 不过这次终于把他逼入绝境了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_019.json",
+      "status": "passed",
+      "contrast": 45.3,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_019.png",
+      "sha256": "b6e5612a9b5f9cdcd5043e4cd2df79e7d2fbfc3e911c9290964641ed98c2b9c4"
+    },
+    {
+      "id": "S_020",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_020.json",
+        "sha256": "1cf8d386e75e259026cb2cbd8b1cb4eb427aff467c1ccec75c8dbbc38897bb27"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹军在穰山之北扎营， 已经七天没有动静了， 他们到底想做什么。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_020.json",
+      "status": "passed",
+      "contrast": 43.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_020.png",
+      "sha256": "5625ff27b28721bab36af7e8763a27821a4796924d642b43378c9e3333bed333"
+    },
+    {
+      "id": "S_021",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_021.json",
+        "sha256": "c1c4788dd34ec809c1a00369a8d15e1a4f94a6cf47301e17e5ba10158024fb13"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹操不会放过我们的， 我们无论如何要阻止他， 否则我们袁家可能会被消灭。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_021.json",
+      "status": "passed",
+      "contrast": 34.78,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_021.png",
+      "sha256": "4b45646269246f6ab5223baa869c67647bca5981ac489483de1829d2769a8ee3"
+    },
+    {
+      "id": "S_022",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_022.json",
+        "sha256": "f9928c151cd5d9f1a5fc7488ae631fe3cf04382557a27d70634c82af619950a6"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹操老贼终于来了！ 全军准备作战， 严防曹军进攻！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_022.json",
+      "status": "passed",
+      "contrast": 34.79,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_022.png",
+      "sha256": "022798a7aee27679efbeaec8a3d2c981575f0b38bf6477c3b1ad5cc3a4ba28ba"
+    },
+    {
+      "id": "S_023",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_023.json",
+        "sha256": "761afc9de61573428d6f57b64e4e38a63f5ceedcf468fbed9742e1897c6a5db3"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "没想到今天竟落到这般田地。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_023.json",
+      "status": "passed",
+      "contrast": 49.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_023.png",
+      "sha256": "a7054e72c35ba8ea47d6a3e19b79ee2f306713d66715d44fddec85dd497e81bd"
+    },
+    {
+      "id": "S_024",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_024.json",
+        "sha256": "14a02233fb4ce1f730e324b7fa7aeed97da66ec2d6e93f2068937d9f31451d42"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "想不到追到这里来了…… 敌人还是不肯死心……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_024.json",
+      "status": "passed",
+      "contrast": 42.46,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_024.png",
+      "sha256": "b991540bc17fce94b8ecb86ea9d2d6064edc52ad16bdabde56fea11a03867a02"
+    },
+    {
+      "id": "S_025",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_025.json",
+        "sha256": "212c7d01379c48ff6a37ab7f5033e0524004744b6c5e100c676bfc50ac23f32a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "不、不好了！不好了！ 曹军渡河了！ 怎么办？怎么办啊？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_025.json",
+      "status": "passed",
+      "contrast": 44.3,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_025.png",
+      "sha256": "a4524962d2ea8c9d3d67def4fc47572e851e7e52c8ffb1abc3fc3b0114161718"
+    },
+    {
+      "id": "S_026",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_026.json",
+        "sha256": "e971b658baab4c2e2e0c2c74ce9a68c40c944714340f4efa76cbf2dcc6ae89f8"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呼呼…… 总算逃出来了…… 孔明和二弟的援军还没来吗？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_026.json",
+      "status": "passed",
+      "contrast": 42.88,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_026.png",
+      "sha256": "ec1e3dd48c609c16d79c5d4ed6028f76780fc65c98cdbbdf573150fae9fe00b7"
+    },
+    {
+      "id": "S_027",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_027.json",
+        "sha256": "c9c1b6849068a3a42e8147b075192818e5081c20a9fb23207b01e6a6c412e63c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "主公，黄盖将军和运粮船已经抵达， 现在请求靠岸。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_027.json",
+      "status": "passed",
+      "contrast": 49.91,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_027.png",
+      "sha256": "654b4cbc8e41c32509fbe157a1f4851b70430cddbe6f7d85f57764fde6a5f1bc"
+    },
+    {
+      "id": "S_028",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_028.json",
+        "sha256": "18c18e0e15c0d945ee275db9edaf1078a0dd40986af9627a644091db3e6a775f"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "大耳賊就躲在這裡吧？ 這裡連一個侍衛也沒有， 會不會太假了？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_028.json",
+      "status": "passed",
+      "contrast": 63.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_028.png",
+      "sha256": "fc74f5846ab87cbe56448755ea412e24da28c3cf028bf5e6c46d9a633775181c"
+    },
+    {
+      "id": "S_029",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_029.json",
+        "sha256": "e8010bce305b7f76cf3a2915eb1b052eb1ee2af9a73c1b9af41f02283b452ee2"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "嗯、嗯。 我军人马全都在乱军之中走散。 不知道其他人是否平安逃出了？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_029.json",
+      "status": "passed",
+      "contrast": 41.1,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_029.png",
+      "sha256": "96b549c21209e9cba227f6a086e5db4ae6031c980e109ebe576dcebb3bec5af4"
+    },
+    {
+      "id": "S_030",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_030.json",
+        "sha256": "7fdc56b32cccb8e78a0428674fb03b6bc27bc3130144bb9132bc09233d01664f"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "主公，敌人据守城中， 看样子不会出来。 我们该如何是好？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_030.json",
+      "status": "passed",
+      "contrast": 42.2,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_030.png",
+      "sha256": "f11d7c758197d2714d3efc1207ccf4d7cae330ec95e26660757cfa1232dd743e"
+    },
+    {
+      "id": "S_031",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_031.json",
+        "sha256": "2893991a4a935229e7f8c19735b9ccaba76fbba5548a521305596afac2369cf1"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "在我们的猛攻之下， 曹军就快瓦解了。 再发起一次猛攻吧！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_031.json",
+      "status": "passed",
+      "contrast": 69.2,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_031.png",
+      "sha256": "3bfecbd3d79d29a7311c7c8a5f187f263944bcc89260b830b10f20e35c5d9602"
+    },
+    {
+      "id": "S_032",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_032.json",
+        "sha256": "b38c2efd1e52488ae0c2d09ee5cfdfd44e34ebf81eaded5afb327442e766a58c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹军终于来了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_032.json",
+      "status": "passed",
+      "contrast": 43.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_032.png",
+      "sha256": "86943666f8c1e14fc946083fc3ef6e508b4e768d90ff25a6f2bd16a22b31a819"
+    },
+    {
+      "id": "S_033",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_033.json",
+        "sha256": "7be4bb351cdec470d42819342589e970b5315624d97d9d2f57a560c57ecb9c8a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "没想到我东吴军会卷土重来吧！ 这次我要让你们知道我的厉害。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_033.json",
+      "status": "passed",
+      "contrast": 35.78,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_033.png",
+      "sha256": "0ae35269b5d9af9b4fec54eb0517256c0e6837ff0bddc48970e0dd3878b3eb1d"
+    },
+    {
+      "id": "S_034",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_034.json",
+        "sha256": "f035159a8b8bc771fa26b97a21fdc6f73cc9125384333e55cb02b30195a2b996"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "不知战况如何…… 曹军目前有何动向？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_034.json",
+      "status": "passed",
+      "contrast": 34.32,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_034.png",
+      "sha256": "3b75061f50ffe0da8a828d86a3a31688174b410202199a597100854bd959b120"
+    },
+    {
+      "id": "S_035",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_035.json",
+        "sha256": "7a3fb95b3549f4a94a1d33d205ee35901fbe90538127b630f5e4ec4854dc9917"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "終於潛入城內了，快點將寶物取來吧。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_035.json",
+      "status": "passed",
+      "contrast": 48.35,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_035.png",
+      "sha256": "7b842f2af211b168f181358be83525c5aed715a6f7e8d4c1fe03d952914f7d49"
+    },
+    {
+      "id": "S_036",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_036.json",
+        "sha256": "829d684e0968c172b1878ed0fb96adba6c72edf4c2affa752003cd91365bf41b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "蜀军背依河流布下背水之阵！？ 孔明这个家伙在想什么？ 圈套吗？不，也许是想迷惑我军……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_036.json",
+      "status": "passed",
+      "contrast": 35.22,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_036.png",
+      "sha256": "2d378b890a1ebb4e17fd3947db118678d4378f151d8ff8ea78913244c816db20"
+    },
+    {
+      "id": "S_037",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_037.json",
+        "sha256": "8d49aa00df60f3f0f8657b159212d7addd2f3b124f66051fc18a8e9856a006fa"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "火势已经越来越大了。 看来还是没能赶上……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_037.json",
+      "status": "passed",
+      "contrast": 32.7,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_037.png",
+      "sha256": "7042114dd1d9eb39b1d3f5221aac46fef0824009d1244a4d4056ec024b018f64"
+    },
+    {
+      "id": "S_038",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_038.json",
+        "sha256": "e6fc557dae20568835cc9a64fe7cace587803f4ea3c91905572e3cb5232d4b3a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "算来粮食已经耗尽， 为何樊城守将还在苦苦坚持？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_038.json",
+      "status": "passed",
+      "contrast": 35.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_038.png",
+      "sha256": "55a7210b40ac8bfa2e688202cdda9c62c6c7ba20f7bd050323d62e553e4c4f88"
+    },
+    {
+      "id": "S_039",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_039.json",
+        "sha256": "212521b81b2cb34efd512334e930a97a73b5a07ca0666cbc63042ddf859dbc58"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这是孔明把守的阳平关， 可能设有圈套。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_039.json",
+      "status": "passed",
+      "contrast": 35.39,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_039.png",
+      "sha256": "32f2ee9e44c6c29de1bc8d0fe7171649af05ce912e15c92cefea40fbeb84846d"
+    },
+    {
+      "id": "S_040",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_040.json",
+        "sha256": "b07cae966a5eca4ce0aa8541f77c43ce71e0b36635c00bb1f87377ad5989f783"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "又有关口？ ……过了这关就直达成都了。 全军齐心协力攻下这个关口！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_040.json",
+      "status": "passed",
+      "contrast": 43.39,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_040.png",
+      "sha256": "867b6798f2cc8af82f5a601ce4720379e07e268e58aeee7867b82f82a9a8e54e"
+    },
+    {
+      "id": "S_041",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_041.json",
+        "sha256": "57ae5137a9c2aabda974bb171e43f345c273442d7dde2e39d3b961f28c3d81c9"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "父亲，这段路真是漫长， 蜀国终于要灭亡了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_041.json",
+      "status": "passed",
+      "contrast": 37.19,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_041.png",
+      "sha256": "626e889e33d01cc077af885b561a98b3e30afa557724691f8811d9c46bdeedc4"
+    },
+    {
+      "id": "S_042",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_042.json",
+        "sha256": "50695ee2efefa09804c806f0ae887a037c0222283c92f1cd1d313ab214be0e66"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "大伙儿们听着，一定要守住这里， 如果再让他们得逞的话， 那我们就丢尽南国人的脸了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_042.json",
+      "status": "passed",
+      "contrast": 39.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_042.png",
+      "sha256": "7ae4890937f19f8e0ccdff0334a848d3569f4d172f370127e11ac0b89ec1862f"
+    },
+    {
+      "id": "S_043",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_043.json",
+        "sha256": "47667f91ee0af82140106784fbc3ee4a8f8f7a357725dc53146ab5e809495785"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "我们灭蜀时太大意了。 所以如今才会眼睁睁地…… 看着孔明和孙权连手……真是太大意了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_043.json",
+      "status": "passed",
+      "contrast": 39.53,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_043.png",
+      "sha256": "e49a7dc6574404dd2bf101df65dee8b2372e7a99fda16037c342b5062b2cc6d2"
+    },
+    {
+      "id": "S_044",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_044.json",
+        "sha256": "1e809b38a89ff7e8f7f09575a451163af2fa84cbd8356ef2faa5d09a9b921dec"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "张昭啊。 你还反对这场战事吗？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_044.json",
+      "status": "passed",
+      "contrast": 34.03,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_044.png",
+      "sha256": "b1658dbf26314b89c2b7607167e042aabd3816cc14d7fa44787109e93e505506"
+    },
+    {
+      "id": "S_045",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_045.json",
+        "sha256": "7f29a566d4f1aeeb1df072efc7b558237698c36b489829d08b3cf8040075fce0"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "终于到了最后的关头。 只要打败吴国，就再也没有敌人了。 这将是平定天下的最后一战！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_045.json",
+      "status": "passed",
+      "contrast": 34.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_045.png",
+      "sha256": "20cedf99af0ee14068ca6879d49b145b5e7ccfcdeee9425837b992314071a3f0"
+    },
+    {
+      "id": "S_046",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_046.json",
+        "sha256": "8b13a459593e1a877863ef934f53582834ba2acff7f25bbea7e74735df3e4f33"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "唉，我该如何是好？ 眼看着大军就要来犯， 主公怎么还没到呢？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_046.json",
+      "status": "passed",
+      "contrast": 37.93,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_046.png",
+      "sha256": "5da7ff464d8d204b86ada126bf99af6f4a02c02a344995b6da3cf4b1c33eb3a4"
+    },
+    {
+      "id": "S_047",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_047.json",
+        "sha256": "1a863a64bac81e7b7188663b7980acf49a3371f2c1b12894adbfce97c49e6d81"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "我们已被重重包围了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_047.json",
+      "status": "passed",
+      "contrast": 40.93,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_047.png",
+      "sha256": "aa1158178e07bad024801d28bcb7a27c856a6a40f5868250fe7df31e8ac43e80"
+    },
+    {
+      "id": "S_048",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_048.json",
+        "sha256": "f35217d976d3fc5ba11510c365d343d7919f3b688b6e71cb94be51467aeeb34d"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "现在开始进攻江陵城。 全军开始攻击！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_048.json",
+      "status": "passed",
+      "contrast": 38.5,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_048.png",
+      "sha256": "73e242071c95bee9fa502822294804af8161614a2b69ff3f7a2a612979c48749"
+    },
+    {
+      "id": "S_049",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_049.json",
+        "sha256": "bf06c5dc60499bcff7ede38bc43e322a91c77537f332aee61e4845abd7dc9cad"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这次动员如此庞大的兵力， 我国其他城池的防御没有受影响吧？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_049.json",
+      "status": "passed",
+      "contrast": 39.04,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_049.png",
+      "sha256": "ae7b3a7151019ac902aa8044f63a0f2234287002b732f8296a7fd44e6eaff003"
+    },
+    {
+      "id": "S_050",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_050.json",
+        "sha256": "0b72a21d1fcaf54ccf89435ace0bfb1af23f5905a67817f34b39a8b213a16d85"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "敌人好像在对岸布阵。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_050.json",
+      "status": "passed",
+      "contrast": 35.93,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_050.png",
+      "sha256": "573ef7520811389d996523bb93dd114397b6916965567ac5b3edbae2c61d21c9"
+    },
+    {
+      "id": "S_051",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_051.json",
+        "sha256": "76075380b6ab7d41607c9400d31b4f17b25f21d8c26abcfa0a0c1b03a7b26290"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "只要攻下此地， 吴军就走投无路了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_051.json",
+      "status": "passed",
+      "contrast": 36.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_051.png",
+      "sha256": "41c8ebe1c5f1144542355a98f20484deb94362e45431b22bc51d19a4f299ba01"
+    },
+    {
+      "id": "S_052",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_052.json",
+        "sha256": "92d50c0c3db1ac34e5ec118edf5eae468613a8214ad26b2d8b7e9dbb4da39837"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这土墙是什么？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_052.json",
+      "status": "passed",
+      "contrast": 36.29,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_052.png",
+      "sha256": "c9e4fb5d5de8e0a18d1558e7bba62f3a7b2f59968d099e947ee3e14dee5a3ffd"
+    },
+    {
+      "id": "S_053",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_053.json",
+        "sha256": "ae73ddc9fa813a2d4c69ab87c789a4604e2237deaa8a2f43fbbadf180f6db661"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "孔明据守在白帝城， 究竟要做什么？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_053.json",
+      "status": "passed",
+      "contrast": 37.36,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_053.png",
+      "sha256": "9a05e96be71eb1a6ecb1e6f5413501c786a4f518bc09e671520510754dcd4e6e"
+    },
+    {
+      "id": "S_054",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_054.json",
+        "sha256": "852c3f2d31581a2d41cebd38e5eb9464c563e80b5fe8ed9ab2043fbc2f3a51c1"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这里就是剑阁吧，看来孔明不在此地。 他大概又想在此阻挡我军的攻势吧。 我绝不会让他称心如意的。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_054.json",
+      "status": "passed",
+      "contrast": 45.21,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_054.png",
+      "sha256": "bafde31b6df26fd8da78143d06980b0518bdf8c4d6ea13e5341be3b52bd428f4"
+    },
+    {
+      "id": "S_055",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_055.json",
+        "sha256": "6c55a8104e827532bd3fba71b3c58438cde3d70db224c8cc3d5a9266251b9f0a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呼，总算赶在曹军之前到达了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_055.json",
+      "status": "passed",
+      "contrast": 35.92,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_055.png",
+      "sha256": "4f15a79cba0165b949a1e913888eb54f1e65fb9fea454c632f9ab83b7b91e3e7"
+    },
+    {
+      "id": "S_056",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_056.json",
+        "sha256": "e34a62fd0108b0e2e629706898bb9cbc8e55039769a836b9daa04b2276c50bf0"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "姜维，地下祭坛已经建成了吧？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_056.json",
+      "status": "passed",
+      "contrast": 41.44,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_056.png",
+      "sha256": "622bf4b2cea92c365f50ab80d0630b0551aebe40c5876918b36595dc44f80c8f"
+    },
+    {
+      "id": "S_057",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_057.json",
+        "sha256": "992c77511ac5f02bf9642f7f8c77963319dc6b5b342ebfd6b13b370d9b50486c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这个地下通道有些怪异， 弥漫着一股类似鱼腹浦的气氛。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_057.json",
+      "status": "passed",
+      "contrast": 52.48,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_057.png",
+      "sha256": "2dc12466c31d7d6ca40e6dca28f16e78fb833534bf09d5c235450542d7737625"
+    },
+    {
+      "id": "S_058",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_058.json",
+        "sha256": "0d305bdecd49be1b985f0ca56fdf723533737519250d883150d8cdd03535bd9d"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "淳于瓊將軍，許攸已經背叛我們， 曹賊隨時都會發動奇襲，我們可 千萬不可大意。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_058.json",
+      "status": "passed",
+      "contrast": 38.3,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_058.png",
+      "sha256": "de15ae8f15df70565fbda7d432e6aac7fb4ce02f7b7e250b4f80fdf030e8a182"
+    },
+    {
+      "id": "S_059",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_059.json",
+        "sha256": "1ca71172aca9eca8eb6c3ee9c2983381003ccb5a18b97481c3d66c01e3f5f000"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "麥城已經被包圍了， 這下我們是插翅也難飛了嗎？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_059.json",
+      "status": "passed",
+      "contrast": 51.77,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_059.png",
+      "sha256": "0e6e3ea77655953e06942d2fe4c30dabf95ab97af63524e20b0634909471c403"
+    },
+    {
+      "id": "S_060",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_060.json",
+        "sha256": "1597d2052fa1794c22bd19169d5b57f7cada9eb51e7b5f4a11e6acabde9c022b"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "敵軍果然聲勢浩大， 看來是不易取勝了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_060.json",
+      "status": "passed",
+      "contrast": 42.64,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_060.png",
+      "sha256": "388851b736ee5351ff9133dfdf7b518c22cb1e79b9a84b90e8fb108bc2ea366a"
+    },
+    {
+      "id": "S_061",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_061.json",
+        "sha256": "66a86008c5c87749a4dd1d6210ad962626c65023e9ae61479e359a428245fd25"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "哈哈！曹操居然想用那點人馬翻盤， 真是自不量力！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_061.json",
+      "status": "passed",
+      "contrast": 62.19,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_061.png",
+      "sha256": "a724466a15c2f88f46ece753388490bf872a191f21de33323406a06fbaf150c5"
+    },
+    {
+      "id": "S_062",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_062.json",
+        "sha256": "44e61d1d4855ae6eadabda405f7a5b863d2934f4c8042795fa22b094a4feaa22"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "可惡的曹操，我一定會回去 找你們報仇的。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_062.json",
+      "status": "passed",
+      "contrast": 50.1,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_062.png",
+      "sha256": "bcf9ee28be809bfa822409252b4379866c8acac19d77db9ab9a81070b8c6e81a"
+    },
+    {
+      "id": "S_063",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_063.json",
+        "sha256": "237521a1fc23cbc0728beff481cd0e20a04f2feefd44fe9f4e3a990ea026bcf0"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "官军又攻过来了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_063.json",
+      "status": "passed",
+      "contrast": 43.2,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_063.png",
+      "sha256": "e462a950b5890641cf810a477137837ae67e21e21d627d4b8bba3024f6e93243"
+    },
+    {
+      "id": "S_064",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_064.json",
+        "sha256": "3ede4e07a084733b0197ef9722599aa899b8bf4ae365cdc6c8ec915610897fd3"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹操！勝負已經很明顯了， 還不下馬受降！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_064.json",
+      "status": "passed",
+      "contrast": 43.08,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_064.png",
+      "sha256": "a6de6ba6ccd0081c387ecfa1e4f984d551c427139e98da345c94bfa63fd9148f"
+    },
+    {
+      "id": "S_065",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_065.json",
+        "sha256": "0cd3263e4fc64aa1dd7d7a57349666f678fcda093426c0780fafcd59551a64e2"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呂布軍已經無處可逃， 这裡连只飞虫都出不来了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_065.json",
+      "status": "passed",
+      "contrast": 40.17,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_065.png",
+      "sha256": "2e99f184778f1fe66ae623f9bb9d04bf64ff855f5baecfd2a3f24287b84ac143"
+    },
+    {
+      "id": "S_066",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_066.json",
+        "sha256": "5d7b0c0cb8f47812489352675f6c99dde4a46319136d3cb46f95eed752627594"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹仁将军，王朗的陣法真的靠譜嗎？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_066.json",
+      "status": "passed",
+      "contrast": 36.64,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_066.png",
+      "sha256": "b27f2d833193fbb6ebf469151c5acadd5805d85171f699da62c4412af77e3f49"
+    },
+    {
+      "id": "S_067",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_067.json",
+        "sha256": "13312174c4fd5c0b737c2c63ec23b71ba139064535aa46c5ee10ec8cf0fc3c40"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "主公， 負責掌管糧食的人百般推脱， 军粮迟迟未至。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_067.json",
+      "status": "passed",
+      "contrast": 52.77,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_067.png",
+      "sha256": "5f82b2694655775982f2302ef1c9163c5925beec11d43f372be7ff820803bfad"
+    },
+    {
+      "id": "S_068",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_068.json",
+        "sha256": "5904481fcf530dc8caceb32d3a6f9849d8e9b96cee3f3568edba5dbf0a4f85cb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "（最近喝酒喝得太多， 我的身體應該沒問題吧……？）"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_068.json",
+      "status": "passed",
+      "contrast": 48.76,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_068.png",
+      "sha256": "b871ad020a067e1f6dd09eca539dfda869f18512801684032668f9fffcb7b1fd"
+    },
+    {
+      "id": "S_069",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_069.json",
+        "sha256": "38297e2886ba271172bdffb6ce85a7c168133760abe10255268c066d77d7a888"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "将军， 曹操和刘备的人马已经要抵達了！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_069.json",
+      "status": "passed",
+      "contrast": 47.96,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_069.png",
+      "sha256": "fb2bfe8d1322a9a277a29400fa8485286ff0771317f17701876b7760014c8f91"
+    },
+    {
+      "id": "S_070",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_070.json",
+        "sha256": "96e2d18454742bc2b5f869ecd5f1bebf3b96568baa97f6e451d2a12f00b27516"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "哼，劉備終於暴露本性了， 他的目的果然還是奪取益州。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_070.json",
+      "status": "passed",
+      "contrast": 49.3,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_070.png",
+      "sha256": "3ee058743544d0e47aa388a6475a943bc0d8625e912a80d178c996d8250dcf74"
+    },
+    {
+      "id": "S_071",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_071.json",
+        "sha256": "0c3f8132ecb6a8202b6afd8312c8e1cf322bfdb5588cd52bfd5393d2cbc08c31"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "麥城已經被包圍了， 這下我們是插翅也難飛了嗎？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_071.json",
+      "status": "passed",
+      "contrast": 60.43,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_071.png",
+      "sha256": "78f79d7cf6501ec774b702fcaae7bc14b5a74ad8be355424303cfbece0c0f143"
+    },
+    {
+      "id": "S_072",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_072.json",
+        "sha256": "52541f87eed00013803db94bda8a062ca15bda3db8903757ed70ad280689c322"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呼，暫時擺脫董卓了。 現在我得設法逃出去……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_072.json",
+      "status": "passed",
+      "contrast": 43.89,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_072.png",
+      "sha256": "45e1bead00ca8f9ef0cbbd735fc089540087f84a94d39b11e220cd36dec73c6f"
+    },
+    {
+      "id": "S_073",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_073.json",
+        "sha256": "48acafb5ca866887305c4e1ba63f4e2bec5fff767d61cdbb481105fb43508389"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "我們逃走的事情很快就會傳開來的， 咱們快點趕路吧。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_073.json",
+      "status": "passed",
+      "contrast": 42.51,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_073.png",
+      "sha256": "12bdef097d75b6716d074eca202f1e9a6fca59f7d740a6e925e76d2f50ba1bdd"
+    },
+    {
+      "id": "S_074",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_074.json",
+        "sha256": "5f267774d7633e660869183c12e133de43773f706d628600b478e489cd4bbba7"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "现在开始进攻徐州。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_074.json",
+      "status": "passed",
+      "contrast": 41.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_074.png",
+      "sha256": "8963922aa116c19aa533fffad7a5aee9d21e4e405fba8a12eaa35d3cfbab99df"
+    },
+    {
+      "id": "S_075",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_075.json",
+        "sha256": "a9c9b134e393db8e782a82ec4e1e128e479bedd7cd2761ab3f856c7268c9d8bb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "这到底是什麽呀？ 说是土牆，明明就是火牆。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_075.json",
+      "status": "passed",
+      "contrast": 41.52,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_075.png",
+      "sha256": "482bc6403c88bde086e9573651127c2832ce59354bedaeb634ecc0ae57cac020"
+    },
+    {
+      "id": "S_076",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_076.json",
+        "sha256": "893dd956c3806336c3358a479cc9639da4237c7660c738004de0ee30ee3f0381"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "劉表！ 天兵已降，還不早降。 膽敢逆天，自取滅亡！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_076.json",
+      "status": "passed",
+      "contrast": 40.63,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_076.png",
+      "sha256": "df6670da9bde19599c0916ea977263cea1ec20279e820049b847e8cb340c6866"
+    },
+    {
+      "id": "S_077",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_077.json",
+        "sha256": "7daa7825e16d7bbaea951b0ab17bd64a080f5b662f38a85a2fbd2e255b633fad"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "小癟三！窩囊廢！ 有種就出來一決勝負！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_077.json",
+      "status": "passed",
+      "contrast": 37.92,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_077.png",
+      "sha256": "b8caeacc03a240ec466524497bb37e873dbfe5447eae398f7e800bc2281a2a76"
+    },
+    {
+      "id": "S_078",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_078.json",
+        "sha256": "5e4ff0ca532e0a28807a8c9bd0fcb9d2e3c2f68a7c83a7c0545a9447620056a5"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "關羽！敢來一戰否？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_078.json",
+      "status": "passed",
+      "contrast": 45.76,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_078.png",
+      "sha256": "265de4674aea47219b9122beba72eba45c1238368dd2d2091aea9287f4f80e75"
+    },
+    {
+      "id": "S_079",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_079.json",
+        "sha256": "88ae7908691e3ef9229a1e79b0bb0b200420a47c893437266fd013bf1549520a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "江東鼠輩！ 今日定要你們嘗嘗關家刀法的厲害！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_079.json",
+      "status": "passed",
+      "contrast": 39.37,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_079.png",
+      "sha256": "df405cf24d768bbd97ce55afa326c2ef6ba7bcfcf88de5a3f0e9067d14f0baee"
+    },
+    {
+      "id": "S_080",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_080.json",
+        "sha256": "86bab0a6ce4eec3d4ccc08ec2b4a076aab81dc4740e8970c2172caf20e28ce06"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "放火！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_080.json",
+      "status": "passed",
+      "contrast": 53.12,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_080.png",
+      "sha256": "586fe39cb7c51bd69be61d561e32674face1c32d50d9bee6660d5ffc3f716a44"
+    },
+    {
+      "id": "S_081",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_081.json",
+        "sha256": "3ab112f25d7b8cd2c99c34f3b83a7936e1bc6fab52f861e62a281b1ad889cd62"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "孫堅打過來了！這可如何是好？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_081.json",
+      "status": "passed",
+      "contrast": 46.68,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_081.png",
+      "sha256": "211502d07ac1bf83dff25ba7ae644146836fde0db276f2e4318838d89b079818"
+    },
+    {
+      "id": "S_082",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_082.json",
+        "sha256": "26289357734fab7b8bcc79acdc50580ec2af874c0b0f40a02aa37b2e7565d90c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "曹仁將軍，周瑜又要進攻了。 我們該怎麼辦？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_082.json",
+      "status": "passed",
+      "contrast": 42.09,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_082.png",
+      "sha256": "c5060937e597407bd6c845e5226d515e99c5e594821b50d3c5b7f52e4f4bdfeb"
+    },
+    {
+      "id": "S_083",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_083.json",
+        "sha256": "54be3e69a5052a89b3abc10db6c248a84c476b60ede079b89cf07f773333e9cb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "（夫人居然帶走了小主人， 這肯定是孫權的陰謀！）"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_083.json",
+      "status": "passed",
+      "contrast": 44.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_083.png",
+      "sha256": "67a689ec42f43e4435a9050e66664c56fd7edc57a973f9ef862889044098ac96"
+    },
+    {
+      "id": "S_084",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_084.json",
+        "sha256": "8552e462f9018ce85c6cd87567e9649ff0c5d96b400751e3e07ab3d15cc75a42"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "三姓家奴休走！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_084.json",
+      "status": "passed",
+      "contrast": 47.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_084.png",
+      "sha256": "25a71f6f24e9503f91f7b6c06fc16c5ef5ce8065b423953a69d87fb3ffce64ef"
+    },
+    {
+      "id": "S_085",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_085.json",
+        "sha256": "1ba8b4ae69c3a03b882535970ec376e8673804972662e7d2bba44f51f1cbbb14"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "哈哈，老子終於要當皇帝了。爽！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_085.json",
+      "status": "passed",
+      "contrast": 47.52,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_085.png",
+      "sha256": "2786b22cdbf31eb288e8e6f91e228edf5b3aebe37221f46f4348928218eb8d30"
+    },
+    {
+      "id": "S_086",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_086.json",
+        "sha256": "4e227b845903b9d27cb32893cd360a19cd0c3d8a2b55074bb52963d7df6df550"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "那就是曹操的送葬隊伍吧？ 看我怎麼消滅他們！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_086.json",
+      "status": "passed",
+      "contrast": 39.12,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_086.png",
+      "sha256": "fab4be71ea6c4d1ba429f33572f753807d848053482bd2ba0df89d34d57ef047"
+    },
+    {
+      "id": "S_087",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_087.json",
+        "sha256": "32a028427e15bbf50091a51ad656501a44f609dcb9c53a6b2fbb6549f181986c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "劉備！敢來一戰否！？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_087.json",
+      "status": "passed",
+      "contrast": 41.44,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_087.png",
+      "sha256": "7b055e3664334751c73b15c74589f00cec921438364f55a317e618d8e3e08831"
+    },
+    {
+      "id": "S_088",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_088.json",
+        "sha256": "c59aa3c9695a26f281c68940762faa264deb487ec2878ba7b8f009245787093a"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呂將軍，這到底是怎麼一回事？ 咱倆有話好說，何必如此勞師動眾呢？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_088.json",
+      "status": "passed",
+      "contrast": 42.97,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_088.png",
+      "sha256": "b0c8db9c995d036260f8caeb9e9b2a76f71382584da2cf93a46fecee756af8c6"
+    },
+    {
+      "id": "S_089",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_089.json",
+        "sha256": "46384832068be6009f748541ef472dd0d817b7ed1cad06d209eaf7b8e5a237bb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "咳！咳！咳！咳！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_089.json",
+      "status": "passed",
+      "contrast": 42.05,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_089.png",
+      "sha256": "71d4ef4eb94db21b571d74cab84fb859813f4055146a7bafc1de6bcb6dade14e"
+    },
+    {
+      "id": "S_090",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_090.json",
+        "sha256": "b1c94be10f76bc67fe9caea04209e9b9be248b89032c0d9fc34d9fac9dd0a2ef"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "這個祭壇果然很古怪， 我們儘快去察看吧！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_090.json",
+      "status": "passed",
+      "contrast": 51.15,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_090.png",
+      "sha256": "993b033a2260aaa41890f856c69e50a3f8e61b0fcfdbd567a15a2534f534ab8c"
+    },
+    {
+      "id": "S_091",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_091.json",
+        "sha256": "478b9f02e1eff6e934093c41fdd2cd48fde56e001f3433d9e3d07d64c48ca4ea"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "姜维，奇襲部隊都已經佈署好了吧？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_091.json",
+      "status": "passed",
+      "contrast": 51.14,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_091.png",
+      "sha256": "1ede0cba7ac4ebd35434100cb5fe7dc1b4473a3ab531b44b89669300ced0e5a7"
+    },
+    {
+      "id": "S_092",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_092.json",
+        "sha256": "acf872671a154f43bd60c4b43db4cd02e623a9e92f0a92a168d9312c51d56fe6"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "咦？這裡是哪裡？ 我怎麼會在這邊？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_092.json",
+      "status": "passed",
+      "contrast": 55.13,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_092.png",
+      "sha256": "883fc202af15039e98edd76c5bf9bc52fa383e110774bebbb80da8c6884f998a"
+    },
+    {
+      "id": "S_093",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_093.json",
+        "sha256": "08bc1e4f3ebc460a8e3612269b2a6342aeb987b9e48fa47a35e59963302a35bd"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "終於到了挑戰的時候了， 讓我來幫妳一點小忙吧。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_093.json",
+      "status": "passed",
+      "contrast": 44.97,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_093.png",
+      "sha256": "4289a3492fe366b18b6d125b41126ae8962bf5360c3de133be12a57d7083c523"
+    },
+    {
+      "id": "S_094",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_094.json",
+        "sha256": "ccb6755613a60106e284361023a296815cb0332f867616a6746aa91e095bca16"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "劉備與曹操經過了一番激戰，最後 不敵敗北。在曹軍的衝殺下，關平 、關嫣等人不幸與同伴們分離， 整個局勢變得十分混亂……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_094.json",
+      "status": "passed",
+      "contrast": 47.02,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_094.png",
+      "sha256": "d96cab7e47178526c710b4d8838b1dd38032541be6092b3219f6b1b292a54ce3"
+    },
+    {
+      "id": "S_095",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_095.json",
+        "sha256": "01a6eac2d2188933ff79fb38b1c6a0495250cb27423acdb49b100958f94ae0a8"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呼…呼…… 不知道爹和哥哥們現在怎麼樣了， 希望一切還來得及。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_095.json",
+      "status": "passed",
+      "contrast": 46.29,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_095.png",
+      "sha256": "ca7faa4f69bf9b2e3aee57e21278671bf6bb085825355a4caf644e114522e4ed"
+    },
+    {
+      "id": "S_096",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_096.json",
+        "sha256": "289796f5c38b27c90364bbf07d6ef97ef554ef5498b84b46cd8ef8edb6a04e63"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "嗚！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_096.json",
+      "status": "passed",
+      "contrast": 50.59,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_096.png",
+      "sha256": "cf4abbcfb342788bd494b18c2ea05d0e67a94d54f9d76ae5a173600af4f45b53"
+    },
+    {
+      "id": "S_097",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_097.json",
+        "sha256": "dd8d1a5ef28f2f30280bf145582d76310be250667fcb87025f0b209dc9141e90"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "嘿嘿，復仇的時刻終於到了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_097.json",
+      "status": "passed",
+      "contrast": 55.26,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_097.png",
+      "sha256": "5f558c61292d1201e926bfb1ceb5984d00c671326e1a7d6605a5b02eaaa0b738"
+    },
+    {
+      "id": "S_098",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_098.json",
+        "sha256": "2b12bb0b10be56c480315cee634fef665928cea9670827f7e21529c76f46e3a4"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "我現在要幫魔王加強力量， 絕對不能出半點差錯。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_098.json",
+      "status": "passed",
+      "contrast": 47.28,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_098.png",
+      "sha256": "4464e84d37147ed547b4bd8fe4a796d51da817e533a5f87a75d69289ea61ae95"
+    },
+    {
+      "id": "S_099",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_099.json",
+        "sha256": "4f3d9fecdc701a3bac528f8df1e4bf59460eb4236cb4258e93219b854e0445fb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "如同各位所見，石壁上的武功都是咱們 五岳派招式的破解之法，既然大家 現在都是一家人，岳某也不藏私了。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_099.json",
+      "status": "passed",
+      "contrast": 58.23,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_099.png",
+      "sha256": "c38a9c79d4ca975e5536883c8a4e92f685dfd2598bcaa91bc986911937f46787"
+    },
+    {
+      "id": "S_101",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_101.json",
+        "sha256": "43631f40203f74ee029a392676c64ff203f4241c596612db2ac56e04a65a4864"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "奇怪，眼皮一直在跳！ 莫非今天會發生什麼不好的事嗎？"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_101.json",
+      "status": "passed",
+      "contrast": 61.18,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_101.png",
+      "sha256": "9628ae6f8658d247869db6d2a7ffbd393b48521536deed657e9996ffa31f46a6"
+    },
+    {
+      "id": "S_102",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_102.json",
+        "sha256": "8262fa9aaa02b58064dd0497bc9b95b7fb4f132e6d8d640e63fe718adfd17848"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "我們是來自新野的百姓！ 拜託，快開門呀！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_102.json",
+      "status": "passed",
+      "contrast": 42.54,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_102.png",
+      "sha256": "6ee910ef3075b39d04149894df6967b4e3606f67ebd1beed33ec4eb6a1b492b5"
+    },
+    {
+      "id": "S_103",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_103.json",
+        "sha256": "2cd17892eaff569ec5da50d9e2fe333aef013dd5fe3fac54c132cf2cac8b5f54"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "哼，又是關嫣他們，真是陰魂不散。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_103.json",
+      "status": "passed",
+      "contrast": 44.3,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_103.png",
+      "sha256": "823ed5e62c4f14965284422457ac67c603107c9c5d2fdc18038d3156bb059076"
+    },
+    {
+      "id": "S_104",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_104.json",
+        "sha256": "c5d68401d9f9c1a475e56298936e3eaac80141dd52062a4a04ef9467ce405e3c"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "關將軍，勝負已經很明顯了， 快點放棄掙扎吧。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_104.json",
+      "status": "passed",
+      "contrast": 41.4,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_104.png",
+      "sha256": "318dfd217f6db4dee2c1fa5ee6791d625beff2aaf40077310a90fb82627d2a83"
+    },
+    {
+      "id": "S_105",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_105.json",
+        "sha256": "7ad72e73d989da871c5d391fb282148129e629e57ac0d0aecf98d6104d6006a4"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "許子將先生說的就是這裡了吧？ 看不出來這裡是妖魔的聚集地欸。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_105.json",
+      "status": "passed",
+      "contrast": 51.59,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_105.png",
+      "sha256": "e3a7f0ff3e6894103ccd34e9e1f57004978b9ca2287f5ba45080ec675429dde7"
+    },
+    {
+      "id": "S_106",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_106.json",
+        "sha256": "58be6b8dd61294be4ff50ad2fe302b445cb70ea42752dfc771e4d2661f347585"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "各位上仙，拜託你們放了我吧！ 我的命根本不值幾個錢啊。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_106.json",
+      "status": "passed",
+      "contrast": 54.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_106.png",
+      "sha256": "1e27b12d659d485d544c72a7ece282d23dc5363a664e9acbc6a041c72b72cc0c"
+    },
+    {
+      "id": "S_107",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_107.json",
+        "sha256": "f65d01252fe3e3d026919c8fee6e9324ae3f7771d0494ccac043581d44054adb"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "為了孟德的天下，我可不能輸！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_107.json",
+      "status": "passed",
+      "contrast": 42.45,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_107.png",
+      "sha256": "c1bd5049b358f46052694f215c1527a58506e1bf13147897d86806dcc662766a"
+    },
+    {
+      "id": "S_110",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_110.json",
+        "sha256": "10d3baf3f0f495ed237d37f4721cd3516011972c692007cc0a6a38ccb494392d"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "是地！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_110.json",
+      "status": "passed",
+      "contrast": 52.32,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_110.png",
+      "sha256": "7d08305452ace3dd2b4707893d2053b3a3b13956db38ed9b9e74a149ffd09592"
+    },
+    {
+      "id": "S_111",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_111.json",
+        "sha256": "4f45e6c721890ef42e63ff44802fc598d51473c5b5a2f325d381d9dcdafc20fc"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "袁紹！ 你的大軍已經被我的白馬義從包圍了， 快快下馬受降吧！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_111.json",
+      "status": "passed",
+      "contrast": 39.98,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_111.png",
+      "sha256": "7b38394bdf5605568d74457a74b383b2359bc310d4929c35036c57b5c55d3cf1"
+    },
+    {
+      "id": "S_112",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_112.json",
+        "sha256": "e7ba04005b6f857867b9236ca81a5770cf0f479050836cb507e2c34d342d7386"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "城裡面的人都聽著， 你們現在已經被包圍了， 快把金銀珠寶交出來！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_112.json",
+      "status": "passed",
+      "contrast": 45.2,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_112.png",
+      "sha256": "c479cdd993fb0652624bd23a7c96cd80492cb434f8f872e0d8125cb38eb67fe9"
+    },
+    {
+      "id": "S_113",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_113.json",
+        "sha256": "b0df3fbf08faf401774d8c469179bda4600ac25375682f71381172163ff08e8d"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "看到那邊的村莊了嗎？ 我感覺到有白虎碎片的能量， 妳們去那邊探索看看。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_113.json",
+      "status": "passed",
+      "contrast": 41.02,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_113.png",
+      "sha256": "c55d16ec4066dac99c9f30fc54b7655d27c7986f951097aa23868b561d6c95e6"
+    },
+    {
+      "id": "S_114",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_114.json",
+        "sha256": "eeb21e5fac1bcd88031069d9eea143f4401581276a0b09fd9132f55bce6aaf0f"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "哈哈！ 你們號稱堅不可摧的城牆已經垮了！ 快點束手就擒吧！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_114.json",
+      "status": "passed",
+      "contrast": 56.6,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_114.png",
+      "sha256": "51cef4d91abb09900b92ff2a54faf0d28d28aa1305b316c0613a75afbb9ca707"
+    },
+    {
+      "id": "S_115",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_115.json",
+        "sha256": "e2175fa67a1ad062460a6111829b92c623dbb82fd3f69af71cd3c2601664c328"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "袁紹！我祝福你終成大業、千秋萬世、 將來你會幸福美滿，活到一百二十歲！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_115.json",
+      "status": "passed",
+      "contrast": 50.21,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_115.png",
+      "sha256": "364f7c3b69de0391b94864fe12abf163e86a993092dbc392fcbb52933b7deb8c"
+    },
+    {
+      "id": "S_116",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_116.json",
+        "sha256": "9b41994e559e7139640cf637e24d877ae971667cc724f9fc7da0ef12d5c51bcd"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "可惡，到處都是敵軍。"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_116.json",
+      "status": "passed",
+      "contrast": 54.94,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_116.png",
+      "sha256": "b12c02b81ee2821eec9163f6d12ab64b441d8db218f52ab1207c3fbb22733ebc"
+    },
+    {
+      "id": "S_117",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_117.json",
+        "sha256": "246aebb5ee21e47fda47f4c165e0ab920b784c75d40966127adcf2b952485999"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "不行…… 這些妖怪都太強了，我們沒有勝算！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_117.json",
+      "status": "passed",
+      "contrast": 48.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_117.png",
+      "sha256": "e6a9f77afe54ac5935e14f427abefd4fe544c01da1ffc1cf0542d9b7406d91af"
+    },
+    {
+      "id": "S_118",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_118.json",
+        "sha256": "8dc9a9db44cc1a3870d077a26601604a7714fbf7b4359c5312833139e3c1d304"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "劉備休走！ 奉郭圖大人之命，末將要取你首級！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_118.json",
+      "status": "passed",
+      "contrast": 42.66,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_118.png",
+      "sha256": "37d0824405d7e3e3e1005281854d52a6ccf66fc85a10cf655d6491a4a51f37f7"
+    },
+    {
+      "id": "S_119",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_119.json",
+        "sha256": "af6914118fba1fffb7a5b3dc8fdf64b969c50956139a239abca865f2223825dd"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "劉備與曹操經過了一番激戰，最後 不敵敗北。在曹軍的衝殺下，關羽 、張飛、趙雲等人與大部隊脫離， 局勢極為惡劣……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_119.json",
+      "status": "passed",
+      "contrast": 42.53,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_119.png",
+      "sha256": "79d7d18edbbeaf9aae02fc9c7c745ce8286df58fa2a4db99b9d45f8f8edd5d8c"
+    },
+    {
+      "id": "S_120",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_120.json",
+        "sha256": "a3b0b5a8cae1672f771c261b290eabb585a2ce780d7d3e68709e307a0818b2ad"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "你們是誰？竟敢劫持朕！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_120.json",
+      "status": "passed",
+      "contrast": 49.32,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_120.png",
+      "sha256": "5dbf915e723a47e95f8c5696f2034c70b517854293e72a028e85ad4fbe0dc849"
+    },
+    {
+      "id": "S_121",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_121.json",
+        "sha256": "c9e111db22557afae36fa29023008c7fe1f69481de76d6b72ccdfd114f381870"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "放我們出去！你們這幫渾蛋！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_121.json",
+      "status": "passed",
+      "contrast": 54.16,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_121.png",
+      "sha256": "d3125331eb74531c7ea0ac10ad2cbe03b6ed542748a2c0dba67c9f4db670ce1e"
+    },
+    {
+      "id": "S_122",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_122.json",
+        "sha256": "9957b7e905139e299e9c72ad5fa9f64db8dc97376963dee1c77315af32df5c07"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "呼…呼……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_122.json",
+      "status": "passed",
+      "contrast": 34.72,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_122.png",
+      "sha256": "641e07d5aaaab24993596c37cc6574aaedbda65e2f73da83408fa7f05a5cc4c3"
+    },
+    {
+      "id": "S_123",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_123.json",
+        "sha256": "d3ad81efb0403f47ba14e77b7fdc4c64a1036f884f8a89274784228a2456cf51"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "啊！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_123.json",
+      "status": "passed",
+      "contrast": 55.31,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_123.png",
+      "sha256": "7d7c392871b537b5d54b37787e18386abb9d50b1f759e37e8dff94a230629447"
+    },
+    {
+      "id": "S_124",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_124.json",
+        "sha256": "c878f1d541a1440c167c311f34f9251d0fee4895c5becb87897b4458411e8668"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "又見面了，蠻姑！ 這次我一定要打倒妳！"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_124.json",
+      "status": "passed",
+      "contrast": 62.67,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_124.png",
+      "sha256": "e28d8e5f9e328b3811f40bef54511ba401122453cb0aabbcf0091fef5dc762f6"
+    },
+    {
+      "id": "S_125",
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/openings-native/S_125.json",
+        "sha256": "c0c22a7a71275c2a6e909634bb8a4ff18e3750192555e72329b6d8c58253514e"
+      },
+      "prompt": {
+        "kind": "dialogue",
+        "text": "喝吧，孩子。 只要你喝下這杯血，就有機會加入我們， 我可以帶你去找你娘……"
+      },
+      "record": ".xingai/evidence/t29-combat/openings/S_125.json",
+      "status": "passed",
+      "contrast": 47.99,
+      "screenshot": ".xingai/evidence/t29-combat/openings/S_125.png",
+      "sha256": "4cfceb3e81b4c012a16e4c5524864c1c0265472ada5fc8711adb099c9472d472"
+    }
+  ]
+}

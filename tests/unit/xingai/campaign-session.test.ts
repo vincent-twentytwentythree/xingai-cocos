@@ -107,6 +107,8 @@ it('groups linear actor moves and gates click sections through the active story 
       async read(key) {
         if (key === 'data/exe_image.bin') return new Uint8Array(IMAGE_SIZE);
         if (key === 'data/gbk.bin') return new Uint8Array(GBK_TABLE_SIZE);
+        if (key === 'data/skills.json')
+          return encoder.encode('{"bisha":{"skills":[]}}');
         if (key.startsWith('data/')) return encoder.encode('[]');
         if (key === 'gfx/backgrounds/index.json')
           return encoder.encode('{"images":[],"buha":{"masks":[]}}');

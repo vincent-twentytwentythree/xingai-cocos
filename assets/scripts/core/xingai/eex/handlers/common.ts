@@ -1,7 +1,7 @@
-import { selectUnit } from '../../battle/map/deployment';
+import { battleSpeakerUnit } from '../../battle/map/deployment';
+import { levelUpPerson } from '../../state/records/growth';
 import type { CampaignState } from '../../state/records/campaign';
 import {
-  FACE_TABLE,
   GS,
   R_SPRITES,
   S_SPRITES,
@@ -10,7 +10,12 @@ import {
   SORTIE_PENDING,
   SORTIE_RING,
 } from '../../state/records/layout';
-import type { EexHandler, EexHost, EexInvocation } from '../machine/host';
+import type {
+  EexHandler,
+  EexHost,
+  EexInvocation,
+  EexPending,
+} from '../machine/host';
 import { eexDataHandler } from './data';
 import { dialog3Battle, dialog3Header } from './dialog3';
 import {
@@ -24,7 +29,9 @@ import {
   getItemHandler,
   join,
   loseItem,
+  raisePartyToAverage,
   setEquipment,
+  writePersonAttribute,
   type EexItem,
   type EexClass,
 } from './party';
@@ -99,9 +106,12 @@ function toolbar(
   game: CampaignState,
   invocation: EexInvocation,
 ): CommonEffect[] {
-  return invocation.site.scenarioKind === 'story' && game.memory.r8(MENU) !== 0
-    ? [{ kind: 'menu', visible: true, buttons: game.memory.r8(TOOLBAR) !== 0 }]
-    : [];
+  if (invocation.site.scenarioKind !== 'story' || game.memory.r8(MENU) === 0)
+    return [];
+  game.resetToolbarGreetings();
+  return [
+    { kind: 'menu', visible: true, buttons: game.memory.r8(TOOLBAR) !== 0 },
+  ];
 }
 
 function dialogPages(
@@ -129,20 +139,72 @@ function dialogPages(
       }
       segment = newline < 0 ? '' : value.slice(newline + 1);
     }
-    if (battle && speaker !== null && speaker !== 0xffff) {
-      const slot = game.unitSlotOfPerson(speaker);
-      const unit =
-        selectUnit(game, speaker) ?? (slot < 0 ? undefined : game.unit(slot));
-      if (!unit?.onMap) continue;
-    }
+    const unit =
+      battle && speaker !== null && speaker !== 0xffff
+        ? battleSpeakerUnit(game, speaker)
+        : undefined;
+    if (battle && speaker !== null && speaker !== 0xffff && !unit?.onMap)
+      continue;
     pages.push({
       kind: 'dialogue',
       speaker: speaker === 0xffff ? null : speaker,
       text: expandEexText(game, segment),
       style: 0x20,
+      ...(unit && {
+        battleAnchor: { person: unit.personId, cell: unit.position },
+      }),
     });
   }
   return pages;
+}
+
+function hasTalkPages(text: string): boolean {
+  // Carriage returns are dropped before splitting. A trailing newline
+  // terminates the final line without opening another page.
+  return text.replace(/\r/g, '') !== '';
+}
+
+function dialogueSpeaker(speaker: number | null): CommonEffect {
+  return {
+    kind: 'dialogue-speaker',
+    speaker:
+      speaker !== null && speaker >= 0 && speaker < 0x400 ? speaker : null,
+  };
+}
+
+function dialogueWait(
+  game: CampaignState,
+  invocation: EexInvocation,
+  cursor: Extract<CommonEexProtocol['continuation'], { kind: 'dialogue' }>,
+  effects?: readonly CommonEffect[],
+): CommonResult {
+  const { pages } = cursor;
+  let { index } = cursor;
+  const initial = [...(effects ?? [])];
+  if (invocation.site.scenarioKind === 'story') {
+    while (index < pages.length && !hasTalkPages(pages[index].text))
+      initial.push(dialogueSpeaker(pages[index++].speaker));
+  }
+  if (index === pages.length)
+    return {
+      kind: 'complete',
+      effects: [
+        ...initial,
+        ...(invocation.nextOp === 0x14 ? [] : toolbar(game, invocation)),
+      ],
+    };
+  const page = pages[index];
+  const cell = page.battleAnchor?.cell;
+  if (cell && (game.variables.ev(4087) & 0xff) === 0)
+    return inputWait(page, { ...cursor, index }, [
+      ...initial,
+      { kind: 'battle-camera', cell, dialogueFocus: true },
+    ]);
+  return inputWait(
+    page,
+    { ...cursor, index },
+    initial.length ? initial : effects,
+  );
 }
 
 const dialogue: Handler = {
@@ -157,7 +219,12 @@ const dialogue: Handler = {
       game.memory.r8(TOOLBAR) !== 0
         ? [{ kind: 'menu', visible: false, buttons: false }]
         : [];
-    return inputWait(pages[0], { kind: 'dialogue', pages, index: 0 }, hide);
+    return dialogueWait(
+      game,
+      invocation,
+      { kind: 'dialogue', pages, index: 0 },
+      hide,
+    );
   },
   resume(game, invocation, pending, reply) {
     const c = pending.continuation;
@@ -167,15 +234,20 @@ const dialogue: Handler = {
       c?.kind !== 'dialogue'
     )
       return reject;
-    const index = c.index + 1;
-    return index < c.pages.length
-      ? inputWait(c.pages[index], { ...c, index })
-      : {
-          kind: 'complete',
-          effects: invocation.nextOp === 0x14 ? [] : toolbar(game, invocation),
-        };
+    return dialogueWait(game, invocation, { ...c, index: c.index + 1 });
   },
 };
+
+function singleDialogue(
+  invocation: EexInvocation,
+  speaker: number | null,
+  text: string,
+  style: number,
+): CommonResult {
+  if (invocation.site.scenarioKind === 'story' && !hasTalkPages(text))
+    return { kind: 'complete', effects: [dialogueSpeaker(speaker)] };
+  return inputWait({ kind: 'dialogue', text, speaker, style });
+}
 
 type Dialog3Continuation = Extract<
   CommonEexProtocol['continuation'],
@@ -191,16 +263,25 @@ function nextDialog3(
   for (let index = cursor.index; index < cursor.segments.length; index++) {
     const entry = dialog3Header(game, cursor.segments[index]);
     game.variables.setEv(4031, entry.unitMode);
-    const persons =
+    const dialogue =
       invocation.site.scenarioKind === 'battle'
         ? dialog3Battle(game, entry.persons, entry.mask)
-        : entry.persons;
-    if (persons)
+        : { persons: entry.persons };
+    if (dialogue) {
+      const { persons, focus } = dialogue;
+      const effects = [...initialEffects];
+      if (focus && (game.variables.ev(4087) & 0xff) === 0)
+        effects.push({
+          kind: 'battle-camera',
+          cell: focus,
+          dialogueFocus: true,
+        });
       return inputWait(
         { kind: 'dialogue-three', persons, mask: entry.mask, text: entry.text },
         { ...cursor, index },
-        initialEffects,
+        effects,
       );
+    }
     game.variables.setEv(4031, cursor.savedUnitMode);
   }
   const restore = invocation.nextOp === 0x7a ? [] : toolbar(game, invocation);
@@ -247,12 +328,12 @@ const info: Handler = {
   execute(game, invocation) {
     const category = game.variables.ev(4071);
     if (category === 0)
-      return inputWait({
-        kind: 'dialogue',
-        text: expandEexText(game, scriptText(invocation)),
-        speaker: null,
-        style: 0x20,
-      });
+      return singleDialogue(
+        invocation,
+        null,
+        expandEexText(game, scriptText(invocation)),
+        0x20,
+      );
     const changed = appendEexHistory(
       game,
       category & 0xff,
@@ -330,35 +411,42 @@ const choice: Handler = {
     choiceResult(game, pending, reply),
 };
 
+function modalChoiceInput(game: CampaignState, invocation: EexInvocation) {
+  const [mode = 0, maximum = 0] = extensionNumbers(
+    game,
+    invocation.instruction,
+  );
+  const options = expandEexText(game, invocation.instruction.ext?.text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 9);
+  if (options.length === 0) return undefined;
+  const wait = inputWait(
+    {
+      kind: 'choice',
+      options,
+      portrait: null,
+      modal: true,
+      maximum:
+        mode === 0
+          ? 1
+          : maximum > 0
+            ? Math.min(maximum, options.length)
+            : options.length,
+    },
+    mode !== 0 ? { kind: 'multi-choice' } : undefined,
+  );
+  return { options, wait };
+}
+
 const modalChoice: Handler = {
   execute(game, invocation) {
-    const [mode = 0, maximum = 0] = extensionNumbers(
-      game,
-      invocation.instruction,
-    );
-    const options = expandEexText(game, invocation.instruction.ext?.text ?? '')
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .slice(0, 9);
-    if (options.length === 0) return complete;
-    if (mode !== 0)
-      for (let i = 0; i < options.length; i++) game.variables.setEv(i, 0);
-    return inputWait(
-      {
-        kind: 'choice',
-        options,
-        portrait: null,
-        modal: true,
-        maximum:
-          mode === 0
-            ? 1
-            : maximum > 0
-              ? Math.min(maximum, options.length)
-              : options.length,
-      },
-      mode !== 0 ? { kind: 'multi-choice' } : undefined,
-    );
+    const input = modalChoiceInput(game, invocation);
+    if (!input) return complete;
+    if (input.wait.continuation)
+      input.options.forEach((_, index) => game.variables.setEv(index, 0));
+    return input.wait;
   },
   resume: (game, _invocation, pending, reply) =>
     choiceResult(game, pending, reply),
@@ -506,24 +594,6 @@ function changeScene(
   });
 }
 
-function face(game: CampaignState, invocation: EexInvocation): CommonResult {
-  const id = operand(game, invocation, 0);
-  if (id >= 1024) return complete;
-  const attr = operand(game, invocation, 1, 'u8');
-  const mode = operand(game, invocation, 2, 'u8');
-  if (attr !== 15 || mode !== 0)
-    return {
-      kind: 'fault',
-      reason: `Unsupported attribute write ${attr}/${mode}`,
-    };
-  const value = operand(game, invocation, 3);
-  const person = game.person(id);
-  const changed =
-    person.face !== value || game.memory.r16(FACE_TABLE + 2 * id) !== value;
-  person.face = value;
-  return { kind: 'complete', changed };
-}
-
 function sprite(game: CampaignState, invocation: EexInvocation): CommonResult {
   const base = invocation.instruction.op === 0x75 ? S_SPRITES : R_SPRITES;
   const address = base + 2 * operand(game, invocation, 0);
@@ -567,9 +637,7 @@ function sortieSetup(
   memory.w8(TOOLBAR, 1);
   if (invocation.site.scenarioKind !== 'story')
     return { kind: 'complete', changed: true };
-  for (let index = 0; index < 3; ++index) {
-    memory.w32(0x496f4c + index * 4, 1);
-  }
+  game.resetToolbarGreetings();
   return {
     kind: 'complete',
     changed: true,
@@ -617,12 +685,12 @@ const common: Readonly<Partial<Record<number, Handler>>> = {
   0x15: acknowledged((game, i) =>
     i.site.scenarioKind === 'battle'
       ? { kind: 'fault', reason: 'Battle dialogue requires unit selection' }
-      : inputWait({
-          kind: 'dialogue',
-          text: expandEexText(game, scriptText(i, 2)),
-          speaker: operand(game, i, 0, 'i16'),
-          style: 0,
-        }),
+      : singleDialogue(
+          i,
+          operand(game, i, 0, 'i16'),
+          expandEexText(game, scriptText(i, 2)),
+          0,
+        ),
   ),
   0x16: info,
   0x11: synchronous((game, i) => {
@@ -693,7 +761,6 @@ const common: Readonly<Partial<Record<number, Handler>>> = {
             : value === threshold,
     };
   }),
-  0x38: synchronous(face),
   0x3a: changeResource,
   0x67: acknowledged((game, i) => label(game, i, 'chapter')),
   0x69: acknowledged((game, i) =>
@@ -721,6 +788,118 @@ const common: Readonly<Partial<Record<number, Handler>>> = {
 const extensions = new Set<number>(COMMON_EXTENSION_SUBS);
 const extension = synchronous(runCommonExtension);
 
+function equalsCheckpointData(actual: unknown, expected: unknown): boolean {
+  if (actual === expected) return true;
+  if (
+    !actual ||
+    !expected ||
+    typeof actual !== 'object' ||
+    typeof expected !== 'object'
+  )
+    return false;
+  if (Array.isArray(actual) !== Array.isArray(expected)) return false;
+  const fields = Object.entries(expected).filter(
+    ([, value]) => value !== undefined,
+  );
+  if (
+    Object.keys(actual).filter(
+      (key) => actual[key as keyof typeof actual] !== undefined,
+    ).length !== fields.length
+  )
+    return false;
+  return fields.every(
+    ([key, value]) =>
+      Object.hasOwn(actual, key) &&
+      equalsCheckpointData(actual[key as keyof typeof actual], value),
+  );
+}
+
+/** Check reconstructible story input against its decoded instruction and saved variables. */
+export function verifyStoryInput(
+  game: CampaignState,
+  invocation: EexInvocation,
+  pending: EexPending<CommonEexProtocol>,
+): boolean {
+  const { instruction } = invocation;
+  if (pending.request?.kind !== 'input') return false;
+  const matches = (result?: CommonResult) =>
+    result?.kind === 'wait' &&
+    equalsCheckpointData(pending.request, result.request) &&
+    equalsCheckpointData(pending.continuation, result.continuation);
+  const continuation = pending.continuation;
+  switch (instruction.op) {
+    case 0x14: {
+      if (continuation?.kind !== 'dialogue') return false;
+      const { index } = continuation;
+      const pages = dialogPages(game, scriptText(invocation), false);
+      return (
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < pages.length &&
+        matches(inputWait(pages[index], { kind: 'dialogue', pages, index }))
+      );
+    }
+    case 0x7a: {
+      if (continuation?.kind !== 'dialogue-three') return false;
+      const { index, savedUnitMode } = continuation;
+      const text = scriptText(invocation);
+      const segments = text.startsWith('&') ? text.slice(1).split('\n&') : [];
+      if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= segments.length ||
+        !Number.isInteger(savedUnitMode) ||
+        savedUnitMode < 0 ||
+        savedUnitMode > 0xffffffff
+      )
+        return false;
+      const {
+        persons,
+        mask,
+        text: page,
+        unitMode,
+      } = dialog3Header(game, segments[index]);
+      return (
+        game.variables.ev(4031) === unitMode &&
+        matches(
+          inputWait(
+            { kind: 'dialogue-three', persons, mask, text: page },
+            { kind: 'dialogue-three', index, segments, savedUnitMode },
+          ),
+        )
+      );
+    }
+    case 0x16:
+      return (
+        game.variables.ev(4071) === 0 && matches(info.execute(game, invocation))
+      );
+    case 0x17:
+    case 0x18:
+      return (
+        game.memory.r8(DRAWN) !== 0 &&
+        matches(
+          inputWait({
+            kind: 'message',
+            text: expandEexText(game, scriptText(invocation)),
+            style: 2,
+          }),
+        )
+      );
+    case 0x72:
+      return (
+        instruction.ext?.sub === 34 &&
+        matches(modalChoiceInput(game, invocation)?.wait)
+      );
+    case 0x04:
+    case 0x12:
+    case 0x15:
+    case 0x69:
+      return matches(common[instruction.op]?.execute(game, invocation));
+    default:
+      return false;
+  }
+}
+
 export function createCommonEexHost(
   options: CommonHostOptions,
 ): EexHost<CampaignState, CommonEexProtocol> {
@@ -738,19 +917,41 @@ export function createCommonEexHost(
   const classChange = synchronous((game, invocation) =>
     changeClass(game, invocation, items, classes, options.recomputeAbilities),
   );
+  const attributes = synchronous((game, invocation) => {
+    const changed = writePersonAttribute(
+      game,
+      operand(game, invocation, 0),
+      operand(game, invocation, 1, 'u8'),
+      operand(game, invocation, 2, 'u8'),
+      operand(game, invocation, 3, 'raw'),
+      options.growthSum,
+    );
+    return changed === undefined ? complete : { kind: 'complete', changed };
+  });
   const dataTransfer = synchronous((game, instruction) =>
     transfer(game, instruction, options),
   );
+  const partyToAverage = synchronous((game) => ({
+    kind: 'complete',
+    changed: raisePartyToAverage(
+      game,
+      options.levelUp ??
+        ((state, person, levels) =>
+          levelUpPerson(state, person, levels, () => undefined)),
+    ),
+  }));
   return {
     handler(instruction) {
       if (instruction.op === 0x72) {
         const sub = instruction.ext?.sub;
+        if (sub === 18) return partyToAverage;
         return sub === 34
           ? modalChoice
           : sub !== undefined && extensions.has(sub)
             ? extension
             : undefined;
       }
+      if (instruction.op === 0x38) return attributes;
       if (instruction.op === 0x3b) return partyJoin;
       if (instruction.op === 0x3d) return grant;
       if (instruction.op === 0x3e) return equipment;

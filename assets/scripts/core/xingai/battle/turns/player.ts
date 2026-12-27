@@ -3,8 +3,16 @@ import type { CampaignState } from '../../state/records/campaign';
 import { CURRENT_PERSON, UNIT_COUNT } from '../../state/records/layout';
 import type { UnitPosition, UnitView } from '../../state/records/unit';
 import { BATTLE_STATE, type DeploymentRules } from '../map/deployment';
+import { EMPTY_MAP_CELL } from '../map/map';
 import { BattleMovement, type BattleMoveCell } from '../map/movement';
 import { BattleActions } from '../rules/actions';
+import {
+  ATTACK_MODE,
+  battleSkillType,
+  familyBattleSkill,
+  knowsBattleSkill,
+  withBattleSkill,
+} from '../rules/skills';
 import {
   BattleStrategies,
   type StrategyCastStep,
@@ -21,10 +29,22 @@ const WALKED = 0x500c48;
 const FREE_ACTION = 0x508b00;
 const KILL_ACTION = 0x24;
 const ACTION_FLAGS = 6;
+const AI_VALUES = 0x5003a0;
 
 export type BattleTurnCommand =
   | { readonly kind: 'select'; readonly slot: number }
   | { readonly kind: 'move' | 'attack'; readonly cell: UnitPosition }
+  | { readonly kind: 'siege'; readonly cell: UnitPosition }
+  | {
+      readonly kind: 'exchange';
+      readonly id: number;
+      readonly cell: UnitPosition;
+    }
+  | {
+      readonly kind: 'skill';
+      readonly id?: number;
+      readonly cell?: UnitPosition;
+    }
   | {
       readonly kind: 'strategy' | 'item';
       readonly id: number;
@@ -35,8 +55,10 @@ export type BattleTurnCommand =
 
 export interface BattleTurnOptions {
   readonly selectable: readonly number[];
+  readonly confirmEndPhase?: true;
   readonly selection?: {
     readonly slot: number;
+    readonly destinationChosen?: true;
     readonly mode:
       'action' | 'extra-move' | 'strategy-move' | 'strategy-attack';
     readonly strategies?: readonly (StrategyChoice & {
@@ -48,13 +70,36 @@ export interface BattleTurnOptions {
       readonly count: number;
       readonly cells: readonly UnitPosition[];
     }[];
+    readonly exchange?: readonly {
+      readonly id: number;
+      readonly cells: readonly UnitPosition[];
+    }[];
+    readonly siegeCells?: readonly UnitPosition[];
+    readonly skills?: {
+      readonly family: boolean;
+      readonly sealed: boolean;
+      readonly choices: readonly BattleSkillChoice[];
+    };
     readonly moveCells: readonly BattleMoveCell[];
     readonly attackCells: readonly UnitPosition[];
+    readonly attackOccupants?: readonly {
+      readonly cell: UnitPosition;
+      readonly slot: number;
+    }[];
   };
+}
+
+interface BattleSkillChoice {
+  readonly id: number;
+  readonly name: string;
+  readonly cost: number;
+  readonly affordable: boolean;
+  readonly cells: readonly UnitPosition[];
 }
 
 interface Selection {
   readonly unit: UnitView;
+  destinationChosen?: true;
   readonly origin: UnitPosition;
   readonly facing: number;
   readonly mode: 'action' | 'extra-move';
@@ -78,6 +123,7 @@ export class BattlePlayerTurn {
   private selection?: Selection;
   private aftermath?: UnitView;
   private pendingCheckpoint = false;
+  private completedAction = false;
   private strategy?: {
     readonly cast: StrategyCastStep;
     readonly request: StrategySelection;
@@ -93,7 +139,7 @@ export class BattlePlayerTurn {
 
   constructor(
     private readonly game: CampaignState,
-    rules: DeploymentRules,
+    private readonly rules: DeploymentRules,
     movement = new BattleMovement(game, rules),
     actions: BattleActions | undefined = undefined,
     private readonly strategies = new BattleStrategies(
@@ -114,8 +160,10 @@ export class BattlePlayerTurn {
     if (!selection) {
       const selectable: number[] = [];
       for (let slot = 0; slot < UNIT_COUNT; ++slot)
-        if (commandable(this.game.unit(slot))) selectable.push(slot);
-      return { selectable };
+        if (this.selectable(this.game.unit(slot))) selectable.push(slot);
+      return this.confirmEndPhase
+        ? { selectable, confirmEndPhase: true }
+        : { selectable };
     }
     const { unit, mode } = selection;
     const request = this.strategy?.request;
@@ -139,8 +187,17 @@ export class BattlePlayerTurn {
       selection: {
         slot: unit.slot,
         mode,
-        moveCells: unit.moved ? [] : this.movement.moveRange(unit).cells,
-        attackCells: mode === 'action' ? this.movement.attackRange(unit) : [],
+        ...(selection.destinationChosen && { destinationChosen: true }),
+        moveCells: unit.moved
+          ? []
+          : this.movement
+              .moveRange(unit)
+              .cells.map((entry) =>
+                sameCell(entry.cell, unit.position)
+                  ? { ...entry, legal: true }
+                  : entry,
+              ),
+        ...(mode === 'action' ? this.attackOptions(unit) : { attackCells: [] }),
         ...(mode === 'action' && {
           strategies: this.strategies.selection(unit).map((choice) => {
             const id = choice.strategy.id;
@@ -155,6 +212,16 @@ export class BattlePlayerTurn {
             count: this.strategies.items.count(id),
             cells: this.strategies.items.commandTargets(unit, id),
           })),
+          exchange: this.actions.canExchange(unit)
+            ? [0, 1, 2].map((id) => ({
+                id,
+                cells: this.actions.exchangeTargets(unit, id),
+              }))
+            : undefined,
+          siegeCells: this.actions
+            .siegeTargets(unit)
+            .map(({ position }) => position),
+          skills: this.skillOptions(unit),
         }),
       },
     };
@@ -162,6 +229,11 @@ export class BattlePlayerTurn {
 
   execute(command: Exclude<BattleTurnCommand, { kind: 'end-phase' }>): boolean {
     if (this.pendingCheckpoint) return false;
+    if (this.confirmEndPhase) {
+      if (command.kind !== 'cancel') return false;
+      this.completedAction = false;
+      return true;
+    }
     if (this.strategy) return this.answerStrategy(command);
     if (command.kind === 'select') return this.select(command.slot);
     const selection = this.selection;
@@ -212,13 +284,135 @@ export class BattlePlayerTurn {
       case 'attack': {
         if (mode !== 'action' || !this.movement.map.inBounds(command.cell))
           return false;
+        if (!this.actions.attackCandidates(unit).length) return false;
         const target = this.actions.attackTargetAt(unit, command.cell);
         if (!target) return false;
         this.actions.attackCommand(unit, target, false);
         this.completeCommand(unit);
         return true;
       }
+      case 'siege':
+      case 'exchange':
+      case 'skill': {
+        if (mode !== 'action') return false;
+        const performed =
+          command.kind === 'siege'
+            ? this.actions.playerSiege(unit, command.cell)
+            : command.kind === 'exchange'
+              ? this.actions.exchangeEquipment(unit, command.id, command.cell)
+              : this.runSkill(unit, command.id, command.cell);
+        if (!performed) return false;
+        memory.fill(AI_VALUES, UNIT_COUNT, 0);
+        this.completeCommand(unit);
+        return true;
+      }
     }
+  }
+
+  endPhase(): boolean {
+    if (this.selection || this.pendingCheckpoint) return false;
+    this.completedAction = false;
+    return true;
+  }
+
+  checkpointAction(): boolean | undefined {
+    if (this.selection || this.strategy || this.pendingCheckpoint || this.ended)
+      return undefined;
+    return this.completedAction;
+  }
+
+  resumeAction(completedAction: boolean): void {
+    this.completedAction = completedAction;
+  }
+
+  private get confirmEndPhase(): boolean {
+    if (!this.completedAction || this.selection || this.pendingCheckpoint)
+      return false;
+    // Scripted and paralysed units still count in the reference end-turn check.
+    for (let slot = 0; slot < UNIT_COUNT; ++slot) {
+      const unit = this.game.unit(slot);
+      if (unit.onMap && unit.ai === 7 && !unit.acted && !unit.statusTurns(2))
+        return false;
+    }
+    return true;
+  }
+
+  private skillOptions(
+    unit: UnitView,
+  ): NonNullable<BattleTurnOptions['selection']>['skills'] {
+    const skills = this.rules.skills;
+    if (!skills || !battleSkillType(this.game, unit, skills)) return;
+    const familySkill = familyBattleSkill(this.game, unit);
+    const family = familySkill !== 0 && this.game.variables.ev(4087) === 0;
+    const sealed = unit.statusTurns(1) !== 0;
+    const choices: BattleSkillChoice[] = [];
+    if (!family && !sealed) {
+      const ids = familySkill
+        ? [0x4f + familySkill]
+        : [
+            0,
+            ...Array.from({ length: 0x4f }, (_, index) => index + 1).filter(
+              (id) => knowsBattleSkill(this.game, unit.personId, id),
+            ),
+          ];
+      for (const id of ids) {
+        const skill = skills[id];
+        if (!skill) continue;
+        const affordable = this.game.person(unit.personId).sp >= skill.sp_cost;
+        const cells = affordable
+          ? withBattleSkill(this.game, id, () =>
+              this.actions
+                .attackCandidates(unit)
+                .map(({ position }) => position),
+            )
+          : [];
+        choices.push({
+          id,
+          name: skill.name ?? String(id),
+          cost: skill.sp_cost,
+          affordable,
+          cells,
+        });
+      }
+    }
+    return { family, sealed, choices };
+  }
+
+  private runSkill(unit: UnitView, id?: number, cell?: UnitPosition): boolean {
+    const skills = this.rules.skills;
+    if (
+      !skills ||
+      !battleSkillType(this.game, unit, skills) ||
+      unit.statusTurns(1)
+    )
+      return false;
+    const familySkill = familyBattleSkill(this.game, unit);
+    if (familySkill && this.game.variables.ev(4087) === 0)
+      return (
+        id === undefined &&
+        cell === undefined &&
+        this.strategies.familySpecial(unit)
+      );
+    if (id === undefined || !Number.isInteger(id) || !cell) return false;
+    if (
+      familySkill
+        ? id !== 0x4f + familySkill
+        : !knowsBattleSkill(this.game, unit.personId, id) && id !== 0
+    )
+      return false;
+    const skill = skills[id];
+    if (!skill || this.game.person(unit.personId).sp < skill.sp_cost)
+      return false;
+    const performed = withBattleSkill(this.game, id, () => {
+      const target = this.actions
+        .attackCandidates(unit)
+        .find(({ position }) => sameCell(position, cell));
+      if (!target) return false;
+      this.actions.playerSpecialAttack(unit, target, this.strategies);
+      return true;
+    });
+    if (performed) this.game.memory.w16(ATTACK_MODE, 0);
+    return performed;
   }
 
   private startStrategy(
@@ -237,11 +431,9 @@ export class BattlePlayerTurn {
     )
       return false;
     this.game.memory.w8(LAST_ACTION, 2);
-    const cast = this.strategies.castForPlayer(
-      unit,
-      id,
-      pick === 'none' ? undefined : cell,
-    );
+    const target = pick === 'none' ? undefined : cell;
+    if (target) this.movement.face(unit, target);
+    const cast = this.strategies.castForPlayer(unit, id, target);
     this.advanceStrategy(cast, unit);
     return true;
   }
@@ -328,7 +520,23 @@ export class BattlePlayerTurn {
       : [];
   }
 
+  private attackOptions(unit: UnitView) {
+    const attackCells = this.legalAttacks(unit);
+    const occupants = new Map<number, UnitPosition>();
+    for (const cell of attackCells) {
+      const slot = this.movement.map.slotAt(cell);
+      if (slot !== EMPTY_MAP_CELL) occupants.set(slot, cell);
+    }
+    const attackOccupants = Array.from(occupants, ([slot, cell]) => ({
+      slot,
+      cell,
+    }));
+    return { attackCells, ...(attackOccupants.length && { attackOccupants }) };
+  }
+
   private legalAttacks(unit: UnitView): UnitPosition[] {
+    // The native menu and picker require a hostile occupant in direct range.
+    // Once the picker opens, an empty cell may still reach a foe via splash.
     if (!unit.active || !this.actions.attackCandidates(unit).length) return [];
     return this.movement
       .attackRange(unit)
@@ -340,6 +548,13 @@ export class BattlePlayerTurn {
     this.strategy = undefined;
   }
 
+  private selectable(unit: UnitView): boolean {
+    // Godot resolves a click through unit_at. Traversal can clear an ally's cell.
+    return (
+      commandable(unit) && this.movement.map.slotAt(unit.position) === unit.slot
+    );
+  }
+
   private select(slot: number): boolean {
     if (
       this.selection ||
@@ -349,7 +564,7 @@ export class BattlePlayerTurn {
     )
       return false;
     const unit = this.game.unit(slot);
-    if (!commandable(unit)) return false;
+    if (!this.selectable(unit)) return false;
     this.game.memory.w8(LAST_ACTION, 0xff);
     this.openSelection(unit, 'action');
     return true;
@@ -377,7 +592,13 @@ export class BattlePlayerTurn {
     };
   }
 
-  private move({ unit, mode }: Selection, cell: UnitPosition): boolean {
+  private move(selection: Selection, cell: UnitPosition): boolean {
+    const { unit, mode } = selection;
+    if (!unit.moved && sameCell(cell, unit.position)) {
+      if (mode === 'extra-move') this.finishExtraMove(unit);
+      else selection.destinationChosen = true;
+      return true;
+    }
     const movement = this.movementActions.walk(unit, cell);
     if (movement === 'illegal') return false;
     if (movement === 'interrupted') {
@@ -385,7 +606,7 @@ export class BattlePlayerTurn {
       else this.completeCommand(unit);
     } else if (mode === 'extra-move') {
       this.finishExtraMove(unit);
-    }
+    } else selection.destinationChosen = true;
     return true;
   }
 
@@ -396,6 +617,7 @@ export class BattlePlayerTurn {
     this.selection = undefined;
     this.aftermath = unit;
     this.pendingCheckpoint = true;
+    this.completedAction = true;
     if (!unit.onMap) this.finishCheckpoint();
   }
 
@@ -418,11 +640,16 @@ export class BattlePlayerTurn {
       this.finishExtraMove(unit);
       return;
     }
-    this.finishExtraMove(unit);
+    // The acting-unit checkpoint can clear flags set by the original action.
+    this.finishAction(unit);
   }
 
   private finishExtraMove(unit: UnitView): void {
     unit.flags |= ACTION_FLAGS;
+    this.finishAction(unit);
+  }
+
+  private finishAction(unit: UnitView): void {
     this.game.memory.w8(WALKED, 0);
     this.actions.postAction();
     this.restoreAction(unit);

@@ -35,31 +35,29 @@ export class BattleTurnMovement {
   walk(
     unit: UnitView,
     cell: UnitPosition,
-    options?: BattleMoveOptions,
+    options?: BattleMoveOptions & { readonly preview?: () => void },
   ): 'illegal' | 'interrupted' | 'moved' {
     if (unit.moved || !this.movement.map.inBounds(cell)) return 'illegal';
     const range = this.movement.moveRange(unit, options);
     if (!range.cells.some((entry) => entry.legal && sameCell(entry.cell, cell)))
       return 'illegal';
-    return this.followPath(unit, range.pathTo(cell));
+    const path = range.pathTo(cell);
+    if (!path.length) return 'illegal';
+    options?.preview?.();
+    return this.followPath(unit, path);
   }
 
   private followPath(
     unit: UnitView,
     path: readonly BattleMoveStep[],
   ): ReturnType<BattleTurnMovement['walk']> {
-    if (!path.length) return 'illegal';
     this.game.memory.w8(WALKED, path.length);
-    let crossedUnit = false;
     for (const step of path) {
       const empty = this.movement.map.slotAt(step.cell) === EMPTY_MAP_CELL;
       const interceptors = empty
         ? this.movement.interceptors(unit, step.cell)
         : [];
-      unit.facing = step.facing;
-      unit.position = step.cell;
-      if (crossedUnit) this.movement.map.rebuildOccupancy();
-      crossedUnit = !empty;
+      this.walkStep(unit, step);
       refreshBattleVisibility(this.game, this.movement);
       for (const enemy of interceptors) {
         if (!unit.active) break;
@@ -73,9 +71,20 @@ export class BattleTurnMovement {
         return 'interrupted';
       }
     }
-    this.movement.map.rebuildOccupancy();
     unit.moved = true;
     return 'moved';
+  }
+
+  private walkStep(unit: UnitView, step: BattleMoveStep): void {
+    this.actions.observeMotion?.({
+      kind: 'walk',
+      slot: unit.slot,
+      from: unit.position,
+      path: [step],
+    });
+    unit.facing = step.facing;
+    // Each step overwrites the destination grid entry and clears the walker's former entry.
+    unit.position = step.cell;
   }
 
   planScriptedMove(unit: UnitView, goal: UnitPosition) {
@@ -173,20 +182,14 @@ export class BattleTurnMovement {
     path: readonly BattleMoveStep[],
     deferBlast: boolean,
   ): UnitPosition | undefined {
-    let crossedUnit = false;
     for (const step of path) {
-      const occupied = this.movement.map.slotAt(step.cell) !== EMPTY_MAP_CELL;
-      unit.facing = step.facing;
-      unit.position = step.cell;
-      if (crossedUnit && !occupied) this.movement.map.rebuildOccupancy();
-      crossedUnit = occupied;
+      this.walkStep(unit, step);
       refreshBattleVisibility(this.game, this.movement);
       const mine = deferBlast
         ? this.actions.items.beginMineStep(unit, step.cell)
         : this.actions.items.stepOnMine(unit, step.cell);
       if (mine) return step.cell;
     }
-    if (crossedUnit) this.movement.map.rebuildOccupancy();
   }
 
   finishScriptedWalk(

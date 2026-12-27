@@ -21,7 +21,16 @@ def reject_constant(value):
     raise ValueError(f"Non-JSON numeric value {value}")
 
 
-DECODER = json.JSONDecoder(parse_constant=reject_constant)
+def unique_fields(fields):
+    result = {}
+    for key, value in fields:
+        if key in result:
+            raise ValueError(f"Duplicate JSON field {key!r}")
+        result[key] = value
+    return result
+
+
+DECODER = json.JSONDecoder(parse_constant=reject_constant, object_pairs_hook=unique_fields)
 
 
 def checkpoint(kind, location, **data):
@@ -68,7 +77,10 @@ def normalize_godot(lines, *, path_roots=()):
                 event["data"].update(turn=int(phase[1]), phase=int(phase[2]))
         elif match := INSTRUCTION_LOG.fullmatch(line):
             location = (match[1], int(match[2]), int(match[3]), int(match[4]))
-            args = DECODER.decode(match[7])
+            # Godot prints instruction argument arrays with C-style apostrophe
+            # escapes. Preserve paired backslashes and strict checkpoint JSON.
+            arguments = re.sub(r"\\\\|\\'", lambda m: "'" if m[0] == "\\'" else m[0], match[7])
+            args = DECODER.decode(arguments)
             if not isinstance(args, list):
                 raise ValueError(f"Instruction at Godot log line {number} has non-array arguments")
             event = checkpoint("instruction", location, operation=match[6], depth=int(match[5]))

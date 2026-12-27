@@ -1,0 +1,30 @@
+{
+  "R_150": {
+    "route": "main",
+    "canonicalRoute": "decline",
+    "destination": "S_000",
+    "choices": [1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+    "sortie": false,
+    "instructions": "Choose rows 2, 1, 2, 2, 2, 1, 1, 2, 2, 1, 2. Decline training, take the attack item, bypass the preview and prologue, decline mod information, accept the items, start at level 3, disable charge mode, choose 似乎言之过早, select 我要打本關, and decline increased difficulty.",
+    "uncoveredBranches": ["Other main-route starting settings and difficulty"]
+  },
+  "R_107": {
+    "route": "accept",
+    "destination": "S_107",
+    "choices": [6, 6, 1, 1, 1, 0],
+    "sortie": true,
+    "uncoveredBranches": [
+      "Other matchups, initiative, terrain, levels and charge-mode settings"
+    ]
+  },
+  "R_110": {
+    "route": "decline",
+    "destination": "R_150",
+    "choices": [1],
+    "sortie": false,
+    "instructions": "Decline training, take the attack item, watch the preview, then choose row 2 (不要，我要回正傳) to return to R_150.",
+    "uncoveredBranches": [
+      "Enter 趙雲歪傳, including the market, gambling and subsequent battle routes"
+    ]
+  }
+}

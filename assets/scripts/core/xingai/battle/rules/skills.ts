@@ -5,13 +5,29 @@ import { battleFamily } from '../map/terrain';
 
 const LEARNER_ROWS = 0x500c37;
 const CURRENT_UNIT = 0x500ac0;
-const ATTACK_MODE = 0x500e9a;
+export const ATTACK_MODE = 0x500e9a;
 
 export interface BattleSkill {
+  readonly name?: string;
   readonly range_code: number;
   readonly pierce_shape: number;
   readonly sp_cost: number;
   readonly value: number;
+}
+
+export function withBattleSkill<T>(
+  game: CampaignState,
+  id: number,
+  action: () => T,
+): T {
+  const { memory } = game;
+  const previous = memory.r16(ATTACK_MODE);
+  memory.w16(ATTACK_MODE, 2 | (id << 8));
+  try {
+    return action();
+  } finally {
+    memory.w16(ATTACK_MODE, previous);
+  }
 }
 
 export interface BattleSkillTable {

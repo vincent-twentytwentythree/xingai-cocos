@@ -8,7 +8,17 @@ Add Xingai as a second entry point in the existing Creator 3.8.8 project. Keep o
 
 The existing [session](../assets/scripts/application/session.ts) ties together the Relay catalog, narrative steps, combat rules, two-slot codec and rewards. Its types cannot represent the script-addressable fields and checkpoint semantics used by Xingai. Preserve that session as the working Signal Bridge baseline. Share engineering tools, the existing test runner and proven independent utilities. Extract shared runtime code only once the two callers have equivalent requirements and tests.
 
-The current preparation implements the layer checks, inventory and reference capture. The runtime interfaces below are design contracts for implementation. [The earlier architecture](ARCHITECTURE.md) describes the demo.
+The implementation uses one script interpreter, campaign session and battle runtime across the imported scenarios. The interface sketches below describe the original design. [The earlier architecture](ARCHITECTURE.md) describes the demo.
+
+## Verifying connected play
+
+The [chapter runner](../tools/xingai/CONNECTED_CHAPTERS.md) loads a pair of verified saves in an isolated Godot profile and a clean browser profile. It replays the player's choices, dialogue clicks, camp interactions and deployment. One story file may immediately redirect to another and return later. The recorder distinguishes each visit by ordinal and preserves the entry and exit of a redirect even when no click occurs.
+
+The headless pilot proposes legal battle inputs against the browser entry save. A failed proposal can be retried from that same entry with a different policy and the same random seed. Only the native game and the published Web build can supply the observed outcome. The next chapter starts from their independently saved states after the runner verifies the pair. The report tracks visual discrepancies separately and requires strict comparison for scenario credit.
+
+Battle movement uses two observations of a unit. Its record supplies its position, HP and status. The map cell supplies the slot used for a targeting click. During a walk through a friendly unit, the original game can leave a live unit on a cell with no targetable slot. Keep the two observations distinct. A pilot that cannot win from such a position must try another legal approach.
+
+Dialogue uses the [approved visibility exception](scenarios/EVIDENCE.md#approved-visibility-exception). Record both raw placements. Correct clipping in Cocos while preserving the speaker, text, page breaks and input sequence. Compare camera, targeting, action menus and duel controls independently.
 
 ## Dependency direction
 
@@ -71,11 +81,37 @@ ESLint now checks resolved local imports in the two engine-independent layers, i
 - Save the active stage, cursor, wait type, heaps and changed ranges, random state and pending triggers needed to produce the next legal action. Issue fresh wait IDs on restore. Test a stale response, repeated load and a save between two effects. Measure serialized data across ten full slots before selecting Web storage.
 - Use ordered command and effect logs during verification. Emit as much information as needed to explain differences in attack order, draw order, branch choice, inventory, stage exit and visible events. Keep recording optional in production.
 
+### Campaign persistence on Web
+
+The opening body and summary total 646,544 bytes. Ten such slots plus the autosave would take about 7.1 MB before browser overhead. Use a separate Xingai IndexedDB database. Store each body and summary together in one read/write transaction with the slot number as key. Keep the small permanent record independent. Only report a save after transaction completion. Abort, quota failure and blocked storage must leave the game playable and the previous valid slot intact.
+
+The session owns checkpoint eligibility and restore. The application tracks elapsed play time and the last title or chapter label (0x18 or 0x67). Capture scenario entry before execution, then retain the last safe story wait or idle player phase. Write slot −1 at entry, at one-minute intervals during play and on backgrounding. Serialize writes to avoid replacing a newer checkpoint with an older one. The ten manual slots use keys 0 through 9. Only expose manual saving from menus allowed by the [source stage](../../xingai-godot/game/src/main.gd).
+
+On load, validate a candidate campaign and its resources before replacing the current one. Resume an entry by running its first instruction. Resume a saved wait by reissuing its pending interaction and rebuilding the display. Reject stale callbacks and preserve the active session on failure. Cocos v1 and Godot JSON are separate formats. Never write to the source save directory.
+
+Construct `CampaignSaveController(session, storage, { onError })` around the campaign session and call `observe(update)` synchronously at the start of its publish callback. The controller captures scenario entries immediately and keeps the latest valid story input, story idle or idle player phase for the next minute tick. A restored entry starts counting from its saved play time before the first update is rendered. Returning to the title or leaving a defeated battle flushes the checkpoint for Continue. Natural campaign completion clears the autosave.
+
+Call `list()` for slot summaries, `saveManual(slot)` for slots 0–9 and `load(slot)` for a manual slot or `AUTOSAVE_SLOT`. The manual result `disabled` maps to 「目前禁止存檔」 and `unavailable` indicates that the session has no safe manual checkpoint. A load can return `empty`, `stale` or `failed` while keeping the current campaign. Call `cancelLoad()` when the slot picker closes, `flush()` at stable camp and player phases and on backgrounding and `dispose()` when unmounting to cancel pending loads, stop the timer and flush writes. The Web mount flushes early because an immediate reload can interrupt a transaction started on page hide. Failed writes leave the prior slot intact, and pending autosave changes retry on a later tick or flush.
+
 ### Scene and input
 
 Use `assets/scenes/Xingai.scene` with an independent UUID, boot component and explicit preview and build entry. Keep the current `Starter.scene` available for demo regressions. Select the correct build by launch scene identity and rendered content. A successful HTTP status or running FPS counter cannot establish which game booted.
 
 Use the 640 × 480 logical frame with the same scale on both axes. Compute scale as the smaller of viewport width / 640 and viewport height / 480. Center the result. Map input from the canvas CSS bounds through the inverse transform, reject margins and apply a single vertical-axis conversion. At 960 × 720 the game scale is 1.5. At 1280 × 800 the horizontal margins are approximately 106.67 CSS pixels. Test both sizes, a narrow screen, resizing and a high-DPI screen. Account for the existing demo's fixed-height resolution and the global Web template background when launching either scene.
+
+Battle dialogue uses the authored speaker cell and Godot's battle portrait side and docking rules. Retain the pre-scroll position if it fits. Otherwise compute the dock using the settled camera. Wait for the actual portrait and speaker marker to load before accepting the advance. When Godot's geometry clips the portrait, parchment, text or speech mark, the Web layout keeps the window inside the 640 × 480 frame and moves the mark clear of the dialogue if needed. For example, the first soldier's line at S_000 instruction 108 opens below the frame while Godot pans. A speaker without a deployed unit uses the battle window's center anchor without a speech mark.
+
+Combat rules emit ordered motion events for critical lines and strategy introductions. Resolve personal lines and generic variants using the same random draws that determine the attack. The presentation layer renders these events through the campaign windows. A fast-forward request may shorten a motion but must leave its interactive dialogue and popups available until the player advances. Keep these transient waits separate from EEX replies. The replay observer records the originating script location and actual input for both.
+
+## Connected scenario replay
+
+A script ID alone cannot identify the player's place in this campaign. New Game enters R_001 before the R_150 detour, and the normal S_000 victory enters R_001 again with a different party and memory. Identify a visit by the ordered path of predecessor visits, selected choices and recorded battle commands. Preserve the entry fingerprint and the newly reached destination. Compare each branch against its own predecessor.
+
+For a long route, keep each engine's own save at the next playable checkpoint. Godot's scenario loop records the stage entry before it creates the stage. Cocos can capture an entering session before presenting the first input. Retain both native formats and separately compare their normalized entry state, including the random seed, party, gold, flags, save ranges and sparse pages. Store the save checksums, parent trace locations and build identity with the local evidence. Use a fresh profile for each branch so a test cannot replace a player's Continue slot.
+
+A replay from a verified save can shorten diagnosis. Verify the loaded state and first wait against the continuous run before using the save as a predecessor. Retain the original prefix and all input observations up to that checkpoint. A post-entry save can resume work only from its own position. Replay the connected route separately to detect changes to state carried across stages.
+
+The [T28 successor capture](scenarios/EVIDENCE.md#t28-second-r_001-entry-checkpoint) archives each engine's native entry save after the round-10 S_000 victory. Its manifest identifies the repeated R_001 by the full route and carries the tape, predecessor evidence, export and save hashes. The continuous replays check the entry memory and first dialogue at scene 1, section 0, instruction 48. Loading and advancing the saved visit is a separate replay.
 
 ## Evidence and delivery
 

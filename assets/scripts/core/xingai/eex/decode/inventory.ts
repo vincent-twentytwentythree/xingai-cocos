@@ -130,7 +130,7 @@ export class EexHandlerInventory {
 
   report() {
     return {
-      scenarios: [...this.#scenarios.entries()]
+      scenarios: Array.from(this.#scenarios.entries())
         .sort(([, a], [, b]) => a.index - b.index)
         .map(([id, summary]) => ({ id, ...summary })),
       opcodes: this.#opcodes.map((row) => ({

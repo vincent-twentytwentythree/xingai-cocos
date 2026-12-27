@@ -416,9 +416,23 @@ func tex(key: String) -> Texture2D:
           opcode: instruction.op,
           operation: instruction.name,
         };
-        const result = host
-          .handler(instruction)
-          ?.execute(game, { site, instruction });
+        const handler = host.handler(instruction)!;
+        const result = handler.execute(game, { site, instruction });
+        if (instruction.op === 0x4c && result.kind === 'wait') {
+          expect(result.request).toMatchObject({
+            kind: 'effect',
+            payload: { kind: 'battle-unit-appear' },
+          });
+          const token = { generation: 1, waitId: pc + 1 };
+          const complete = handler.resume!(
+            game,
+            { site, instruction },
+            { ...result, token },
+            { ...token, kind: 'effect', payload: { kind: 'done' } },
+          );
+          expect(complete).toMatchObject({ kind: 'complete' });
+          return complete;
+        }
         expect(result).toMatchObject({ kind: 'complete' });
         return result;
       }
@@ -2133,6 +2147,44 @@ func tex(key: String) -> Texture2D:
       const lateReference = dispatchReference.late;
       const bytes = (address: number, size: number) =>
         Array.from(memory.slice(address, size));
+      const authoredPose = readBattle('S_000').scenes[0].sections[0].body[109];
+      expect(authoredPose.args).toEqual([474, 6, 0, 1]);
+      const poseUnit = game.unit(66);
+      const savedPoseUnit = memory.slice(poseUnit.address, UNIT_SIZE);
+      poseUnit.personId = 474;
+      poseUnit.state = 2;
+      poseUnit.position = { x: 4, y: 7 };
+      poseUnit.facing = 3;
+      const pose = {
+        kind: 'battle-unit-pose',
+        slot: 66,
+        facing: 3,
+        action: 6,
+        focus: { x: 4, y: 7 },
+        preTicks: 0,
+        postTicks: 8,
+      };
+      expect(dispatch(authoredPose, 'S_000').ordered).toEqual([pose]);
+      expect(sample('S_000', 0, 0, 110).waits).toEqual([
+        { ...pose, action: 0, postTicks: 0 },
+      ]);
+      variables.setEv(4087, 1);
+      const scriptedPose = (args: number[]) =>
+        dispatch({ ...authoredPose, args }, 'S_000').waits;
+      expect(scriptedPose([0x404 + 66, 0x010b, 0xffff, 0xffff])).toEqual([
+        { ...pose, action: 11, focus: undefined, postTicks: 0 },
+      ]);
+      expect(scriptedPose([474, 6, 0xffff, 0xffff])).toEqual([
+        { ...pose, focus: undefined, preTicks: 8 },
+      ]);
+      expect(scriptedPose([474, 0xffff, 1, 1])).toEqual([]);
+      variables.setEv(4087, 0);
+      poseUnit.state = 3;
+      expect(dispatch(authoredPose, 'S_000').waits).toEqual([]);
+      memory.write(poseUnit.address, savedPoseUnit);
+      expect(sample('S_000', 1, 5, 154).waits).toEqual([
+        { kind: 'battle-start' },
+      ]);
       map.resetObstacles();
       variables.setEv(4050, 0x12340508);
       expect(sample('S_002', 0, 0, 32).effects).toEqual([
@@ -2376,6 +2428,10 @@ func tex(key: String) -> Texture2D:
       dispatchMark(11, 12, 1);
       obstacle(2);
       const overlapping = memory.snapshot();
+      expect(map.obstacleArtwork()).toEqual({
+        patches: [{ cell: overlapCell, patch: 2 }],
+        markers: [{ cell: overlapCell, marker: 2 }],
+      });
       const observeMark = () => [
         map.rawTerrainAt(overlapCell),
         map.markerAt(overlapCell) ?? null,
@@ -2393,6 +2449,10 @@ func tex(key: String) -> Texture2D:
           marker: null,
           ...(index === 1 ? { removedPatch: 2 } : {}),
         });
+        expect(map.obstacleArtwork()).toEqual({
+          patches: index === 0 ? [{ cell: overlapCell, patch: 2 }] : [],
+          markers: [],
+        });
         overlap.push(observeMark());
       }
       expect(overlap).toEqual(edge.overlap);
@@ -2400,6 +2460,10 @@ func tex(key: String) -> Texture2D:
         { kind: 'battle-refresh' },
       ]);
       memory.restore(overlapping);
+      expect(map.obstacleArtwork()).toEqual({
+        patches: [{ cell: overlapCell, patch: 2 }],
+        markers: [{ cell: overlapCell, marker: 2 }],
+      });
       dispatchMark(overlapCell.x, overlapCell.y, 1);
       expect(observeMark()).toEqual(edge.overlap[1]);
       dispatchMark(overlapCell.x, overlapCell.y, 1);

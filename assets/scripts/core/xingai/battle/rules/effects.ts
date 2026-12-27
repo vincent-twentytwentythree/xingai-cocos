@@ -17,8 +17,16 @@ const NEIGHBOURS = [
   [0, 1],
   [-1, 0],
 ] as const;
+const SURROUNDING_NEIGHBOURS = [
+  ...NEIGHBOURS,
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+  [-1, -1],
+] as const;
 
 type EffectResult = readonly [value: number, item: number];
+type EffectPerson = Pick<PersonView, 'id' | 'classId' | 'rawEquipment'>;
 
 function combine(mode: number, value: number, current: number): number {
   switch (mode) {
@@ -109,7 +117,7 @@ export class BattleEffects {
     private readonly map = new BattleMap(game.memory),
   ) {}
 
-  hasItemEffect(person: PersonView, effect: number): boolean {
+  hasItemEffect(person: EffectPerson, effect: number): boolean {
     if (!effect) return false;
     for (let slot = 0; slot < 3; ++slot) {
       const equipment = person.rawEquipment(slot);
@@ -119,7 +127,7 @@ export class BattleEffects {
     return false;
   }
 
-  itemValue(person: PersonView, effect: number, mode: number): number {
+  itemValue(person: EffectPerson, effect: number, mode: number): number {
     let value = 0;
     for (let slot = 0; slot < 3; ++slot) {
       const equipment = person.rawEquipment(slot);
@@ -165,12 +173,28 @@ export class BattleEffects {
     itemAs100: number,
   ): EffectResult {
     if (pid < 0 || pid >= PERSON_COUNT) return [0, 0];
+    return this.queryPersonSources(
+      this.game.person(pid),
+      skill,
+      effect,
+      mode,
+      itemAs100,
+    );
+  }
+
+  /** Read the effect sources for a person or a projected equipment loadout. */
+  queryPersonSources(
+    person: EffectPerson,
+    skill: number,
+    effect: number,
+    mode: number,
+    itemAs100: number,
+  ): EffectResult {
     const { memory } = this.game;
-    const person = this.game.person(pid);
     skill &= 0xff;
     const row = memory.r32(EFFECT_ROWS) + 16 * skill;
-    let value = this.#personalValue(pid, row);
-    value = combine(mode, this.#timedValue(pid, skill), value);
+    let value = this.#personalValue(person.id, row);
+    value = combine(mode, this.#timedValue(person.id, skill), value);
     value = combine(mode, this.#classValue(person.classId, row), value);
     const item = this.hasItemEffect(person, effect)
       ? itemAs100
@@ -183,6 +207,11 @@ export class BattleEffects {
     value = combine(mode, value, this.#exclusiveValue(person, equipmentRow));
     value = combine(mode, value, this.#setValue(person, equipmentRow + 8));
     return [value, item];
+  }
+
+  innateValue(id: number, classId: number, skill: number): number {
+    const row = this.game.memory.r32(EFFECT_ROWS) + 16 * skill;
+    return this.#personalValue(id, row) || this.#classValue(classId, row);
   }
 
   query(
@@ -288,7 +317,7 @@ export class BattleEffects {
     return entry < 0 || memory.r8(entry + 1) === 0 ? 0 : memory.r8(entry);
   }
 
-  #exclusiveValue(person: PersonView, row: number): number {
+  #exclusiveValue(person: EffectPerson, row: number): number {
     const { memory } = this.game;
     if (memory.r32(row) === 0 && memory.r32(row + 4) === 0) return 0;
     for (let slot = 0; slot < 2; ++slot) {
@@ -303,7 +332,7 @@ export class BattleEffects {
     return 0;
   }
 
-  #setValue(person: PersonView, row: number): number {
+  #setValue(person: EffectPerson, row: number): number {
     const { memory } = this.game;
     if (memory.r32(row) === 0 && memory.r32(row + 4) === 0) return 0;
     for (let slot = 0; slot < 2; ++slot) {
@@ -323,10 +352,11 @@ export class BattleEffects {
     return 0;
   }
 
-  neighbours(unit: UnitView): UnitView[] {
+  neighbours(unit: UnitView, includeDiagonals = false): UnitView[] {
     const { x, y } = unit.position;
     const neighbours: UnitView[] = [];
-    for (const [dx, dy] of NEIGHBOURS) {
+    const offsets = includeDiagonals ? SURROUNDING_NEIGHBOURS : NEIGHBOURS;
+    for (const [dx, dy] of offsets) {
       const slot = this.map.slotAt({ x: x + dx, y: y + dy });
       if (slot !== EMPTY_MAP_CELL) neighbours.push(this.game.unit(slot));
     }

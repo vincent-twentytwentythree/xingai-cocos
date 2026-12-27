@@ -75,6 +75,7 @@ function location(
 }
 
 export interface TransferRules {
+  readonly onFieldWritten?: (state: CampaignState) => void;
   readonly levelUp?: (
     state: CampaignState,
     person: number,
@@ -85,6 +86,27 @@ export interface TransferRules {
     person: number,
     stat: number,
   ) => number;
+}
+
+export function setPersonMerit(
+  game: CampaignState,
+  person: number,
+  stat: number,
+  value: number,
+  growthSum: TransferRules['growthSum'],
+): boolean {
+  const { memory } = game;
+  const record = game.person(person);
+  const merit = 0x508400 + 14 * person + 2 * stat;
+  const base =
+    stat < 5
+      ? (growthSum?.(game, person, stat) ?? 0) + record.ability(stat)
+      : memory.r16(record.address + (stat === 5 ? 0x1b : 0x1f)) -
+        memory.r16s(merit);
+  const bonus = ((value & 0xffff) - base) & 0xffff;
+  const changed = memory.r16(merit) !== bonus;
+  memory.w16(merit, bonus);
+  return changed;
 }
 
 export function transfer(
@@ -120,6 +142,7 @@ export function transfer(
           'Person growth rules are required for a transfer that raises level',
       };
     rules.levelUp(game, id, (oldEv & 0xff) - before);
+    rules.onFieldWritten?.(game);
     return { kind: 'complete', changed: true };
   }
   const value =
@@ -127,20 +150,12 @@ export function transfer(
   let changed = before !== value;
   if (field >= 2 && field <= 8 && id < 102 && game.person(id).army !== 0xff) {
     const stat = field - 2;
-    const merit = 0x508400 + 14 * id + 2 * stat;
-    const previous = memory.r16(merit);
     if (stat < 5 && !rules.growthSum)
       return {
         kind: 'fault',
         reason: 'Person growth rules are required to calculate transfer merit',
       };
-    const base =
-      stat < 5
-        ? rules.growthSum!(game, id, stat) + game.person(id).ability(stat)
-        : before - memory.r16s(merit);
-    const bonus = (value - base) & 0xffff;
-    memory.w16(merit, bonus);
-    changed ||= bonus !== previous;
+    changed = setPersonMerit(game, id, stat, value, rules.growthSum) || changed;
   }
   if (width === 1) memory.w8(address, value);
   else if (width === 2) memory.w16(address, value);
@@ -150,5 +165,6 @@ export function transfer(
     changed ||= memory.r16(face) !== value;
     memory.w16(face, value);
   }
+  rules.onFieldWritten?.(game);
   return { kind: 'complete', changed };
 }

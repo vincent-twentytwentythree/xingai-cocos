@@ -26,6 +26,13 @@ def fixture(*lines):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_godot_printed_apostrophes_are_distinct_from_literal_backslashes(self):
+        prefix = "[R_110 5.0 #156 d1] dialog "
+        [row] = normalize_godot([prefix + r"""["don\'t", "path\\'s", "literal\\\'s"]"""])
+        self.assertEqual(row["data"]["arguments"], ["don't", "path\\'s", "literal\\'s"])
+        with self.assertRaises(ValueError):
+            normalize_godot([prefix + r'["bad\q"]'])
+
     def test_location_and_first_flag_difference(self):
         prefix = ("== scenario 2: R_001", "  [sec R_001 4.2] Intro ")
         expected = fixture(*prefix, "[R_001 4.2 #55 d0] set_flag [248.0, 1.0]", "== scenario 4: R_002")

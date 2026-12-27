@@ -2,19 +2,23 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { env } from 'node:process';
 import { setTimeout as wait } from 'node:timers/promises';
 
-export async function until(check, label) {
-  const deadline = Date.now() + 20_000;
+export async function until(check, label, timeout = 20_000, interval = 75) {
+  const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
     const result = await check();
     if (result) return result;
-    await wait(75);
+    await wait(interval);
   }
   throw new Error(`Timed out waiting for ${label}`);
 }
 
 export async function withChrome(executable, run) {
+  const graphics = env.XINGAI_CHROME_GRAPHICS ?? 'swiftshader';
+  if (!['default', 'swiftshader'].includes(graphics))
+    throw new Error('XINGAI_CHROME_GRAPHICS must be default or swiftshader');
   const profile = await mkdtemp(join(tmpdir(), 'xingai-title-'));
   const chrome = spawn(
     executable,
@@ -23,9 +27,13 @@ export async function withChrome(executable, run) {
       '--no-first-run',
       '--no-default-browser-check',
       '--remote-debugging-port=0',
-      '--enable-webgl',
-      '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader',
+      ...(graphics === 'default'
+        ? []
+        : [
+            '--enable-webgl',
+            '--use-angle=swiftshader',
+            '--enable-unsafe-swiftshader',
+          ]),
       `--user-data-dir=${profile}`,
       'about:blank',
     ],
@@ -61,6 +69,7 @@ export async function withChrome(executable, run) {
     });
     const requests = new Map();
     const errors = [];
+    const warnings = [];
     let sequence = 0;
     socket.addEventListener('message', ({ data }) => {
       const message = JSON.parse(data);
@@ -75,24 +84,24 @@ export async function withChrome(executable, run) {
             message.params.exceptionDetails.text,
         );
       }
-      if (
-        message.method === 'Runtime.consoleAPICalled' &&
-        message.params.type === 'error'
-      ) {
-        errors.push(
+      if (message.method === 'Runtime.consoleAPICalled') {
+        const target = { error: errors, warning: warnings }[
+          message.params.type
+        ];
+        target?.push(
           message.params.args
             .map(({ value, description }) => value ?? description)
             .join(' '),
         );
       }
     });
-    async function send(method, params = {}) {
+    async function send(method, params = {}, timeoutMs = 20_000) {
       const id = ++sequence;
       const message = await new Promise((done, fail) => {
         const timeout = globalThis.setTimeout(() => {
           requests.delete(id);
           fail(new Error(`No Chrome response for ${method}`));
-        }, 20_000);
+        }, timeoutMs);
         requests.set(id, (reply) => {
           globalThis.clearTimeout(timeout);
           done(reply);
@@ -102,12 +111,16 @@ export async function withChrome(executable, run) {
       if (message.error) throw new Error(message.error.message);
       return message.result;
     }
-    async function evaluate(expression) {
-      const result = await send('Runtime.evaluate', {
-        expression,
-        awaitPromise: true,
-        returnByValue: true,
-      });
+    async function evaluate(expression, timeoutMs) {
+      const result = await send(
+        'Runtime.evaluate',
+        {
+          expression,
+          awaitPromise: true,
+          returnByValue: true,
+        },
+        timeoutMs,
+      );
       if (result.exceptionDetails) {
         throw new Error(
           result.exceptionDetails.exception?.description ??
@@ -119,11 +132,20 @@ export async function withChrome(executable, run) {
     const version = await globalThis
       .fetch(endpoint + '/json/version')
       .then((response) => response.json());
-    return await run({ send, evaluate, errors, version: version.Browser });
+    return await run({
+      chromePid: chrome.pid,
+      graphics,
+      send,
+      evaluate,
+      errors,
+      warnings,
+      version: version.Browser,
+    });
   } finally {
     socket?.close();
     chrome.kill();
     await exited;
-    await rm(profile, { recursive: true, force: true });
+    // Chrome helpers can finish writing a profile after the main process exits.
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 });
   }
 }

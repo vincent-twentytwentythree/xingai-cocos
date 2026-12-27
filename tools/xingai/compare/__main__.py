@@ -7,6 +7,7 @@ import re
 
 from .differences import compare_traces
 from .traces import load_trace, read_json
+from ..report import add_arguments, emit_report
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -14,8 +15,13 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("expected", type=Path, help="Reference trace JSON")
-    parser.add_argument("actual", type=Path, help="Replay trace JSON")
+    parser.add_argument("expected", type=Path, nargs="?", help="Reference trace JSON")
+    parser.add_argument("actual", type=Path, nargs="?", help="Replay trace JSON")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--batch", help="Compare evidence for one inventory batch")
+    scope.add_argument("--scenario", help="Compare evidence for one inventory scenario")
+    scope.add_argument("--all", action="store_true", help="Compare evidence for all inventoried scenarios")
+    add_arguments(parser)
     parser.add_argument("--inventory", type=Path, default=ROOT / ".xingai/inventory.json",
                         help="Current inventory manifest used to reject stale traces")
     parser.add_argument("--revision", help="Current source revision to check in addition to comparing trace revisions")
@@ -25,6 +31,12 @@ def main():
     parser.add_argument("--require-fixture", action="store_true",
                         help="Require provenance, initial state and input tape on both traces")
     args = parser.parse_args()
+    if args.batch or args.scenario or args.all:
+        if args.expected or args.actual or args.route or args.legacy_capture or args.require_fixture or args.revision:
+            parser.error("Batch and scenario selection use the evidence contract without trace arguments")
+        return emit_report(args)
+    if not args.expected or not args.actual:
+        parser.error("Supply both traces or select --batch, --scenario or --all")
     try:
         inventory = read_json(args.inventory)
         digest = inventory.get("digest") if isinstance(inventory, dict) else None

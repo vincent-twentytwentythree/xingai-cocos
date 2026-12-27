@@ -3,7 +3,14 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { decodeEex } from '../../../assets/scripts/core/xingai/eex/decode/decode';
+import { createBattleHost } from '../../../assets/scripts/core/xingai/battle/host';
+import { createCommonEexHost } from '../../../assets/scripts/core/xingai/eex/handlers/common';
+import { createStoryHost } from '../../../assets/scripts/core/xingai/story/host';
+import { StoryStage } from '../../../assets/scripts/core/xingai/story/stage';
+import {
+  decodeEex,
+  type EexInstruction,
+} from '../../../assets/scripts/core/xingai/eex/decode/decode';
 import { EexHandlerInventory } from '../../../assets/scripts/core/xingai/eex/decode/inventory';
 import { EEX_OPCODES } from '../../../assets/scripts/core/xingai/eex/decode/opcodes';
 import { GbkCodec } from '../../../assets/scripts/core/xingai/state/memory/gbk';
@@ -72,6 +79,33 @@ it.skipIf(!source)(
       ? (parse(readFileSync(inventory, 'utf8')) as Baseline)
       : undefined;
     const registered = new EexHandlerInventory();
+    const common = createCommonEexHost({ items: [] });
+    const hosts = {
+      battle: createBattleHost(common, undefined, {
+        items: new Map(),
+        classes: new Map(),
+        families: new Map(),
+      }),
+      story: createStoryHost(common, new StoryStage(), () => undefined),
+    };
+    const gaps = new Map<
+      string,
+      {
+        scenarioKind: 'story' | 'battle';
+        op: number;
+        sub?: number;
+        name: string;
+        sites: number;
+        files: Set<string>;
+        first: {
+          id: string;
+          scene: number;
+          section: number;
+          block: string;
+          pc: number;
+        };
+      }
+    >();
     const identities = new Set<number>();
     let gotos = 0;
     let crossSectionGotos = 0;
@@ -90,8 +124,56 @@ it.skipIf(!source)(
       registered.add(decoded);
       for (const scene of decoded.scenes) {
         for (const section of scene.sections) {
+          const check = (
+            instruction: EexInstruction,
+            block: 'condition' | 'if' | 'body',
+            pc: number,
+          ) => {
+            const { op, name } = instruction;
+            // The machine handles these structural instructions before host dispatch.
+            if (
+              op === 0 ||
+              op === 1 ||
+              op === 2 ||
+              op === 3 ||
+              op === 0x0c ||
+              (op === 0x76 && block !== 'if') ||
+              hosts[decoded.kind].handler(instruction)
+            )
+              return;
+            const sub =
+              instruction.ext?.sub ??
+              (op === 0x71 ? Number(instruction.args[0]) : undefined);
+            const key = [decoded.kind, op, sub].join(':');
+            let gap = gaps.get(key);
+            if (!gap) {
+              gap = {
+                scenarioKind: decoded.kind,
+                op,
+                sub,
+                name,
+                sites: 0,
+                files: new Set(),
+                first: {
+                  id,
+                  scene: scene.index,
+                  section: section.index,
+                  block,
+                  pc,
+                },
+              };
+              gaps.set(key, gap);
+            }
+            gap.sites++;
+            gap.files.add(id);
+          };
+          section.conditions.forEach((instruction, pc) =>
+            check(instruction, 'condition', pc),
+          );
           const ends: number[] = [];
           section.body.forEach((instruction, pc) => {
+            check(instruction, 'body', pc);
+            if (instruction.cond) check(instruction.cond, 'if', pc);
             if (ends[ends.length - 1] === pc) ends.pop();
             if (instruction.end !== undefined) {
               ends.push(instruction.end);
@@ -111,6 +193,16 @@ it.skipIf(!source)(
       }
     }
     const report = registered.report();
+    const missing = [...gaps.values()].map((gap) => ({
+      ...gap,
+      files: gap.files.size,
+    }));
+    const missingHostRegistration = missing.filter(
+      (gap) => gap.sub === undefined,
+    );
+    const unresolvedSubcommands = missing.filter(
+      (gap) => gap.sub !== undefined,
+    );
     const summarize = (
       rows: { op: number; instructions: number; sub?: number }[],
     ) =>
@@ -199,12 +291,15 @@ it.skipIf(!source)(
         join(evidence, 'handler-inventory.json'),
         JSON.stringify(
           {
-            version: 1,
+            version: 2,
             revision,
             inventoryDigest: baseline?.digest ?? null,
             gotos,
             crossSectionGotos,
             maxDepth,
+            coverage: 'Static host dispatch over decoded sites',
+            missingHostRegistration,
+            unresolvedSubcommands,
             handlerTests: [],
             runtimeHits: [],
             ...report,
@@ -214,6 +309,8 @@ it.skipIf(!source)(
         ) + '\n',
       );
     }
+    expect(missingHostRegistration).toEqual([]);
+    expect(unresolvedSubcommands).toEqual([]);
   },
   30_000,
 );

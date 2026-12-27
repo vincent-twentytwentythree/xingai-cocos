@@ -61,7 +61,7 @@ Use one fresh GPT-6.2-Sol medium worker at a time without inherited conversation
 
 ### Per-batch prompt for T28
 
-> Run T28 for batch [batch name] in docs/scenarios/WORKLOAD.md. Use the generated inventory as the source of IDs. Record each replay under .xingai/evidence/[build]/[batch]/[id]/. Include the initial snapshot and its predecessor, input tape, ordered random draws, section and state comparisons, visible UI checks and the exit. Mark missing evidence or a forced bypass as blocked. File shared runtime discrepancies with the owning task and attach the smallest reproduction. Return counts and evidence paths.
+> Run T28 for batch [batch name] in docs/scenarios/WORKLOAD.md. Use the generated inventory as the source of IDs. Record each replay under .xingai/evidence/[build]/[batch]/[id]/ using the [replay evidence contract](scenarios/EVIDENCE.md). Include the initial snapshot and its predecessor, input tape, ordered random draws, section and state comparisons, visible UI checks and the exit. Mark missing evidence or a forced bypass as blocked. File shared runtime discrepancies with the owning task and attach the smallest reproduction. Return counts and evidence paths.
 
 ## Completion checks
 

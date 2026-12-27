@@ -3,7 +3,13 @@
 /temp/
 /local/
 /build/
-/profiles/
+# Keep only the Creator browser preview's default launch scene.
+/profiles/*
+!/profiles/v2/
+/profiles/v2/*
+!/profiles/v2/packages/
+/profiles/v2/packages/*
+!/profiles/v2/packages/preview.json
 /native/engine/android/**/*/assets/
 
 # Dependencies, reports and local IDE state.

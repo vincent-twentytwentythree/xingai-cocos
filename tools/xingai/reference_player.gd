@@ -3,6 +3,8 @@ extends Node
 
 var branch := OS.get_environment("XINGAI_CAPTURE_ROUTE")
 var output := OS.get_environment("XINGAI_CAPTURE_OUTPUT")
+var replay := OS.get_environment("XINGAI_CAPTURE_SCENARIO")
+var replay_destination := OS.get_environment("XINGAI_CAPTURE_DESTINATION")
 var location := {"scenario": null, "scene": null, "section": null, "instruction": null}
 var choices := 0
 var inputs := 0
@@ -15,6 +17,9 @@ var started := false
 var complete := false
 var mixer := AudioEffectCapture.new()
 var logo_rendered := false
+var opening_wait := ""
+var replay_sortie_opened := false
+var replay_entered := false
 
 
 func _ready() -> void:
@@ -49,10 +54,22 @@ func section(scene: int, index: int) -> void:
 func begin_scenario(file: String, index: int) -> void:
 	location = {"scenario": file, "scene": null, "section": null, "instruction": null}
 	snapshot("scenario-entry", {"index": index})
+	if OS.get_environment("XINGAI_CAPTURE_ENTRY_SAVE") == file:
+		for path in [Game.save_path(Game.AUTO_SLOT), Game._info_path(Game.AUTO_SLOT)]:
+			if DirAccess.copy_absolute(ProjectSettings.globalize_path(path),
+					output.path_join(path.get_file())) != OK:
+				fail("Could not archive the stage-entry autosave: " + path)
+				return
 
 
 func script_loaded(file: String) -> bool:
 	var destination := "R_107" if branch == "accept" else "R_110"
+	if not replay.is_empty():
+		if file == replay:
+			replay_entered = true
+		if not replay_entered:
+			return false
+		destination = replay_destination
 	if file != destination:
 		return false
 	location["scene"] = 0
@@ -97,6 +114,70 @@ func snapshot(label: String, details: Dictionary = {}) -> void:
 	state["memoryDump"] = id
 	state["memoryDigest"] = text.sha256_text()
 	record("state", {"checkpoint": label, "state": state, "details": details})
+
+
+func wait_request(kind: String, payload: Dictionary) -> void:
+	if not observes_windows():
+		return
+	opening_wait = kind
+	record("wait", {"kind": kind, "payload": payload})
+
+
+func observes_windows() -> bool:
+	return location.scenario == "R_150" or (not replay.is_empty() and location.scenario == replay)
+
+
+func rectangle(bounds: Rect2) -> Array:
+	return [bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y]
+
+
+func measure_window(window: Control, point: Vector2, passive := false) -> void:
+	if observes_windows():
+		record("window", window_measurements(window, point, passive))
+
+
+func window_measurements(window: Control, point: Vector2, passive: bool) -> Dictionary:
+	var boxes := []
+	var targets := []
+	var hit := -1
+	var text := []
+	var speaker := ""
+	var bounds: Rect2 = window.get_global_rect()
+	var pointer_viewport := get_viewport().get_visible_rect()
+	if window is ChoiceWin66:
+		boxes.append(rectangle(window._box))
+		for row in window._rows:
+			targets.append(rectangle(row))
+		hit = window._row_at(point)
+	else:
+		if not passive:
+			targets.append(rectangle(bounds))
+			hit = 0 if bounds.has_point(point) and window.mouse_filter == Control.MOUSE_FILTER_STOP else -1
+		if window.capture_frame.has_area():
+			boxes.append(rectangle(window.capture_frame))
+		var portrait_dialogue := opening_wait in ["dialogue", "dialogue-three"]
+		for part in window.parts:
+			if portrait_dialogue and part[0] == "tex":
+				boxes.append(rectangle(part[2]))
+			elif portrait_dialogue and part[0] == "glyphs":
+				for glyph in part[1].g:
+					speaker += glyph[0]
+			elif opening_wait == "caption" and part[0] == "rect":
+				boxes.append(rectangle(part[1]))
+	for line in window.texts:
+		if opening_wait == "caption" and not window.texts.is_empty() and line != window.texts.back():
+			continue
+		var label := ""
+		for index in int(line.shown):
+			label += line.g[index][0]
+		text.append(label)
+	if opening_wait == "dialogue-three":
+		speaker = speaker.strip_edges()
+	var geometry := {"viewport": [pointer_viewport.size.x, pointer_viewport.size.y],
+		"boxes": boxes, "hitTargets": targets, "hit": hit, "speaker": speaker, "lines": text}
+	if passive:
+		geometry["passive"] = true
+	return geometry
 
 
 func random_request(bound: int, value: int, before: int, after: int, consumed: bool) -> void:
@@ -199,6 +280,8 @@ func confirm_at(node: Node, label: String, point := Vector2(320, 240)) -> void:
 	# The caller starts its existing wait before this deferred input is delivered.
 	await get_tree().process_frame
 	if is_instance_valid(node) and not node.is_queued_for_deletion():
+		if observes_windows() and label != "reveal_text" and node is Control:
+			measure_window(node, point)
 		await mouse_input(label, point, true)
 
 
@@ -230,30 +313,86 @@ func title(menu: Control) -> void:
 
 
 func choice(window: Control) -> void:
-	if location.scenario != "R_150" and not (branch == "decline-random" and location.scenario == "R_110"):
+	if not observes_windows() and not (branch == "decline-random" and location.scenario == "R_110"):
 		fail("Unexpected choice outside the opening selection")
 		return
-	var route := [0] if branch == "accept" else [1, 0, 0]
-	if branch == "decline-random":
-		route.append_array([0, 0, 0, 0, 1])
-	if choices >= route.size():
-		fail("Unexpected extra opening choice")
+	var index := next_choice(window._rows.size())
+	if index < 0:
 		return
-	var index: int = route[choices]
-	if index >= window._rows.size():
-		fail("Opening choice row is unavailable")
-		return
-	var ordinal := choices
-	choices += 1
+	var ordinal := choices - 1
 	await get_tree().process_frame
 	await get_tree().process_frame
+	while is_instance_valid(window) and not window._active:
+		await get_tree().process_frame
 	save_frame("choice-%d" % ordinal)
 	var row: Rect2 = window._rows[index]
+	measure_window(window, row.get_center())
 	await mouse_input("choice", row.get_center(), true,
 		{"choice": ordinal, "row": index, "options": window._labels})
 
 
+func next_choice(count: int) -> int:
+	var route := [0] if branch == "accept" else [1, 0, 0]
+	if branch == "decline-random":
+		route.append_array([0, 0, 0, 0, 1])
+	if not replay.is_empty():
+		var planned: Array = JSON.parse_string(OS.get_environment("XINGAI_CAPTURE_CHOICES"))
+		if replay == "R_150":
+			route = planned
+		else:
+			route.append_array(planned)
+	if choices >= route.size():
+		fail("Unexpected extra opening choice")
+		return -1
+	var index: int = route[choices]
+	if index >= count:
+		fail("Opening choice row is unavailable")
+		return -1
+	choices += 1
+	return index
+
+
+func setup_options(window: Control) -> void:
+	var labels: Array = window._options.map(func(row: Array) -> String: return row[1])
+	var index := next_choice(labels.size())
+	if index < 0:
+		return
+	await get_tree().process_frame
+	var row: Rect2 = window._options[index][0]
+	var button: Rect2 = window._buttons[0][0]
+	var targets: Array = window._options.map(func(option: Array) -> Array: return rectangle(option[0]))
+	targets.append(rectangle(button))
+	measure_control(window._rect, targets, index, "", labels + [window._buttons[0][1]])
+	await mouse_input("setup-option", row.get_center(), true, {"row": index, "options": labels})
+	if not window._checked[index] or not window._ok_enabled():
+		fail("Setup choice did not reach its radio button")
+		return
+	measure_control(window._rect, targets, labels.size(), "", labels + [window._buttons[0][1]])
+	await mouse_input("setup-confirm", button.get_center(), true, {"row": index})
+
+
+func measure_control(box: Rect2, targets: Array, hit: int, speaker: String, lines: Array, details: Dictionary = {}) -> void:
+	var size := get_viewport().get_visible_rect().size
+	var data := {"viewport": [size.x, size.y], "boxes": [rectangle(box)],
+		"hitTargets": targets, "hit": hit, "speaker": speaker, "lines": lines}
+	data.merge(details)
+	record("window", data)
+
+
 func actor_wait(stage: Node) -> void:
+	if replay == "R_107" and location.scenario == replay and not replay_sortie_opened:
+		await get_tree().process_frame
+		var button: Button = stage._toolbar[3]
+		if not button.is_visible_in_tree() or button.disabled:
+			fail("Camp sortie button is unavailable")
+			return
+		replay_sortie_opened = true
+		location = {"scenario": replay, "scene": stage.vm.scene, "section": null, "instruction": null}
+		var bounds := button.get_global_rect()
+		wait_request("sortie-open", {"label": button.tooltip_text})
+		measure_control(bounds, [rectangle(bounds)], 0, "", [button.text])
+		await mouse_input("sortie-open", bounds.get_center(), true)
+		return
 	if branch != "decline-random" or location.scenario != "R_110" or stage.vm.scene != 4:
 		fail("Unexpected story actor wait")
 		return
@@ -267,6 +406,12 @@ func actor_wait(stage: Node) -> void:
 		fail("Expected actor cannot be clicked at its visible center")
 		return
 	await mouse_input("story_actor", point, true, {"person": 703})
+
+
+func sortie_result(selected: Array, forced: Array, maximum: int, parameter: int, showed_dialog: bool) -> void:
+	if not replay.is_empty() and location.scenario == replay:
+		record("sortie-result", {"selected": selected, "forced": forced, "maximum": maximum,
+			"parameter": parameter, "showedDialog": showed_dialog})
 
 
 func system_dialog(window: Control) -> void:

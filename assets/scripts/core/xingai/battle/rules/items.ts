@@ -10,6 +10,8 @@ import { EMPTY_MAP_CELL } from '../map/map';
 import { areaCells, rangeCells } from '../map/range';
 import { battleFamily } from '../map/terrain';
 import type { BattleMovement } from '../map/movement';
+import type { ObserveBattleMotion } from '../turns/motion';
+import type { BattleActions } from './actions';
 import type { BattleProgression } from './progression';
 import { percent } from './stats';
 
@@ -19,6 +21,7 @@ const FREE_CAST = 0x500fcc;
 const CURES = [8, 0x10, 2, 4, 0x1e];
 
 export interface BattleItemController {
+  canTargetEmpty?(user: UnitView, id: number, cell: UnitPosition): boolean;
   castItem?(
     user: UnitView,
     strategy: number,
@@ -45,6 +48,8 @@ export class BattleItems {
     ) => boolean,
     private readonly postAction: () => void,
     private readonly controller: BattleItemController = {},
+    private readonly reportResult?: BattleActions['reportResult'],
+    private readonly observeMotion?: ObserveBattleMotion,
   ) {}
 
   count(id: number): number {
@@ -88,10 +93,11 @@ export class BattleItems {
         return cells.filter(
           (cell) =>
             hostileAt(cell) ||
+            // BattleInput._empty_cell_ok asks the strategy selector using
+            // the item ID. The blast area alone does not enable empty tiles.
             (!unitAt(cell) &&
-              areaCells(memory, map, item.growth ?? 0, cell, origin).some(
-                hostileAt,
-              )),
+              !!item.growth &&
+              this.controller.canTargetEmpty?.(user, id, cell)),
         );
       }
       if ((variables.ev(4093) & 0xff) !== 1) return [];
@@ -199,12 +205,17 @@ export class BattleItems {
       target.mp = this.#maximum(target, 6);
     };
     switch (handler) {
-      case 0:
-        target.hp += restore(this.#maximum(target, 5) - target.hp);
+      case 0: {
+        const gain = restore(this.#maximum(target, 5) - target.hp);
+        this.reportResult?.(target.slot, 0, -gain);
+        target.hp += gain;
         break;
+      }
       case 1: {
         const mp = target.mp & 0xffff;
-        target.mp = mp + (restore(this.#maximum(target, 6) - mp) & 0xffff);
+        const gain = restore(this.#maximum(target, 6) - mp) & 0xffff;
+        this.reportResult?.(target.slot, 0, 0, -gain);
+        target.mp = mp + gain;
         break;
       }
       case 2: {
@@ -233,9 +244,12 @@ export class BattleItems {
         this.progression.promote(person);
         refill();
         break;
-      case 6:
-        person.sp += restore(0xff - person.sp);
+      case 6: {
+        const gain = restore(0xff - person.sp);
+        person.sp += gain;
+        this.reportResult?.(target.slot, gain, 0);
         break;
+      }
       case 7: {
         const store = this.progression.meritStore(person);
         if (store === undefined) return false;
@@ -395,7 +409,9 @@ export class BattleItems {
       const damage = distance
         ? Math.max(1, percent(Math.max(50, 100 - 10 * distance), power))
         : power;
-      unit.hp -= Math.min(unit.hp, damage);
+      const loss = Math.min(unit.hp, damage);
+      this.reportResult?.(unit.slot, 0, loss, 0, 0, 0, 0, false);
+      unit.hp -= loss;
     }
     return cells.filter((cell) => this.#mineAt(cell));
   }
@@ -409,6 +425,8 @@ export class BattleItems {
     for (const center of queue) {
       const blast = this.openMineBlast(center);
       if (!blast) continue;
+      if ((this.game.variables.ev(4087) & 0xff) === 0)
+        this.observeMotion?.({ kind: 'camera', cell: center, mode: 'center' });
       const neighbors = this.resolveMineBlast(center, blast.itemId);
       for (const neighbor of neighbors) {
         if (!queue.some(({ x, y }) => x === neighbor.x && y === neighbor.y))

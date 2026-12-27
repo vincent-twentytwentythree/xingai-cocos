@@ -1,4 +1,5 @@
 import type { CampaignState } from '../../state/records/campaign';
+import { MAP_BUFFER } from '../../state/memory/layout';
 import { UNIT_COUNT } from '../../state/records/layout';
 import {
   UNIT_ON_MAP,
@@ -23,6 +24,10 @@ const UNREACHED = 0xff;
 const SCRIPTED = 0x80;
 const MOVE_RECT = 0x501bf0;
 const CANDIDATE_CELL = 0x48e8c2;
+const COST_GRID = MAP_BUFFER + 0x12c0;
+const PATH = MAP_BUFFER + 0x1900;
+const PROBE_GRID = MAP_BUFFER + 0x9c50;
+const PROBE = 0x500ace;
 
 export interface BattleMoveCell {
   readonly cell: UnitPosition;
@@ -37,10 +42,11 @@ export interface BattleMoveStep {
 
 export interface BattleMoveRange {
   readonly cells: readonly BattleMoveCell[];
-  pathTo(cell: UnitPosition): readonly BattleMoveStep[];
+  pathTo(cell: UnitPosition, record?: boolean): readonly BattleMoveStep[];
   approach(
     from: UnitPosition,
     points: number,
+    goal?: UnitPosition,
   ): { cell: UnitPosition; bonus: number };
 }
 
@@ -50,7 +56,7 @@ export interface BattleMoveOptions {
   readonly restrictActivityArea?: boolean;
   readonly target?: UnitPosition;
   readonly origin?: UnitPosition;
-  readonly onReach?: (cell: UnitPosition) => void;
+  readonly onReach?: (cell: UnitPosition) => boolean | void;
 }
 
 function offset(cell: UnitPosition, delta: UnitPosition): UnitPosition {
@@ -234,6 +240,10 @@ export class BattleMovement {
     );
   }
 
+  clearCostGrid(): void {
+    this.game.memory.fill(COST_GRID, PATH - COST_GRID, UNREACHED);
+  }
+
   moveRange(
     unit: UnitView,
     {
@@ -272,6 +282,22 @@ export class BattleMovement {
 
     const startIndex = indexOf(start);
     grid[startIndex] = 0;
+    const { memory } = this.game;
+    const probe = memory.r8(PROBE) !== 0;
+    const costGrid = probe ? PROBE_GRID : COST_GRID;
+    const writeGrid = !target || !sameCell(start, target);
+    if (writeGrid) {
+      if (!probe) memory.w8(PATH, UNREACHED);
+      memory.write(costGrid, grid);
+    }
+    const recordPath = (steps: readonly BattleMoveStep[]) => {
+      if (!steps.length) memory.w8(PATH, UNREACHED);
+      else
+        memory.write(
+          PATH,
+          Uint8Array.from(steps, ({ facing }) => facing),
+        );
+    };
     const terrainCosts = new Uint8Array(size);
     const costs = new Map<number, number>();
     const occupancy = new Uint8Array(size);
@@ -308,7 +334,7 @@ export class BattleMovement {
 
     // Each cost level scans rows, then columns. The first cost to reach a cell sticks.
     let next = 0;
-    let changed = terrainCosts[startIndex] !== UNREACHED;
+    let changed = writeGrid && terrainCosts[startIndex] !== UNREACHED;
     flood: while (changed && next < points) {
       const level = next;
       next = UNREACHED;
@@ -347,8 +373,9 @@ export class BattleMovement {
             )
               continue;
             grid[candidate] = total;
-            onReach?.(cell);
-            if (target && sameCell(cell, target)) break flood;
+            memory.w8(costGrid + candidate, total);
+            if (onReach?.(cell) || (target && sameCell(cell, target)))
+              break flood;
             changed = true;
             if (total < next && (!zoc || scripted || !stops[candidate]))
               next = zoc && !scripted ? Math.min(total, above) : total;
@@ -381,6 +408,7 @@ export class BattleMovement {
       remaining: number,
       area: boolean,
       firstDirection = 0,
+      goalIndex = startIndex,
     ) => {
       let best = grid[indexOf(current)];
       let previous: UnitPosition | undefined;
@@ -393,7 +421,7 @@ export class BattleMovement {
         )
           continue;
         const index = indexOf(candidate);
-        if (pathStops[index] && !scripted && index !== startIndex) continue;
+        if (pathStops[index] && !scripted && index !== goalIndex) continue;
         if (grid[index] < best && terrainCosts[index] <= remaining) {
           best = grid[index];
           previous = candidate;
@@ -403,24 +431,32 @@ export class BattleMovement {
     };
     return {
       cells,
-      approach: (from, points) => {
+      approach: (from, points, goal = start) => {
         const blocked = new Map<number, number>();
+        const goalIndex = indexOf(goal);
         try {
           for (let retry = 4; retry >= 0; --retry) {
             let current = from;
             let remaining = points;
-            while (!sameCell(current, start)) {
+            const steps: BattleMoveStep[] = [];
+            while (!sameCell(current, goal)) {
               const next = descend(
                 current,
                 remaining,
                 points !== 0xff,
                 retry === 4 ? 0 : retry,
+                goalIndex,
               );
               if (!next) break;
+              steps.push({
+                cell: current,
+                facing: facingToward(next, current),
+              });
               remaining -= terrainCosts[indexOf(next)];
               current = next;
             }
-            if (sameCell(current, start)) return { cell: current, bonus: 0 };
+            recordPath(steps.reverse());
+            if (sameCell(current, goal)) return { cell: current, bonus: 0 };
             const index = indexOf(current);
             const canDescend =
               remaining !== 0 &&
@@ -438,13 +474,14 @@ export class BattleMovement {
               return { cell: current, bonus: 20 };
             if (!blocked.has(index)) blocked.set(index, grid[index]);
             grid[index] = UNREACHED;
+            memory.w8(costGrid + index, UNREACHED);
           }
         } finally {
           for (const [index, value] of blocked) grid[index] = value;
         }
         return { cell: from, bonus: 0 };
       },
-      pathTo: (destination) => {
+      pathTo: (destination, record = true) => {
         if (
           !inBounds(destination) ||
           (grid[indexOf(destination)] === UNREACHED && !(scripted && target))
@@ -455,7 +492,11 @@ export class BattleMovement {
         let current = destination;
         while (!sameCell(current, start)) {
           const previous = descend(current, remaining, false);
-          if (!previous) return [];
+          if (!previous) {
+            if (record && !sameCell(destination, start))
+              recordPath(steps.reverse());
+            return [];
+          }
           steps.push({
             cell: current,
             facing: facingToward(previous, current),
@@ -463,7 +504,9 @@ export class BattleMovement {
           remaining -= terrainCosts[indexOf(previous)];
           current = previous;
         }
-        return steps.reverse();
+        steps.reverse();
+        if (record && steps.length) recordPath(steps);
+        return steps;
       },
     };
   }

@@ -20,6 +20,7 @@
     "xingai:inventory": "python3 tools/xingai/inventory.py",
     "xingai:reference": "python3 tools/xingai/reference.py",
     "xingai:compare": "python3 -m tools.xingai.compare",
+    "xingai:report": "python3 -m tools.xingai.report",
     "xingai:import": "python3 -m tools.xingai.import",
     "xingai:preview": "node tools/xingai/launch/cli.mjs preview",
     "xingai:build": "node tools/xingai/launch/cli.mjs build",

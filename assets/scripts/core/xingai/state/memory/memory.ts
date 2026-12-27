@@ -4,6 +4,8 @@ import {
   IMAGE_BASE,
   IMAGE_END,
   IMAGE_SIZE,
+  isImageChangeRange,
+  isSparsePage,
   LAST_PERSON_PTR,
   MAP_BUFFER,
   MAP_BUFFER_SIZE,
@@ -23,6 +25,7 @@ export interface MemorySnapshot {
   readonly ranges: readonly [Uint8Array, Uint8Array];
   readonly heap: Uint8Array;
   readonly pages: ReadonlyMap<number, Uint8Array>;
+  readonly imageChanges?: readonly (readonly [number, Uint8Array])[];
 }
 
 function integer(value: number, label: string): number {
@@ -62,12 +65,12 @@ export class XingaiMemory {
   #journal: Map<number, number> | undefined;
 
   constructor(image: Uint8Array) {
-    this.#initialImage = Uint8Array.from(
+    this.#image = Uint8Array.from(
       checkedBytes(image, IMAGE_SIZE, 'Memory image'),
     );
-    this.#image = this.#initialImage.slice();
     this.#heap = new Uint8Array(HEAP_SIZE);
     this.#initializePointers();
+    this.#initialImage = this.#image.slice();
   }
 
   reset(): void {
@@ -75,7 +78,6 @@ export class XingaiMemory {
     this.#image.set(this.#initialImage);
     this.#heap.fill(0);
     this.#pages.clear();
-    this.#initializePointers();
   }
 
   #initializePointers(): void {
@@ -97,6 +99,28 @@ export class XingaiMemory {
 
   r32(address: number): number {
     return this.#readWord(address32(address), 4);
+  }
+
+  hasSparsePages(address: number, length: number): boolean {
+    const first = address32(address);
+    const end = first + length;
+    if (!Number.isSafeInteger(length) || length < 0 || end > ADDRESS_SPACE)
+      return false;
+    if (length === 0) return true;
+    for (
+      let page = Math.floor(first / PAGE_SIZE);
+      page * PAGE_SIZE < end;
+      ++page
+    )
+      if (!this.#pages.has(page)) return false;
+    return true;
+  }
+
+  clearSparsePage(address: number): boolean {
+    const index = address32(address) / PAGE_SIZE;
+    if (!isSparsePage(index))
+      throw new RangeError('Invalid sparse memory page address');
+    return this.#pages.delete(index);
   }
 
   r8s(address: number): number {
@@ -229,7 +253,7 @@ export class XingaiMemory {
     return diff;
   }
 
-  snapshot(): MemorySnapshot {
+  snapshot(includeImageChanges = false): MemorySnapshot {
     const pages = new Map<number, Uint8Array>();
     this.#pages.forEach((bytes, index) => pages.set(index, bytes.slice()));
     return {
@@ -239,7 +263,31 @@ export class XingaiMemory {
       ],
       heap: this.#heap.slice(),
       pages,
+      ...(includeImageChanges ? { imageChanges: this.#imageChanges() } : {}),
     };
+  }
+
+  #imageChanges(): Array<readonly [number, Uint8Array]> {
+    const changes: Array<readonly [number, Uint8Array]> = [];
+    let offset = 0;
+    for (const [first, last] of [...SAVE_RANGES, [IMAGE_END, IMAGE_END]]) {
+      const limit = first - IMAGE_BASE;
+      while (offset < limit) {
+        if (this.#image[offset] === this.#initialImage[offset]) {
+          ++offset;
+          continue;
+        }
+        const start = offset++;
+        while (
+          offset < limit &&
+          this.#image[offset] !== this.#initialImage[offset]
+        )
+          ++offset;
+        changes.push([IMAGE_BASE + start, this.#image.slice(start, offset)]);
+      }
+      offset = last - IMAGE_BASE;
+    }
+    return changes;
   }
 
   #snapshotRange([start, end]: readonly [number, number]): Uint8Array {
@@ -266,26 +314,32 @@ export class XingaiMemory {
     const heap = checkedBytes(snapshot.heap, HEAP_SIZE, 'Memory heap');
     const pages = new Map<number, Uint8Array>();
     snapshot.pages.forEach((bytes, index) => {
-      if (
-        !Number.isInteger(index) ||
-        index < 0 ||
-        index >= ADDRESS_SPACE / PAGE_SIZE
-      ) {
-        throw new RangeError('Invalid memory page index');
-      }
-      const start = index * PAGE_SIZE;
-      const end = start + PAGE_SIZE;
-      if (
-        (start >= IMAGE_BASE && end <= IMAGE_END) ||
-        (start >= HEAP_BASE && end <= HEAP_END)
-      ) {
-        throw new RangeError('Sparse memory page overlaps a dense region');
-      }
+      if (!isSparsePage(index))
+        throw new RangeError('Invalid sparse memory page index');
       pages.set(
         index,
         Uint8Array.from(checkedBytes(bytes, PAGE_SIZE, `Memory page ${index}`)),
       );
     });
+    const changes: Array<readonly [number, Uint8Array]> = [];
+    if ('imageChanges' in snapshot) {
+      if (!Array.isArray(snapshot.imageChanges))
+        throw new TypeError('Invalid memory image changes');
+      let previousEnd = IMAGE_BASE;
+      for (const entry of snapshot.imageChanges) {
+        if (!Array.isArray(entry) || entry.length !== 2)
+          throw new TypeError('Invalid memory image change');
+        const [start, bytes] = entry;
+        if (
+          !(bytes instanceof Uint8Array) ||
+          start < previousEnd ||
+          !isImageChangeRange(start, bytes.length)
+        )
+          throw new RangeError('Invalid memory image change range');
+        previousEnd = start + bytes.length;
+        changes.push([start, bytes]);
+      }
+    }
 
     this.reset();
     SAVE_RANGES.forEach(([start], index) => {
@@ -293,5 +347,7 @@ export class XingaiMemory {
     });
     this.#heap.set(heap);
     this.#pages = pages;
+    for (const [start, bytes] of changes)
+      this.#image.set(bytes, start - IMAGE_BASE);
   }
 }

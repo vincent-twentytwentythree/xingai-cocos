@@ -1,3 +1,5 @@
+import { PERSON_PTR, PERSON_SIZE } from '../../state/memory/layout';
+import type { UnitView } from '../../state/records/unit';
 import type { CampaignState } from '../../state/records/campaign';
 import { canEquip } from '../../state/records/equipment';
 import {
@@ -5,20 +7,25 @@ import {
   CONSUMABLES,
   CONSUMABLE_START,
   CURRENT_PERSON,
+  FACE_TABLE,
   NO_ITEM,
 } from '../../state/records/layout';
 import type { EexHandler, EexInvocation } from '../machine/host';
 import { readEexInteger } from './operands';
 import {
   complete,
+  effectWait,
   inputWait,
+  type CommonEffect,
   type CommonEexProtocol,
   type CommonResult,
 } from './protocol';
+import { setPersonMerit, type TransferRules } from './transfer';
 
 export interface EexItem {
   readonly id: number;
   readonly name: string;
+  readonly icon?: number;
   readonly category_code: number;
   readonly type?: number;
   readonly growth?: number;
@@ -33,6 +40,7 @@ export interface EexItem {
 
 export interface EexClass {
   readonly id: number;
+  readonly name?: string;
   readonly family: number;
   readonly move?: number;
   readonly attack_range?: number;
@@ -46,6 +54,160 @@ export interface PartyRules {
     person: number,
     levels: number,
   ) => void;
+}
+
+export function compareAttribute(
+  actual: number,
+  expected: number,
+  mode: number,
+): boolean {
+  if (mode === 0) return actual >= expected;
+  if (mode === 1) return actual < expected;
+  return actual === expected;
+}
+
+export function testPersonAttribute(
+  game: CampaignState,
+  person: number,
+  attribute: number,
+  target: number,
+  mode: number,
+  unit?: UnitView,
+): boolean {
+  if (attribute === 7 || attribute === 8) {
+    if (!unit) return false;
+    return compareAttribute(
+      attribute === 7 ? unit.hp : unit.mp & 0xffff,
+      target,
+      mode,
+    );
+  }
+  const { memory } = game;
+  const address = memory.r32(PERSON_PTR) + person * PERSON_SIZE;
+  if (attribute === 15) {
+    for (let slot = 0; slot < 3; ++slot) {
+      if (memory.r8(address + 0x2e + 3 * slot) === target) {
+        game.variables.setEv(4068, person);
+        return true;
+      }
+    }
+    return false;
+  }
+  return compareAttribute(
+    personAttribute(game, address, attribute),
+    target,
+    mode,
+  );
+}
+
+function personAttribute(game: CampaignState, address: number, attr: number) {
+  const { memory } = game;
+  if (attr < 5) return memory.r16(address + 0x11 + 2 * attr);
+  if (attr === 5) return memory.r32(address + 0x1b);
+  if (attr === 6) return memory.r16(address + 0x1f);
+  if (attr === 9) return memory.r8(address + 0x2c);
+  if (attr > 9 && attr !== 15) return memory.r8(address + 0x17 + attr);
+  return 0;
+}
+
+/** Returns undefined when the script operands are ignored by the source. */
+export function writePersonAttribute(
+  game: CampaignState,
+  person: number,
+  attr: number,
+  mode: number,
+  value: number,
+  growthSum?: TransferRules['growthSum'],
+  unitResource?: (attr: 7 | 8, value: number, mode: 1 | 2) => boolean,
+): boolean | undefined {
+  if (person > 0x400 || attr > 15 || mode > 2) return undefined;
+  const { memory } = game;
+  const address = memory.r32(PERSON_PTR) + person * PERSON_SIZE;
+  const current = personAttribute(game, address, attr);
+  const slot =
+    attr === 7 || attr === 8 || attr === 15
+      ? game.unitSlotOfPerson(person)
+      : -1;
+  const unit = slot >= 0 ? game.unit(slot) : undefined;
+  if (attr === 7 || attr === 8) {
+    const resource = attr === 7 ? (unit?.hp ?? 0) : (unit?.mp ?? 0) & 0xffff;
+    const next = mode === 2 ? Math.max(0, resource - (value >>> 0)) : value;
+    return unitResource?.(attr, next, mode === 1 ? 1 : 2) ?? false;
+  }
+  if (attr === 9) return false;
+  let changed = false;
+  if (attr < 7 && person < 102 && memory.r8(address + 0x2a) !== 0xff) {
+    if (mode === 0) {
+      changed = setPersonMerit(game, person, attr, value, growthSum);
+    } else {
+      const merit = 0x508400 + 14 * person + 2 * attr;
+      const bonus = memory.r8(address + 0x2a) === 0 ? memory.r16s(merit) : 0;
+      const next =
+        (bonus + (mode === 1 ? value : -Math.min(value, current))) & 0xffff;
+      changed = memory.r16(merit) !== next;
+      memory.w16(merit, next);
+    }
+  }
+  const amount = mode === 2 ? Math.max(0, current - (value >>> 0)) : value;
+  if (attr < 7) {
+    const offset = attr === 6 ? 0x1f : 0x11 + 2 * attr;
+    if (attr === 5) {
+      const next =
+        mode === 1
+          ? Math.min(current + value, 9999)
+          : Math.min(amount >>> 0, 0xffff);
+      memory.w32(address + offset, next);
+      return changed || current !== next >>> 0;
+    }
+    const next =
+      mode === 1
+        ? Math.min(current + value, 9999) & 0xffff
+        : Math.min(amount & 0xffff, 9999);
+    memory.w16(address + offset, next);
+    return changed || current !== next;
+  }
+  if (attr < 15) {
+    const next =
+      Math.min(mode === 1 ? current + value : amount >>> 0, 100) & 0xff;
+    memory.w8(address + 0x17 + attr, next);
+    return current !== next;
+  }
+  if (mode === 1) {
+    if (!unit) return false;
+    const index = 0x501a84 + slot;
+    const next = value & 0xff;
+    changed = memory.r8(index) !== next;
+    memory.w8(index, next);
+    return changed;
+  }
+  const next = amount & 0xffff;
+  const face = FACE_TABLE + 2 * person;
+  changed = memory.r16(address + 4) !== next || memory.r16(face) !== next;
+  memory.w16(address + 4, next);
+  memory.w16(face, next);
+  return changed;
+}
+
+export function raisePartyToAverage(
+  game: CampaignState,
+  levelUp: NonNullable<PartyRules['levelUp']>,
+): boolean {
+  const members = game.partyIds().filter((person) => person < 127);
+  let anyChanged = false;
+  for (let pass = 0; pass < 300; pass++) {
+    const average = game.partyAverageLevel();
+    let changed = false;
+    for (const id of members) {
+      const person = game.person(id);
+      const before = person.level;
+      if (before >= average) continue;
+      levelUp(game, id, average - before);
+      changed ||= person.level !== before;
+    }
+    if (!changed) break;
+    anyChanged = true;
+  }
+  return anyChanged;
 }
 
 function defaultEquipment(
@@ -117,14 +279,11 @@ export function join(
       for (let slot = 0; slot < 3; slot++)
         removeEquipment(game, person, slot, true);
     }
-    const changed = game.person(person).army !== 0xff;
-    game.setMembership(person, 0xff);
-    return { kind: 'complete', changed };
+    return { kind: 'complete', changed: game.leaveParty(person) };
   }
   if (type === 0 && member) return complete;
   if (type === 1 && level === 101) {
-    game.setMembership(person, 0);
-    return { kind: 'complete', changed: !member };
+    return { kind: 'complete', changed: game.joinParty(person) };
   }
   const record = game.person(person);
   const average = game.partyAverageLevel() & 0xff;
@@ -157,7 +316,7 @@ export function join(
     rules.levelUp(game, person, target - record.level);
   }
   defaultEquipment(game, person, defaultClass);
-  game.setMembership(person, 0);
+  game.joinParty(person);
   return { kind: 'complete', changed: true };
 }
 
@@ -256,8 +415,12 @@ export function loseItem(
   return { kind: 'complete', test: true, changed };
 }
 
-function record(game: CampaignState, item: EexItem, raw: number): void {
-  if (raw < 0xff && (item.unk_18 & 1) !== 0)
+export function recordItem(
+  game: CampaignState,
+  item: EexItem | undefined,
+  raw: number,
+): void {
+  if (raw < 0xff && ((item?.unk_18 ?? 0) & 1) !== 0)
     game.permanent.write(raw + 0x10, 1);
 }
 
@@ -303,7 +466,7 @@ export function setEquipment(
     const address = view.address + 0x2e + 3 * slot;
     game.memory.w8(address, id);
     if (slot < 2) game.memory.write(address + 1, Uint8Array.of(level, exp));
-    if (game.isMember(person)) record(game, item, id);
+    if (game.isMember(person)) recordItem(game, item, id);
     changed = true;
   }
   return { kind: 'complete', changed };
@@ -330,12 +493,10 @@ function itemParameters(
         ? 5
         : Math.floor((average % 20) / 4) + 1;
   }
-  const count = item.category_code === 3 ? level + 1 : 1;
   return {
     id,
     item,
     level,
-    count,
     show: site.scenarioKind === 'story' || (flags !== 0xffff && flags !== 0),
   };
 }
@@ -354,43 +515,92 @@ export function commitItemGrant(
       accessory ? 0xff : 0,
     );
   }
-  record(game, item, id);
+  recordItem(game, item, id);
 }
 
 export function getItemHandler(
   items: ReadonlyMap<number, EexItem>,
+  battleLift?: (
+    game: CampaignState,
+    invocation: EexInvocation,
+    item: EexItem,
+  ) => Extract<CommonEffect, { kind: 'battle-item-lift' }> | undefined,
 ): EexHandler<CampaignState, CommonEexProtocol> {
+  function grantItem(
+    game: CampaignState,
+    item: EexItem,
+    id: number,
+    level: number,
+    show: boolean,
+    lifted = false,
+  ): CommonResult {
+    const count = item.category_code === 3 ? level + 1 : 1;
+    if (item.category_code === 3)
+      game.inventory.changeConsumables(item.id, count);
+    if (show)
+      return inputWait(
+        {
+          kind: 'grant',
+          item: id,
+          level,
+          count,
+          text: `得到了${item.name}！`,
+        },
+        { kind: 'grant', rawId: id, item: item.id, level, lifted },
+      );
+    commitItemGrant(game, item, id, level);
+    return { kind: 'complete', changed: true };
+  }
+
   return {
     execute(game, invocation) {
       const grant = itemParameters(game, invocation, items);
       if (!grant) return complete;
-      const { item, id, level, count } = grant;
-      if (item.category_code === 3)
-        game.inventory.changeConsumables(item.id, count);
-      if (grant.show)
-        return inputWait(
-          {
-            kind: 'grant',
-            item: id,
-            level,
-            count,
-            text: `得到了${item.name}！`,
-          },
-          { kind: 'grant', rawId: id, item: item.id, level },
-        );
-      commitItemGrant(game, item, id, level);
-      return { kind: 'complete', changed: true };
+      const { item, id, level } = grant;
+      const effect = battleLift?.(game, invocation, item);
+      if (effect)
+        return effectWait(effect, {
+          kind: 'grant',
+          rawId: id,
+          item: item.id,
+          level,
+          lifted: true,
+        });
+      return grantItem(
+        game,
+        item,
+        id,
+        level,
+        Boolean(battleLift) || grant.show,
+      );
     },
     resume(game, _invocation, pending, reply) {
-      if (reply.kind !== 'input' || reply.payload?.kind !== 'ack')
-        return { kind: 'reject', reason: 'Expected grant acknowledgement' };
       const grant = pending.continuation;
       if (grant?.kind !== 'grant')
         return { kind: 'fault', reason: 'Missing grant continuation' };
       const item = items.get(grant.item);
       if (!item) return { kind: 'fault', reason: 'Missing pending grant item' };
+      if (pending.request.kind === 'effect') {
+        if (reply.kind !== 'effect' || reply.payload.kind !== 'done')
+          return {
+            kind: 'reject',
+            reason: 'Expected item lift acknowledgement',
+          };
+        return grantItem(game, item, grant.rawId, grant.level, true, true);
+      }
+      if (reply.kind !== 'input' || reply.payload?.kind !== 'ack')
+        return { kind: 'reject', reason: 'Expected grant acknowledgement' };
       commitItemGrant(game, item, grant.rawId, grant.level);
-      return { kind: 'complete', changed: true };
+      return {
+        kind: 'complete',
+        changed: true,
+        ...(grant.lifted && {
+          effects: [
+            { kind: 'battle-item-lift-end' },
+            { kind: 'battle-refresh' },
+          ],
+        }),
+      };
     },
   };
 }

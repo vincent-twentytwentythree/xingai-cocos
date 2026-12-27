@@ -11,7 +11,10 @@ import tempfile
 from uuid import uuid4
 import wave
 
-from inventory import inventory
+if __package__:
+    from .inventory import inventory
+else:
+    from inventory import inventory
 
 ROOT = Path(__file__).resolve().parents[2]
 ROUTES = {
@@ -19,6 +22,7 @@ ROUTES = {
     "decline": ("R_110", [1, 0, 0]),
     "decline-random": ("R_110", [1, 0, 0, 0, 0, 0, 0, 1]),
 }
+SCENARIO_REPLAYS = json.loads(Path(__file__).with_name("story-replays.json").read_text())
 TRACE_OPTIONS = {name: "1" for name in ("WG_TRACE_OPS", "WG_TRACE_SEC", "WG_TRACE_TEXT")}
 PROBE = Path(__file__).with_name("reference_player.gd")
 
@@ -57,6 +61,18 @@ PATCHES = {
          "\tXingaiCapture.random_request(n, value, previous, s, true)\n\treturn value"),
     ],
     "core/script_host.gd": [
+        ("func ui_talk(pid: int, text: String, flags := 0x20) -> void:\n",
+         "func ui_talk(pid: int, text: String, flags := 0x20) -> void:\n"
+         "\tif not in_battle() and Windows66.pages(text, 3).is_empty():\n"
+         "\t\tXingaiCapture.record(\"dialogue-speaker\", {\"speaker\": pid, \"style\": flags})\n"
+         "\telse:\n"
+         "\t\tXingaiCapture.wait_request(\"dialogue\", {\"speaker\": pid, \"text\": text, \"style\": flags})\n"),
+        ("func ui_message(style: int, text: String) -> void:\n",
+         "func ui_message(style: int, text: String) -> void:\n"
+         "\tXingaiCapture.wait_request(\"message\", {\"text\": text, \"style\": style})\n"),
+        ("\tvar i := await ui_choose(opts, pid)",
+         "\tXingaiCapture.wait_request(\"choice\", {\"options\": opts, \"portrait\": pid, \"modal\": false, \"maximum\": 1})\n"
+         "\tvar i := await ui_choose(opts, pid)"),
         ("\tchoice_result = i + 1\n", "\tchoice_result = i + 1\n"
          "\tXingaiCapture.snapshot(\"choice\", {\"row\": i, \"register\": choice_result, \"options\": opts})\n"),
         ("\tGame.record_item(iid)", "\tGame.record_item(iid)\n"
@@ -78,6 +94,9 @@ PATCHES = {
          "\tXingaiCapture.system_dialog.call_deferred(self)\n\tvar r: Variant = await done\n\treturn bool(r)"),
     ],
     "ui/win66.gd": [
+        ("var _clip := Rect2()", "var _clip := Rect2()\nvar capture_frame := Rect2()"),
+        ("func frame_window(r: Rect2, dove := false) -> void:\n",
+         "func frame_window(r: Rect2, dove := false) -> void:\n\tcapture_frame = r\n"),
         ("\tvar clicks := Game.clicks", "\tXingaiCapture.confirm_at.call_deferred(self, \"reveal_text\")\n"
          "\tvar clicks := Game.clicks"),
         ("\tif Text66.click_mode() or Text66.speed() >= 3:\n", "\tif Text66.click_mode() or Text66.speed() >= 3:\n"
@@ -86,10 +105,49 @@ PATCHES = {
          "\tvar t := 0.0\n\twhile t < rounds"),
     ],
     "ui/game_ui.gd": [
-        ("\twhile Game.clicks == n and not Game.skip_held():", "\tXingaiCapture.confirm_at.call_deferred(self, \"advance_popup\")\n"
+        ("\tText66.trace(\"caption\", text)\n",
+         "\tXingaiCapture.wait_request(\"caption\", {\"text\": text, \"x\": a1, \"y\": a2, \"style\": a3})\n"
+         "\tText66.trace(\"caption\", text)\n"),
+        ("\twhile Game.clicks == n and not Game.skip_held():",
+         "\tXingaiCapture.confirm_at.call_deferred(_cap if is_instance_valid(_cap) else self, \"advance_popup\")\n"
          "\twhile Game.clicks == n and not Game.skip_held():"),
         ("\tvar t := 0.0\n\twhile t < rounds", "\tXingaiCapture.confirm_at.call_deferred(self, \"advance_text\")\n"
          "\tvar t := 0.0\n\twhile t < rounds"),
+    ],
+}
+
+REPLAY_PATCHES = {
+    "ui/game_ui.gd": [
+        ("\tif a3 != 0:\n\t\t_cap.mouse_filter = Control.MOUSE_FILTER_STOP",
+         "\tif a3 == 0:\n\t\tXingaiCapture.measure_window(_cap, Vector2.ZERO, true)\n"
+         "\tif a3 != 0:\n\t\t_cap.mouse_filter = Control.MOUSE_FILTER_STOP"),
+    ],
+    "story/story_stage.gd": [
+        ("\tMem.w32(0x4ae4c0, 1)\n\treturn true",
+         "\tMem.w32(0x4ae4c0, 1)\n\tXingaiCapture.snapshot(\"sortie\")\n\treturn true"),
+    ],
+    "battle/battle_stage.gd": [
+        ("\tif not vm.load_script(file):\n\t\treturn",
+         "\tif not vm.load_script(file):\n\t\treturn\n"
+         "\tif XingaiCapture.script_loaded(file):\n\t\treturn"),
+    ],
+    "core/script_host.gd": [
+        ("\treturn not lst.is_empty()\n\n\n## 0x06",
+         "\tXingaiCapture.sortie_result(lst, forced, maxn, param, maxn != count and param == 1)\n"
+         "\treturn not lst.is_empty()\n\n\n## 0x06"),
+    ],
+    "core/ext_command.gd": [
+        ("\tvar sel: Array = await host.ui_choice_modal(opts, a != 0, b)",
+         "\tvar maximum := 1 if a == 0 else (mini(b, opts.size()) if b > 0 else opts.size())\n"
+         "\tXingaiCapture.wait_request(\"choice\", {\"options\": opts, \"portrait\": null, \"modal\": true, \"maximum\": maximum})\n"
+         "\tvar sel: Array = await host.ui_choice_modal(opts, a != 0, b)"),
+        ("\t\t\tMem.set_ev(int(i), 1)\n\n\n# ----",
+         "\t\t\tMem.set_ev(int(i), 1)\n"
+         "\tXingaiCapture.snapshot(\"choice\", {\"selected\": sel, \"register\": host.choice_result})\n\n\n# ----"),
+    ],
+    "ui/sys_dialog66.gd": [
+        ("\tvar r: Variant = await done\n\treturn r",
+         "\tXingaiCapture.setup_options.call_deferred(self)\n\tvar r: Variant = await done\n\treturn r"),
     ],
 }
 
@@ -134,27 +192,44 @@ def decode_output(raw):
     return normalize_godot(runtime), diagnostic
 
 
-def verify_player_trace(checkpoints, diagnostic, branch, profile):
+def verify_player_trace(checkpoints, diagnostic, branch, profile, scenario=None):
     def events(kind):
         return [row["data"] for row in checkpoints if row["kind"] == kind]
 
-    destination, rows = ROUTES[branch]
+    plan = SCENARIO_REPLAYS.get(scenario)
+    destination, rows = ROUTES[plan.get("canonicalRoute", branch) if plan else branch]
+    expected_entries = ["R_000", "R_001", "R_150", destination]
+    if scenario:
+        destination, extra_rows = plan["destination"], plan["choices"]
+        if plan.get("canonicalRoute"):
+            expected_entries[-1] = destination
+            rows = extra_rows
+        else:
+            expected_entries.append(destination)
+            rows = rows + extra_rows
     entries = [row for row in checkpoints if row["kind"] == "state"
                and row["data"]["checkpoint"] == "scenario-entry"]
-    if [row["scenario"] for row in entries] != ["R_000", "R_001", "R_150", destination]:
+    if [row["scenario"] for row in entries] != expected_entries:
         raise ValueError(f"Unexpected player route to {destination}")
     inputs = events("input")
     if [row["action"] for row in inputs[:2]] != ["new_game_hover", "new_game"]:
         raise ValueError("New Game input was not observed")
     if events("title_selection") != [{"action": "new_game", "index": 0}]:
         raise ValueError("New Game selection was not observed")
-    choices = [row["row"] for row in inputs if row["action"] == "choice"]
+    choices = [row["row"] for row in inputs if row["action"] in ("choice", "setup-option")]
     choice_results = [row["details"]["register"] for row in events("state")
                       if row["checkpoint"] == "choice"]
     if choices != rows or choice_results != [row + 1 for row in rows]:
         raise ValueError(f"Unexpected choices or registers: {choices}, {choice_results}")
     if events("destination_entry") != [{"destination": destination, "scriptLoaded": True}]:
         raise ValueError("Destination script did not load")
+    if scenario == "R_107":
+        if sum(row["action"] == "sortie-open" for row in inputs) != 1:
+            raise ValueError("Expected one camp toolbar click")
+        if events("sortie-result") != [
+            {"selected": [157], "forced": [157], "maximum": 1, "parameter": 1, "showedDialog": False}
+        ]:
+            raise ValueError(f"Unexpected camp sortie: {events('sortie-result')}")
     complete = events("capture_complete")
     if len(complete) != 1 or complete[0]["destination"] != destination:
         raise ValueError("Capture ended at the wrong destination")
@@ -217,12 +292,18 @@ def git_state(source):
     return {"revision": git("rev-parse", "HEAD"), "changes": git("status", "--porcelain")}
 
 
-def run_player(work, output, branch, environment, profile, identity):
+def run_player(work, output, branch, environment, profile, identity, scenario=None, entry_save=None):
     output.mkdir()
     options = {
         **environment, **TRACE_OPTIONS, "XINGAI_CAPTURE_OUTPUT": str(output),
         "XINGAI_CAPTURE_ROUTE": branch,
     }
+    if scenario:
+        plan = SCENARIO_REPLAYS[scenario]
+        options.update(XINGAI_CAPTURE_SCENARIO=scenario, XINGAI_CAPTURE_DESTINATION=plan["destination"],
+                       XINGAI_CAPTURE_CHOICES=json.dumps(plan["choices"]))
+    if entry_save:
+        options["XINGAI_CAPTURE_ENTRY_SAVE"] = entry_save
     log = output / "godot.log"
     with log.open("w") as stream:
         proc = subprocess.run(["./run_game.sh", "--max-fps", "60"], cwd=work, env=options,
@@ -234,7 +315,7 @@ def run_player(work, output, branch, environment, profile, identity):
         raise RuntimeError(f"Godot capture failed ({proc.returncode}) at {log}: "
                            + "\n".join(diagnostics[:8] or raw.splitlines()[-8:]))
     checkpoints, evidence = decode_output(raw)
-    initial, inputs = verify_player_trace(checkpoints, evidence, branch, profile)
+    initial, inputs = verify_player_trace(checkpoints, evidence, branch, profile, scenario)
     verify_archives(output, checkpoints, evidence)
     envelope = {
         "version": 1, "sourceRevision": identity["revision"], "inventoryDigest": identity["digest"],
@@ -246,7 +327,7 @@ def run_player(work, output, branch, environment, profile, identity):
     return envelope
 
 
-def capture_player(source, output):
+def capture_player(source, output, scenario=None, entry_route=None):
     source = source.resolve(strict=True)
     output = output.resolve()
     if output.is_relative_to(source):
@@ -284,6 +365,9 @@ def capture_player(source, output):
         shutil.copy2(PROBE, work / "game/reference_player.gd")
         for key, replacements in PATCHES.items():
             patch(work / "game/src" / key, replacements)
+        if scenario:
+            for key, replacements in REPLAY_PATCHES.items():
+                patch(work / "game/src" / key, replacements)
 
         spool = Path(tempfile.mkdtemp(prefix=".player-", dir=output.parent))
         print("Staging player capture in", spool, flush=True)
@@ -297,10 +381,16 @@ def capture_player(source, output):
             raise RuntimeError("Godot import failed:\n" + "\n".join(import_errors[:12]))
 
         summary = {}
-        for branch, (destination, _) in ROUTES.items():
-            first = run_player(work, spool / branch, branch, clean, profile, identity)
+        plan = SCENARIO_REPLAYS.get(scenario)
+        routes = [(plan["route"], plan["destination"])] if plan else [
+            (branch, destination) for branch, (destination, _) in ROUTES.items()
+            if entry_route is None or branch == entry_route
+        ]
+        for branch, destination in routes:
+            save = destination if entry_route else None
+            first = run_player(work, spool / branch, branch, clean, profile, identity, scenario, save)
             shutil.rmtree(profile, ignore_errors=True)
-            repeated = run_player(work, spool / f"{branch}-repeat", branch, clean, profile, identity)
+            repeated = run_player(work, spool / f"{branch}-repeat", branch, clean, profile, identity, scenario, save)
             shutil.rmtree(profile, ignore_errors=True)
             if first != repeated:
                 from compare import compare_traces
@@ -315,9 +405,16 @@ def capture_player(source, output):
             raise RuntimeError("Source checkout changed during capture")
         if checksum_tree(player_profile) != player_checksum:
             raise RuntimeError("Original player profile changed during capture")
+        entry_proof = {}
+        if entry_route:
+            folder = spool / entry_route
+            entry_proof = {"source": source_before, "traceSha256": sha256((folder / "trace.json").read_bytes()).hexdigest(),
+                           "nativeSave": {name: sha256((folder / name).read_bytes()).hexdigest()
+                                          for name in ("autosave.json", "autosave.info.json")}}
         write_json(spool / "capture.json", {
             **identity, "sourceVerified": True, "playerProfileVerified": True, "routes": summary,
             "sourceFileDigest": project_checksum, "playerProfileDigest": player_checksum,
+            **entry_proof,
         })
         spool.rename(output)
     print("Captured player opening routes in", output)

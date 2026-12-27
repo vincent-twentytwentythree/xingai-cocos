@@ -154,6 +154,26 @@ function positiveInteger(value: number): boolean {
   return Number.isSafeInteger(value) && value > 0;
 }
 
+function inRange(value: number, max: number): boolean {
+  return Number.isSafeInteger(value) && value >= 0 && value < max;
+}
+
+/** Reissue a validated wait under the new session generation. */
+export function rebaseEexCursor<P extends EexProtocol>(
+  cursor: EexCursor<P>,
+  generation: number,
+): EexCursor<P> {
+  const { pending } = cursor;
+  return {
+    ...cursor,
+    generation,
+    pending: pending && {
+      ...pending,
+      token: { ...pending.token, generation },
+    },
+  };
+}
+
 function newPoll<P extends EexProtocol>(cursor: EexCursor<P>): EexCursor<P> {
   return {
     ...cursor,
@@ -208,6 +228,96 @@ export class EexMachine<State, P extends EexProtocol = EexProtocol> {
     };
   }
 
+  /** Validate a steady poll or a suspended instruction without advancing it. */
+  checkpointCursor(
+    saved: unknown,
+    verifyWait: (invocation: EexInvocation, pending: EexPending<P>) => boolean,
+  ): EexCursor<P> {
+    const invalid = () =>
+      new Error(`${this.document.file}: invalid checkpoint cursor`);
+    const cursor = saved as EexCursor<P>;
+    const { scenes } = this.document;
+    if (
+      cursor?.id !== this.document.id ||
+      !inRange(cursor.generation, Number.MAX_SAFE_INTEGER - 1) ||
+      !inRange(cursor.scene, scenes.length) ||
+      !positiveInteger(cursor.nextWaitId) ||
+      cursor.nextWaitId >= Number.MAX_SAFE_INTEGER ||
+      cursor.workSinceBoundary !== 0 ||
+      cursor.backJumpsSinceProgress !== 0 ||
+      (cursor.impure !== undefined && typeof cursor.impure !== 'boolean')
+    )
+      throw invalid();
+    const { phase, pending } = cursor;
+    const sections = scenes[cursor.scene].sections;
+    const documentSections = scenes.flatMap((scene) => scene.sections);
+    if (
+      cursor.lastIf !== -1 &&
+      !documentSections.some((section) =>
+        section.body.some(
+          (instruction) =>
+            instruction.op === 1 && instruction.off === cursor.lastIf,
+        ),
+      )
+    )
+      throw invalid();
+    if (phase?.kind === 'select') {
+      if (
+        !inRange(phase.section, sections.length + Number(!pending)) ||
+        !inRange(
+          phase.pc,
+          pending ? sections[phase.section].conditions.length : 1,
+        ) ||
+        (phase.selected !== null && !inRange(phase.selected, phase.section)) ||
+        (pending === undefined &&
+          (phase.section !== 0 || phase.selected !== null || cursor.impure))
+      )
+        throw invalid();
+    } else if (phase?.kind === 'body' && pending) {
+      const section = scenes[phase.scene]?.sections[phase.section];
+      if (
+        !Number.isInteger(phase.scene) ||
+        !Number.isInteger(phase.section) ||
+        !section ||
+        !inRange(phase.pc, section.body.length) ||
+        typeof phase.checkingIf !== 'boolean' ||
+        (phase.checkingIf && section.body[phase.pc].off !== cursor.lastIf) ||
+        !Number.isInteger(phase.blockEnd) ||
+        !documentSections.some(
+          (section) =>
+            section.body_end === phase.blockEnd ||
+            section.body.some(
+              (instruction) => instruction.end_off === phase.blockEnd,
+            ),
+        ) ||
+        !Array.isArray(phase.levels) ||
+        phase.levels.length === 0 ||
+        phase.levels.some(
+          (level) =>
+            typeof level?.last !== 'boolean' ||
+            typeof level.nextScene !== 'boolean' ||
+            typeof level.endFile !== 'boolean',
+        )
+      )
+        throw invalid();
+    } else throw invalid();
+    if (pending !== undefined) {
+      const invocation = this.invocation(cursor);
+      if (
+        pending?.token?.generation !== cursor.generation ||
+        pending.token.waitId !== cursor.nextWaitId - 1 ||
+        pending.token.waitId < 1 ||
+        !invocation ||
+        !this.host.handler(invocation.instruction)?.resume ||
+        !verifyWait(invocation, pending)
+      )
+        throw new Error(
+          `${this.document.file}: invalid checkpoint continuation`,
+        );
+    }
+    return cursor;
+  }
+
   cancel(cursor: EexCursor<P>): EexCursor<P> {
     return {
       ...cursor,
@@ -227,6 +337,8 @@ export class EexMachine<State, P extends EexProtocol = EexProtocol> {
     const effects: P['effect'][] = [];
     const send: Send<P> = (result) => ({ ...result, cursor, effects });
     const terminal = (phase: Terminal<P>) => {
+      if (phase.kind === 'finish' || phase.kind === 'transition')
+        this.host.endScenario?.(state);
       cursor = { ...cursor, phase, pending: undefined };
       return send(phase);
     };

@@ -1,0 +1,5096 @@
+{
+  "version": 1,
+  "scope": "independent-moves",
+  "stride": 8,
+  "matched": 121,
+  "gameplayCommands": 748,
+  "confirmationDifferences": [
+    "S_086",
+    "S_105"
+  ],
+  "scenarios": [
+    {
+      "id": "S_000",
+      "godotCount": 416741,
+      "cocosCount": 416741,
+      "samples": 52093,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 42,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_000.json",
+        "sha256": "2a94112e4a7e8462ecb414df180db017d0d0675ea2c14b5df49467f2eb7fb8a6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_000.json",
+        "sha256": "af6df1a2356462d7ee3af5aef0029c21571c9d65adce7984cec7593baf14c546"
+      }
+    },
+    {
+      "id": "S_001",
+      "godotCount": 108080,
+      "cocosCount": 108080,
+      "samples": 13510,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 42,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_001.json",
+        "sha256": "9171a818e4120e5ad0bd33ea90c711d6871f9ccccd7f9e51c9c4af271e2106bd"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_001.json",
+        "sha256": "5c929b353f85b6b46821c6990982cb4b9fe20a94afc7643602a72b8bdf10862e"
+      }
+    },
+    {
+      "id": "S_002",
+      "godotCount": 85125,
+      "cocosCount": 85125,
+      "samples": 10641,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 66,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_002.json",
+        "sha256": "0adee42b666a0a4b940a7d1898611621e153433abf286234bed7fefe3bd96f18"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_002.json",
+        "sha256": "57548253236848f895734ce6fb5a5cd9ef4c2777535fd2a0e19d75350e0c63c3"
+      }
+    },
+    {
+      "id": "S_003",
+      "godotCount": 95743,
+      "cocosCount": 95743,
+      "samples": 11968,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 18,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 41,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_003.json",
+        "sha256": "eb57961cdd4f3a7b4b9d9bd00977e10f861e04eb1a0c8bf05078ac587be8be10"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_003.json",
+        "sha256": "e048ac91bd4dc5a77d2c57fc79f491ed956f546678b563e8b469a70b48cf960c"
+      }
+    },
+    {
+      "id": "S_004",
+      "godotCount": 83818,
+      "cocosCount": 83818,
+      "samples": 10478,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 30,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 72,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_004.json",
+        "sha256": "8231fcc22c83be5478673df55c7be40ee8f0021fbab7e1e610db53624fc5d96d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_004.json",
+        "sha256": "17e8585adfcb04a1b1a67e89787af99379cf637ace836499d3dc2a3cb12f40a9"
+      }
+    },
+    {
+      "id": "S_005",
+      "godotCount": 95756,
+      "cocosCount": 95756,
+      "samples": 11970,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 52,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 66,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_005.json",
+        "sha256": "32da7b8b4f04c67b26d7f95089e9fe55a1413d830e3324a857ca75692d0ae26e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_005.json",
+        "sha256": "8f7857d7a75877f7b7d2deba303547d48cc4c86cf54234a166feadedaa055bdb"
+      }
+    },
+    {
+      "id": "S_006",
+      "godotCount": 108615,
+      "cocosCount": 108615,
+      "samples": 13577,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 66,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 44,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_006.json",
+        "sha256": "d7fc14ee706c658111337ec6424dbd1954d25299c4d681dd79f0695bfc5adc04"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_006.json",
+        "sha256": "e88fa876332207c27dcc62976da817556490c1e5b5594eaa9636aa0d5a830f5c"
+      }
+    },
+    {
+      "id": "S_007",
+      "godotCount": 72654,
+      "cocosCount": 72654,
+      "samples": 9082,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 65,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 8,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            21,
+            13
+          ],
+          "confused": true,
+          "hp": 133,
+          "occupant": 2,
+          "pid": 2,
+          "side": 1,
+          "slot": 2
+        },
+        {
+          "acted": false,
+          "cell": [
+            21,
+            14
+          ],
+          "confused": true,
+          "hp": 167,
+          "occupant": 3,
+          "pid": 3,
+          "side": 1,
+          "slot": 3
+        },
+        {
+          "acted": false,
+          "cell": [
+            22,
+            13
+          ],
+          "confused": true,
+          "hp": 130,
+          "occupant": 5,
+          "pid": 5,
+          "side": 1,
+          "slot": 5
+        },
+        {
+          "acted": false,
+          "cell": [
+            23,
+            13
+          ],
+          "confused": true,
+          "hp": 180,
+          "occupant": 9,
+          "pid": 9,
+          "side": 1,
+          "slot": 9
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_007.json",
+        "sha256": "af765121423b83bf31c63315c04d4f7ac6454d2a4986dbadef1e25b4bb6e4ac4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_007.json",
+        "sha256": "a401c0731a47b214c24b689b1937642781de44a6617979de08a3bc485461265d"
+      }
+    },
+    {
+      "id": "S_008",
+      "godotCount": 108569,
+      "cocosCount": 108569,
+      "samples": 13572,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 80,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_008.json",
+        "sha256": "7f2f9df81f9e7fc46c1a373fd021703f6c75161c2f8d0e03e8cf7ded9c1a7627"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_008.json",
+        "sha256": "4bb744184209673e52ec6c0f060868e16dedf23b252bcced2f91965b3b0708a2"
+      }
+    },
+    {
+      "id": "S_009",
+      "godotCount": 95834,
+      "cocosCount": 95834,
+      "samples": 11980,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 47,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 79,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_009.json",
+        "sha256": "85c59ce3cb30ceba004a895fae6be9d0d0836161be3d2c0efb6ea680ee0a682c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_009.json",
+        "sha256": "864b4597e0a2288b78932e9bc58de374f7341c1371ee9aaa9e9242f667abd8bc"
+      }
+    },
+    {
+      "id": "S_010",
+      "godotCount": 59922,
+      "cocosCount": 59922,
+      "samples": 7491,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 40,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 38,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_010.json",
+        "sha256": "72bcf30ac4f7edd081b07d9be71145647cb3b59bb02998eccfe4e5687475221d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_010.json",
+        "sha256": "af5953e29a9f76a242ca786360947212752e8023601bfd549dc85424a9db0b35"
+      }
+    },
+    {
+      "id": "S_011",
+      "godotCount": 96790,
+      "cocosCount": 96790,
+      "samples": 12099,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 59,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_011.json",
+        "sha256": "bafe77b0a51d2c36f1a9ab547308e3f5bc6bb67ed4d6702d4ebcef053af0f90c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_011.json",
+        "sha256": "e0bf0d24d28859cd4e959086db77afad3c762ea58123be0e2b62892688ada705"
+      }
+    },
+    {
+      "id": "S_012",
+      "godotCount": 95753,
+      "cocosCount": 95753,
+      "samples": 11970,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 70,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_012.json",
+        "sha256": "ae64264c6b3b78601d3e196f1bd21a32f015c6d5c73931ad588d8eb64ede2e09"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_012.json",
+        "sha256": "083cf56a75bb760924a51448aa5ea405888a27769af4efa1cf1ca2799b0baeb1"
+      }
+    },
+    {
+      "id": "S_013",
+      "godotCount": 96891,
+      "cocosCount": 96891,
+      "samples": 12112,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 49,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": true,
+          "cell": [
+            4,
+            16
+          ],
+          "confused": false,
+          "hp": 176,
+          "occupant": 1,
+          "pid": 1,
+          "side": 1,
+          "slot": 1
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_013.json",
+        "sha256": "85d9ce1f07a9fad3a2d2499611f49df9ce5350b0fe5d867a574bb832aaaad335"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_013.json",
+        "sha256": "e6a652bcd4d571b504081952c8bd21923b814e6125019833f21d3d8cda614cd6"
+      }
+    },
+    {
+      "id": "S_014",
+      "godotCount": 109187,
+      "cocosCount": 109187,
+      "samples": 13649,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 76,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 59,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_014.json",
+        "sha256": "eb275225fde8df1f4e6a4a45e18cd842dd0c1f601293791d6ffa7072727b4c09"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_014.json",
+        "sha256": "844a7a08d0860e5e38d706a8d4914b97c6aaa48f6985cc71b9f08e9a3f230e92"
+      }
+    },
+    {
+      "id": "S_015",
+      "godotCount": 95902,
+      "cocosCount": 95902,
+      "samples": 11988,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 41,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 69,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_015.json",
+        "sha256": "919fbc284df87ae737ee11c33af60905fd7b9bdaa3e8b24ec36c6255f7d1514e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_015.json",
+        "sha256": "ccfad30f1e51fb8f11c4e317d248f025408f9ad7413446acffedbc443a4d3982"
+      }
+    },
+    {
+      "id": "S_016",
+      "godotCount": 96343,
+      "cocosCount": 96343,
+      "samples": 12043,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 69,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_016.json",
+        "sha256": "4746f614317872bc8f40a642113f4c7c7bf1ad809236efead482eb77b051beca"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_016.json",
+        "sha256": "551b8d14f8a3efcbd73676c93095558ae8781a9465d00a4bc75c089ca1a73791"
+      }
+    },
+    {
+      "id": "S_017",
+      "godotCount": 96362,
+      "cocosCount": 96362,
+      "samples": 12046,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 87,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_017.json",
+        "sha256": "772d054fae8cdcbe70821c022ec093f47edf3319b8c62923fb515cacdb97add8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_017.json",
+        "sha256": "062c4ea1f592d67e9feee1107ce439347d69d868b15fe18e8736681ee733150a"
+      }
+    },
+    {
+      "id": "S_018",
+      "godotCount": 96616,
+      "cocosCount": 96616,
+      "samples": 12077,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 97,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 49,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_018.json",
+        "sha256": "d1c7e7b00a53e2f610284902929aeadfe0df9d416c269baecf2951d69e19a4b6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_018.json",
+        "sha256": "f965998a3c0bad9e703c418d9bbb5531aef0b0477d86ba1a7c1ff499e5873b2e"
+      }
+    },
+    {
+      "id": "S_019",
+      "godotCount": 71904,
+      "cocosCount": 71904,
+      "samples": 8988,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 62,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_019.json",
+        "sha256": "7ccbf549b3f23e5108a8370a9231f8d6de2be2b93c1293ccdf5472e9957c72ba"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_019.json",
+        "sha256": "99bd15f12a297f4a2e745d27d2c4392408762738545f4b620088ef4703e097d3"
+      }
+    },
+    {
+      "id": "S_020",
+      "godotCount": 108753,
+      "cocosCount": 108753,
+      "samples": 13595,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 53,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_020.json",
+        "sha256": "cc33ab7a431b36f45b9db8d56967e1ca5289611584a23b6413e6bbeca1d210c8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_020.json",
+        "sha256": "09e7675a24b35fa67db5643aab207b747a5cd0e7d7338c911fab16c1fd36c6f9"
+      }
+    },
+    {
+      "id": "S_021",
+      "godotCount": 108277,
+      "cocosCount": 108277,
+      "samples": 13535,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 66,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 74,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_021.json",
+        "sha256": "6f0ad1e9ef9d7f08991c3d6a22af56fa4903dcdeb97299d5debb8b42c97dae60"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_021.json",
+        "sha256": "32e38868e6f3f5c15d5be5ded95f3a9c7526b8cbba67ca8d797a97ab00e3aeaa"
+      }
+    },
+    {
+      "id": "S_022",
+      "godotCount": 96331,
+      "cocosCount": 96331,
+      "samples": 12042,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 90,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_022.json",
+        "sha256": "fc65386bd1957c20ba1d82e25dbf2c57430219e5d00afbbc12ebd6d1929b8b6e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_022.json",
+        "sha256": "0321c63d27147259b6e8a35c6ceca8f902a494d7f591a1fa18c26c74417e4530"
+      }
+    },
+    {
+      "id": "S_023",
+      "godotCount": 108400,
+      "cocosCount": 108400,
+      "samples": 13550,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 62,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_023.json",
+        "sha256": "09737a741580a834fe4f05e65e473ef3b3f8145789a5d968d845560a44cfb070"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_023.json",
+        "sha256": "4dc092758bf07c06ee53ede3530edae66ce2b2a6c87e852e376f7bb13def8773"
+      }
+    },
+    {
+      "id": "S_024",
+      "godotCount": 96066,
+      "cocosCount": 96066,
+      "samples": 12009,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 77,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            6,
+            16
+          ],
+          "confused": false,
+          "hp": 200,
+          "occupant": null,
+          "pid": 0,
+          "side": 1,
+          "slot": 0
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_024.json",
+        "sha256": "48436856062e1b556c6bf7aa4028f701390991814426dd6f589c0d8d26c33ec9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_024.json",
+        "sha256": "a1577137a722cb4ace5482f372f0f7b46940ed38b2ace67b3cf7981e0edc63e8"
+      }
+    },
+    {
+      "id": "S_025",
+      "godotCount": 96783,
+      "cocosCount": 96783,
+      "samples": 12098,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 18,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            8,
+            15
+          ],
+          "confused": true,
+          "hp": 126,
+          "occupant": 1,
+          "pid": 1,
+          "side": 1,
+          "slot": 1
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_025.json",
+        "sha256": "6fe4c37291ae939ca548b91414c952e62bdeac7534e28bda952192c7fe136d47"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_025.json",
+        "sha256": "30bb70b7ac8d6136fd6f3f97e583abc3c64bab030fa4535880c26d7f3f5603c0"
+      }
+    },
+    {
+      "id": "S_026",
+      "godotCount": 60362,
+      "cocosCount": 60362,
+      "samples": 7546,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 26,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 38,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_026.json",
+        "sha256": "0fe9d5905b212fd015aef291158df4ae9069fadf83a2a2e27fd04088bc8ed960"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_026.json",
+        "sha256": "f46665b897d25e37cdf347d73fdb401135355e56d4b85a70107556b5e0e87854"
+      }
+    },
+    {
+      "id": "S_027",
+      "godotCount": 72582,
+      "cocosCount": 72582,
+      "samples": 9073,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 20,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            8,
+            20
+          ],
+          "confused": true,
+          "hp": 126,
+          "occupant": 1,
+          "pid": 1,
+          "side": 1,
+          "slot": 1
+        },
+        {
+          "acted": false,
+          "cell": [
+            25,
+            22
+          ],
+          "confused": true,
+          "hp": 80,
+          "occupant": 4,
+          "pid": 4,
+          "side": 1,
+          "slot": 4
+        },
+        {
+          "acted": false,
+          "cell": [
+            17,
+            8
+          ],
+          "confused": true,
+          "hp": 112,
+          "occupant": 6,
+          "pid": 6,
+          "side": 1,
+          "slot": 6
+        },
+        {
+          "acted": false,
+          "cell": [
+            18,
+            8
+          ],
+          "confused": true,
+          "hp": 82,
+          "occupant": 7,
+          "pid": 7,
+          "side": 1,
+          "slot": 7
+        },
+        {
+          "acted": false,
+          "cell": [
+            10,
+            13
+          ],
+          "confused": true,
+          "hp": 166,
+          "occupant": 9,
+          "pid": 9,
+          "side": 1,
+          "slot": 9
+        },
+        {
+          "acted": false,
+          "cell": [
+            25,
+            5
+          ],
+          "confused": true,
+          "hp": 94,
+          "occupant": 11,
+          "pid": 11,
+          "side": 1,
+          "slot": 11
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_027.json",
+        "sha256": "0b99d79ba4d605276871098f53be9d53a15dcc6ac038f5a3eac919b65ab3b621"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_027.json",
+        "sha256": "bb56442e3a9fb1c8787dc4fbbeaaf3f58c60b9a3f0fd588e826bd69d860a0e10"
+      }
+    },
+    {
+      "id": "S_028",
+      "godotCount": 94987,
+      "cocosCount": 94987,
+      "samples": 11874,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 34,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 2,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_028.json",
+        "sha256": "43f70a50fa9ea997396d02f36d5d6e790b2e4372596c15ab53febc6263be683a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_028.json",
+        "sha256": "999c282be0e25346e368e2436c9c5a104198f20584ba78d0be216dd28c9421ab"
+      }
+    },
+    {
+      "id": "S_029",
+      "godotCount": 290,
+      "cocosCount": 290,
+      "samples": 37,
+      "difference": "The scenario exited before a commandable player turn",
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "ordinals": [],
+      "inputs": 0,
+      "legalCells": 0,
+      "moved": 0,
+      "confirmations": {
+        "godot": [],
+        "cocos": []
+      },
+      "gameplayCommands": 0,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_029.json",
+        "sha256": "95faadad38cb1565e65b95d19bfa47cc1c9b655cd603ba8467f816d52bf61702"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_029.json",
+        "sha256": "5ec3f6ec679cb488dc1fad4fe7c2a790b3d63cc9067bb23834cef9cc3e92c79c"
+      }
+    },
+    {
+      "id": "S_030",
+      "godotCount": 84464,
+      "cocosCount": 84464,
+      "samples": 10558,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 55,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            13,
+            4
+          ],
+          "confused": false,
+          "hp": 176,
+          "occupant": null,
+          "pid": 1,
+          "side": 1,
+          "slot": 1
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_030.json",
+        "sha256": "fb84be402918d93b3e2f28729a5f93a7316180388f617573b57e59ce5636413a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_030.json",
+        "sha256": "61a7fe44bcbde47ee3fd630196cf7a8d024dd8c4b028e2a480fc41c5c6bb5709"
+      }
+    },
+    {
+      "id": "S_031",
+      "godotCount": 72081,
+      "cocosCount": 72081,
+      "samples": 9011,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 21,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_031.json",
+        "sha256": "d2c6b4dafe40809fa1ea51ccb340292fb0c873ee8d0cd935dcfdfcbe5bf07b0b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_031.json",
+        "sha256": "46992249e00a0ea751166ef8e9bf1dae6706e455fd694ed4bf784ca12edc3a68"
+      }
+    },
+    {
+      "id": "S_032",
+      "godotCount": 108469,
+      "cocosCount": 108469,
+      "samples": 13559,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 52,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 55,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_032.json",
+        "sha256": "874e31524c7046ccca2423faa4d593ca82982658c649597ebfa52f93596b6a2c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_032.json",
+        "sha256": "392298b53a7236dc39e6f2bdf46af10c3cbeb4f07a677d7478ec7da49fce8131"
+      }
+    },
+    {
+      "id": "S_033",
+      "godotCount": 84069,
+      "cocosCount": 84069,
+      "samples": 10509,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 46,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": false,
+          "cell": [
+            14,
+            15
+          ],
+          "confused": false,
+          "hp": 200,
+          "occupant": 74,
+          "pid": 0,
+          "side": 1,
+          "slot": 0
+        },
+        {
+          "acted": false,
+          "cell": [
+            15,
+            16
+          ],
+          "confused": false,
+          "hp": 176,
+          "occupant": 75,
+          "pid": 1,
+          "side": 1,
+          "slot": 1
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_033.json",
+        "sha256": "ecd0efde62fac9227b6181ec61d453a69ed632af684a522b9501ab7ada5685e3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_033.json",
+        "sha256": "a2e505a51fc99ffb613e5da570b5d3d87e8a0b40d9e58cd794e7119a989da51a"
+      }
+    },
+    {
+      "id": "S_034",
+      "godotCount": 60245,
+      "cocosCount": 60245,
+      "samples": 7531,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 49,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_034.json",
+        "sha256": "b0379ad07de154bf1b1a6b06b09e25202fb5f2f17bff4475ac2922e31f547131"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_034.json",
+        "sha256": "f30d3fe2e30364b21f538de86c16a4d3b254878f1d75884a757953ce7e3240e3"
+      }
+    },
+    {
+      "id": "S_035",
+      "godotCount": 95489,
+      "cocosCount": 95489,
+      "samples": 11937,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 64,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 10,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_035.json",
+        "sha256": "4c183e68171947184eeb96fc7a0f9b949f723be15f3fba2acd9d1f508665f8ee"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_035.json",
+        "sha256": "93c397bdda1f3fd76dd9c74b0082936f7a8c72b76981c98886239fecb0cb8989"
+      }
+    },
+    {
+      "id": "S_036",
+      "godotCount": 108652,
+      "cocosCount": 108652,
+      "samples": 13582,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 47,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 118,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_036.json",
+        "sha256": "a025ddd179ebb990fc7b5e060809d9300d3dbb780e1953f8b59ed51c478ed46c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_036.json",
+        "sha256": "35ada84165aed716b828adfa83e9a7e066682e2566a2de59a3dc381859dcbca7"
+      }
+    },
+    {
+      "id": "S_037",
+      "godotCount": 108261,
+      "cocosCount": 108261,
+      "samples": 13533,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 34,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 64,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_037.json",
+        "sha256": "13252739e1b0fac33b00571af236747a5becf111f8bcbae3a40d127839d8db0a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_037.json",
+        "sha256": "81cf2644809bdd48907c05427b24876bd33b758c98a683b40f8ec96f1750703b"
+      }
+    },
+    {
+      "id": "S_038",
+      "godotCount": 84277,
+      "cocosCount": 84277,
+      "samples": 10535,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 53,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_038.json",
+        "sha256": "4693e16b9c843d364521783413d956f59bb140aa62506234aab672fa9a8c5351"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_038.json",
+        "sha256": "c9dfff03564d45452aa520ef3ac349f6a364dbac7a37ab32dd55e38303759df3"
+      }
+    },
+    {
+      "id": "S_039",
+      "godotCount": 108744,
+      "cocosCount": 108744,
+      "samples": 13593,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 57,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 63,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_039.json",
+        "sha256": "8b989d2265300230282194f0af4260d93c403c2b158b7c828e7bb83805bfdaa7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_039.json",
+        "sha256": "8c53c62799c14686198d346613d3c4d67679f7e71f3621f7c44798d0c448bcfc"
+      }
+    },
+    {
+      "id": "S_040",
+      "godotCount": 108490,
+      "cocosCount": 108490,
+      "samples": 13562,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 38,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_040.json",
+        "sha256": "31584aa6e4e2ad94328abcd35ef00d6efc2b69eaeb29e9af3cb1ff838d6e41ab"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_040.json",
+        "sha256": "759b76a7d32c4f0d3962e6160caee21ea7dc5664df2192b7771376fefecc464f"
+      }
+    },
+    {
+      "id": "S_041",
+      "godotCount": 108326,
+      "cocosCount": 108326,
+      "samples": 13541,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 48,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 102,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_041.json",
+        "sha256": "1ba59e805280cfe85c9ca16174d821cb345a802d85f0b790ad1b9d15d2f58e19"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_041.json",
+        "sha256": "832616f2744087480dd1c23f5ffe62e3f6fa78bae90a4d0be5f9b6ab0512a1db"
+      }
+    },
+    {
+      "id": "S_042",
+      "godotCount": 108523,
+      "cocosCount": 108523,
+      "samples": 13566,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 61,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 99,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_042.json",
+        "sha256": "577cc58a22d5d2f9d3fb0627bb942fc7c43c10c1ce3ded86ba4343fe667e805c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_042.json",
+        "sha256": "68aeddaaeecb4c7ebcb0e6f8dca53629298e13c331552729021b01609f3daa37"
+      }
+    },
+    {
+      "id": "S_043",
+      "godotCount": 108353,
+      "cocosCount": 108353,
+      "samples": 13545,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 64,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_043.json",
+        "sha256": "e20e12dfffaf56bb6b824b6714d708404fbb59f17e1ccb4e1a80edaad64c68ff"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_043.json",
+        "sha256": "1a13b4875a62219bb1bb7c8d1eb79419924fe07ceeed6c061b765f69fd1d69f3"
+      }
+    },
+    {
+      "id": "S_044",
+      "godotCount": 108356,
+      "cocosCount": 108356,
+      "samples": 13545,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 79,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_044.json",
+        "sha256": "f816bd59970dc57d5cd7e7f6303ae3099915722c4ef86f3821a232e21e7ffeb0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_044.json",
+        "sha256": "b874b54ad27d7c7ec647bd57c99a0b8de2d93a924c6fb5fe6f3e19bf7cdea207"
+      }
+    },
+    {
+      "id": "S_045",
+      "godotCount": 108101,
+      "cocosCount": 108101,
+      "samples": 13513,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 72,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 88,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_045.json",
+        "sha256": "508a28b6f6fa769f559691b6e72ac7b9dafcc7b5db8616c2589b7bd5aff4a4ce"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_045.json",
+        "sha256": "67af3bca735cc304f101fbc6ad230b6225e9d5d0e8488d96af4dac6eb773cbaa"
+      }
+    },
+    {
+      "id": "S_046",
+      "godotCount": 96344,
+      "cocosCount": 96344,
+      "samples": 12043,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 49,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_046.json",
+        "sha256": "8556da24701752562ff0be5fdce96dab6c1b4eea5a175e5ab4a459c2e1924095"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_046.json",
+        "sha256": "07bf56f23b6ec89906bbc629a5755fa659fca597f6c450316b9901411d4829d5"
+      }
+    },
+    {
+      "id": "S_047",
+      "godotCount": 96074,
+      "cocosCount": 96074,
+      "samples": 12010,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 64,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 46,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_047.json",
+        "sha256": "4680638800a4b0553b4a5ed2f7a42f14cfa6c55feb7b7a3bc38623e4fa620ffc"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_047.json",
+        "sha256": "510930d00b9e4af11450b89743a5996d7fec9d3c6821f848b63483b4fe9e8bb4"
+      }
+    },
+    {
+      "id": "S_048",
+      "godotCount": 108091,
+      "cocosCount": 108091,
+      "samples": 13512,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 89,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_048.json",
+        "sha256": "e700fdc320c51f73f3fa76003db82267b3a4dced7707c8a6310f63b5e8dcec2b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_048.json",
+        "sha256": "3aa29db1ff05b096c9ddcafa38b533f94e509de6ea5076849ca093dbbf3c26d4"
+      }
+    },
+    {
+      "id": "S_049",
+      "godotCount": 96026,
+      "cocosCount": 96026,
+      "samples": 12004,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 79,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 60,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_049.json",
+        "sha256": "d92a1ec08606568cdbd76b9ab29c9cb99c1e0d60fa4efdcae412acaee1233e4e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_049.json",
+        "sha256": "a57067d590a9bddee5280f0e78605ea8b5e03852f0c32e2294e8ee21d33c8666"
+      }
+    },
+    {
+      "id": "S_050",
+      "godotCount": 96237,
+      "cocosCount": 96237,
+      "samples": 12030,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 83,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_050.json",
+        "sha256": "0d1974fdf36008f2d05e04769779ec7adb5fa09b2a5a777ad422af5ac24f9a71"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_050.json",
+        "sha256": "1f7f4ebea0c1583517f9fa742cde7f3b423bacd1587c5eb289b372376017d315"
+      }
+    },
+    {
+      "id": "S_051",
+      "godotCount": 96219,
+      "cocosCount": 96219,
+      "samples": 12028,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 86,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 88,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_051.json",
+        "sha256": "d0aefdb0b3f5defb61287cab3f8e397c739892690d6a54a243d3fd645a0e22d0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_051.json",
+        "sha256": "2a0fe71aa6970709c70fb851444df3af4eb7e93b5930fa16e950a8cb6a65f4a9"
+      }
+    },
+    {
+      "id": "S_052",
+      "godotCount": 96179,
+      "cocosCount": 96179,
+      "samples": 12023,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 12,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 72,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_052.json",
+        "sha256": "959607e275db305caf2676842e106f438c238cb379b842ebab8a125c801dc8d6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_052.json",
+        "sha256": "f2aeeb8a851653aa77525694a7bc5e05ef9b7bfe695b58615d33db6fd76c1648"
+      }
+    },
+    {
+      "id": "S_053",
+      "godotCount": 108647,
+      "cocosCount": 108647,
+      "samples": 13581,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 99,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_053.json",
+        "sha256": "218d89718485d4ba978770a310e7df48be81917df064181b364c739d12dc4812"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_053.json",
+        "sha256": "531372bc645e6e07afcba630e7dc45f00766466d8291c2b6c87511b24ceb2104"
+      }
+    },
+    {
+      "id": "S_054",
+      "godotCount": 108411,
+      "cocosCount": 108411,
+      "samples": 13552,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 56,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_054.json",
+        "sha256": "5294b94b4a0401611041c12c89477cb2975160d84b40324a1b2cbb1c8a9e1e29"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_054.json",
+        "sha256": "673af1459b48a0ddd4ecd0ab257eaa6848c323857a61aea3569662ac1efc37bb"
+      }
+    },
+    {
+      "id": "S_055",
+      "godotCount": 108263,
+      "cocosCount": 108263,
+      "samples": 13533,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 89,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_055.json",
+        "sha256": "8742b28853a3805819114c2d536c2249b028ee29bf48fb4452667a77af3da460"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_055.json",
+        "sha256": "8c4253d92e50950e61acebf64fc0eaca421b1c63145e25494885f6edb55a0f2c"
+      }
+    },
+    {
+      "id": "S_056",
+      "godotCount": 108991,
+      "cocosCount": 108991,
+      "samples": 13624,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 69,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 104,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_056.json",
+        "sha256": "4b05a67fb202f20cdef084461e16f6bc0f6cd6c2dd2930d6ca57cdbcfdfeeeb5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_056.json",
+        "sha256": "7a01a5b485fe0e81a1d6e3624ab3c84f0e37491dcf9c2a99cb399c08b95e62b8"
+      }
+    },
+    {
+      "id": "S_057",
+      "godotCount": 99021,
+      "cocosCount": 99021,
+      "samples": 12378,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 48,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_057.json",
+        "sha256": "44571b6907bb6826fd4d0871344770b211fa3cd86d5b52264cdaab85293a6dc8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_057.json",
+        "sha256": "0a85f3e5e0354da2180148ebbc846899656937b3f6e8e3d50353ded853c184b3"
+      }
+    },
+    {
+      "id": "S_058",
+      "godotCount": 117537,
+      "cocosCount": 117537,
+      "samples": 14693,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 16,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 12,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [
+        {
+          "acted": true,
+          "cell": [
+            25,
+            9
+          ],
+          "confused": false,
+          "hp": 258,
+          "occupant": 20,
+          "pid": 837,
+          "side": 1,
+          "slot": 20
+        },
+        {
+          "acted": true,
+          "cell": [
+            26,
+            8
+          ],
+          "confused": false,
+          "hp": 100,
+          "occupant": 29,
+          "pid": 210,
+          "side": 1,
+          "slot": 29
+        },
+        {
+          "acted": true,
+          "cell": [
+            26,
+            10
+          ],
+          "confused": false,
+          "hp": 100,
+          "occupant": 30,
+          "pid": 211,
+          "side": 1,
+          "slot": 30
+        },
+        {
+          "acted": true,
+          "cell": [
+            24,
+            7
+          ],
+          "confused": false,
+          "hp": 360,
+          "occupant": 31,
+          "pid": 618,
+          "side": 1,
+          "slot": 31
+        },
+        {
+          "acted": true,
+          "cell": [
+            24,
+            11
+          ],
+          "confused": false,
+          "hp": 360,
+          "occupant": 32,
+          "pid": 619,
+          "side": 1,
+          "slot": 32
+        }
+      ],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_058.json",
+        "sha256": "4efc0a50ac2c14a510c19f913103ee64424ad6cb560281ded0eee80ecc706aa1"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_058.json",
+        "sha256": "f6aa6a667835f6e39be3b4bf0a0e98b0b333b07cde913788d82ed63c075767da"
+      }
+    },
+    {
+      "id": "S_059",
+      "godotCount": 71966,
+      "cocosCount": 71966,
+      "samples": 8996,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 27,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 28,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_059.json",
+        "sha256": "fcbbe68ffe935f578e492637dcd4ea3e6aca7c1058f90a3eadfe32b314fcc25d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_059.json",
+        "sha256": "f086dee26189542d403630401b29ddff72a15b73fb73a39fb3fc0aa18b910bcd"
+      }
+    },
+    {
+      "id": "S_060",
+      "godotCount": 116821,
+      "cocosCount": 116821,
+      "samples": 14603,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 12,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_060.json",
+        "sha256": "179a15348b80ab4fddf9fae465b44365c363ba964035351e09657b88cb2752fd"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_060.json",
+        "sha256": "c6f71642efb6f7abe44cca03075bcb50d4107d0edeb990ff234f7aeeeaf435aa"
+      }
+    },
+    {
+      "id": "S_061",
+      "godotCount": 96482,
+      "cocosCount": 96482,
+      "samples": 12061,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 39,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_061.json",
+        "sha256": "a7958c21f89a660b446de2e7aa90c24e74839f427b688c9741d8335eaf8d4b40"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_061.json",
+        "sha256": "ee8e3058a5eb934560912f4dd70512545bedafccf1f871377c429bdb174737fc"
+      }
+    },
+    {
+      "id": "S_062",
+      "godotCount": 70096,
+      "cocosCount": 70096,
+      "samples": 8762,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 5,
+      "legalCells": 14,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          2
+        ],
+        "cocos": [
+          2
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_062.json",
+        "sha256": "93d0be84cf8050e9f898bcc60e43cd1340096615326e2427970c451d900d503a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_062.json",
+        "sha256": "b9bf14c32672bc966d138c07840b8db5b3847617c22138365717086cb3c27302"
+      }
+    },
+    {
+      "id": "S_063",
+      "godotCount": 96041,
+      "cocosCount": 96041,
+      "samples": 12006,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 57,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 53,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_063.json",
+        "sha256": "9a78b53fa1fe728857bdbc8207adc4a24dbefb5a712a150a99a65a3cb3eeb015"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_063.json",
+        "sha256": "8b53f77df65478859a4d7e891b64daef23d224c66654182bd8748a11653fc675"
+      }
+    },
+    {
+      "id": "S_064",
+      "godotCount": 96238,
+      "cocosCount": 96238,
+      "samples": 12030,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 39,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_064.json",
+        "sha256": "ecae2cefe77474f52bf63fd1f756db619cb2464c7352d6231839d163a6d21c9e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_064.json",
+        "sha256": "21160a8e20edd5e4ca7446931be7b1ac962ab8e91711225f7a866eaf037b6199"
+      }
+    },
+    {
+      "id": "S_065",
+      "godotCount": 96989,
+      "cocosCount": 96989,
+      "samples": 12124,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 102,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 100,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_065.json",
+        "sha256": "495462ea9fa2be6a8e7477a32471f6a6a36f25b0cae5a171b88ec9ae5619a3c7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_065.json",
+        "sha256": "e07f32d80352dcdf571329046d87d3281229e4ed94b9703c146c92333ca67a36"
+      }
+    },
+    {
+      "id": "S_066",
+      "godotCount": 85022,
+      "cocosCount": 85022,
+      "samples": 10628,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 44,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 63,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_066.json",
+        "sha256": "a9cd85718640df08c5f8a4b2347a2fd242208ecbb6aecf35b072e1f0dc975690"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_066.json",
+        "sha256": "0f92cbf55792777dcd4ace3d7e7881436df2737a5a091efcc4c7372723ba3a82"
+      }
+    },
+    {
+      "id": "S_067",
+      "godotCount": 59680,
+      "cocosCount": 59680,
+      "samples": 7460,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 40,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 3,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_067.json",
+        "sha256": "1745c3ab1d89f5613171ecb0dabca24b1141eb768978c672916de99ac544f6ef"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_067.json",
+        "sha256": "946a88889d8e972444ec170148795743e2c1fe11b7d2b1e0d0153583d5543193"
+      }
+    },
+    {
+      "id": "S_068",
+      "godotCount": 83199,
+      "cocosCount": 83199,
+      "samples": 10400,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 13,
+      "units": 62,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 10,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_068.json",
+        "sha256": "fa04f85fd9975e90827d5b6a5dd9e14c6ae3f3fe73c239be36af6b60538c0c07"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_068.json",
+        "sha256": "83d3695b7c9cf1bdb70adcc697a1d488cac625ade617fda02ea71de637ec532c"
+      }
+    },
+    {
+      "id": "S_069",
+      "godotCount": 72776,
+      "cocosCount": 72776,
+      "samples": 9097,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 93,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 18,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_069.json",
+        "sha256": "0d35f44bad3a8960e5777e74df6d9e488db87a6c5fe4074e76bb48dc94f89927"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_069.json",
+        "sha256": "b7fb6f14dff19b8e9a5691643cf0e8b65feffdcf0c20f4a746ca12ca188f5160"
+      }
+    },
+    {
+      "id": "S_070",
+      "godotCount": 129256,
+      "cocosCount": 129256,
+      "samples": 16157,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 77,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 74,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_070.json",
+        "sha256": "e9b84113729f936b901fba1c490a035c609cd23f6fc9d9e1d585556757df8a7b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_070.json",
+        "sha256": "78df1a8b1f090a21d5cf5f4b2fd978b45bc97ec893a54889f721e76a173b1829"
+      }
+    },
+    {
+      "id": "S_071",
+      "godotCount": 116973,
+      "cocosCount": 116973,
+      "samples": 14622,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 50,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_071.json",
+        "sha256": "b52849a5102dfbf323e20c2125994dc83cf87f2b12f1685f3d6ab35f28a1ef9c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_071.json",
+        "sha256": "74b2d37bf793373b8b1b6994f5bf5f4f4da3fa0375f426df3a730da30e5650b0"
+      }
+    },
+    {
+      "id": "S_072",
+      "godotCount": 59576,
+      "cocosCount": 59576,
+      "samples": 7447,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 11,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 23,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_072.json",
+        "sha256": "0a9f343a217e44c4ecbdccfcea39911706293ff01491d108d8fabe70510c1a83"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_072.json",
+        "sha256": "df6bef31d945ee96df4aed485cbc526c533743b363e3079eb4d890ba7ca9173d"
+      }
+    },
+    {
+      "id": "S_073",
+      "godotCount": 83883,
+      "cocosCount": 83883,
+      "samples": 10486,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 24,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 54,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_073.json",
+        "sha256": "605b4d685d36c3e5b493e5ac2bdc4c2741f1197e98a43af80ce4ce7f84bbbf7e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_073.json",
+        "sha256": "9c7a3fa385c01c339484efce0ea4e88a02bf41fb862f506d3dee6b30acd3d88d"
+      }
+    },
+    {
+      "id": "S_074",
+      "godotCount": 106589,
+      "cocosCount": 106589,
+      "samples": 13324,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 20,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_074.json",
+        "sha256": "3725dd4f5390c77716a1e9ec5108a71f971f8afa82dfb5680eaa8454f4e74528"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_074.json",
+        "sha256": "49fde96e6d0b47a157d3f615fd97db34f820224e74950b893dacd2790ead3c76"
+      }
+    },
+    {
+      "id": "S_075",
+      "godotCount": 117882,
+      "cocosCount": 117882,
+      "samples": 14736,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 73,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 34,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_075.json",
+        "sha256": "0af2e98ad3b616118a4313c6d9f0d814637accaa7eef0ac08db42cd3d900ab91"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_075.json",
+        "sha256": "d1eb7c6a096bfc3895e8820457c7231841057ecd7526e4e57da0a14cbcdaf7d2"
+      }
+    },
+    {
+      "id": "S_076",
+      "godotCount": 94084,
+      "cocosCount": 94084,
+      "samples": 11761,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 12,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_076.json",
+        "sha256": "640b6ca4ffebd1cfdbcbb32483e67fcaba45fad0e8be9a154f614893051d2ed6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_076.json",
+        "sha256": "21cfc9ddaf32a2be7fb37706ef2f296e327127a89cee4990d714fee213ef29d9"
+      }
+    },
+    {
+      "id": "S_077",
+      "godotCount": 96690,
+      "cocosCount": 96690,
+      "samples": 12087,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 74,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 23,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_077.json",
+        "sha256": "bac43cacd0e917047ab430b4f8a3b7d9d61d862112ff8d7fbf696de42e0df647"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_077.json",
+        "sha256": "71fd4b5b53666b1111783a5be5c8a2b184c6c17d6cf1c9da07598a20617a3701"
+      }
+    },
+    {
+      "id": "S_078",
+      "godotCount": 117632,
+      "cocosCount": 117632,
+      "samples": 14704,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 56,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 47,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_078.json",
+        "sha256": "e309e667ab9df81252549cff0e75c564fbd25e68a1ecd6e19ebba12f1ea2317f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_078.json",
+        "sha256": "37f665a78e28e692f7de6058d95c412aac374afbb65164a35cad543595509c5c"
+      }
+    },
+    {
+      "id": "S_079",
+      "godotCount": 141152,
+      "cocosCount": 141152,
+      "samples": 17644,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inputs": 12,
+      "legalCells": 186,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 12,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_079.json",
+        "sha256": "c55962b07ac17e5f85eeba8429f251e91a6f62d9297360b3d450f32663facb1c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_079.json",
+        "sha256": "52d15751051ea71f95f5f7e888993967b34334057f521c07b14821403b07abd1"
+      }
+    },
+    {
+      "id": "S_080",
+      "godotCount": 153143,
+      "cocosCount": 153143,
+      "samples": 19143,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 99,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inputs": 12,
+      "legalCells": 76,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 12,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_080.json",
+        "sha256": "3157df40c63d27d9b02a2d7a7d49f2e30e2a46cf915c060d95c444a232d1f944"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_080.json",
+        "sha256": "0c7d78f2ab2415ed5359eff8fb9011b9da8861109bcc8a20f36c2bf4f30b7d2c"
+      }
+    },
+    {
+      "id": "S_081",
+      "godotCount": 93849,
+      "cocosCount": 93849,
+      "samples": 11732,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 49,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 37,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_081.json",
+        "sha256": "98f143fed9d73a336ed1bb5f7a6d5fcd3188c770fcb18dc350f4de384e43d965"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_081.json",
+        "sha256": "ff55b67826774efebc4683b752c657cc847033148df8806be9cac8d6e7ba73bd"
+      }
+    },
+    {
+      "id": "S_082",
+      "godotCount": 82072,
+      "cocosCount": 82072,
+      "samples": 10259,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 70,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_082.json",
+        "sha256": "41d2504776a71f581bd17bc6918d2c90c6502b149a5693ca99c0756f2ef77f20"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_082.json",
+        "sha256": "b53cb3288c67ad80c2844120edfd0a5f234b76e2fa577b5b83a243ed677205db"
+      }
+    },
+    {
+      "id": "S_083",
+      "godotCount": 105912,
+      "cocosCount": 105912,
+      "samples": 13239,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 25,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 77,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_083.json",
+        "sha256": "6108d9112ec442d106a3ef51885b4c0333478a0fa66c259151bd82bef183f35d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_083.json",
+        "sha256": "8955f64b691dd66c88d05fa425ae2aebc205f3f7bf5f419c214c33ff5afa66ac"
+      }
+    },
+    {
+      "id": "S_084",
+      "godotCount": 106838,
+      "cocosCount": 106838,
+      "samples": 13355,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 71,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_084.json",
+        "sha256": "56094f8e4149cf1d2645e180b0fb15154514dd393888c40bd0c00985d91ddc06"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_084.json",
+        "sha256": "69c1f394ac8ff5af6e06a6575e6e6edad79f195cfdce9f78511d7a8a91f60e70"
+      }
+    },
+    {
+      "id": "S_085",
+      "godotCount": 94780,
+      "cocosCount": 94780,
+      "samples": 11848,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 21,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_085.json",
+        "sha256": "a4b842b2df3a558d13b2cc02d56269465b8247481cc971813d708415b4bc30cb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_085.json",
+        "sha256": "cad19483240f5612da381d561295ce8a213823193d5baac6276c1727d8c55e80"
+      }
+    },
+    {
+      "id": "S_086",
+      "godotCount": 119054,
+      "cocosCount": 119054,
+      "samples": 14882,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 19,
+      "legalCells": 69,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          10,
+          0,
+          0
+        ],
+        "cocos": [
+          5,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_086.json",
+        "sha256": "53fe170b3183fef6822f1bd5f1ef19ad7214d173fd3f17bbfcf761bc46026bf7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_086.json",
+        "sha256": "8ababe26762707734eea588a4daaa9dc39192e2442f04f86a7500ecbe2a7d723"
+      }
+    },
+    {
+      "id": "S_087",
+      "godotCount": 105408,
+      "cocosCount": 105408,
+      "samples": 13176,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 41,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 50,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_087.json",
+        "sha256": "324291736e2e24eb8740a2f16589c9e589d612ab8445f43e0cae54713702f807"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_087.json",
+        "sha256": "88cafdfc6b491a4a65c97a5d0ae28d4e1af216979ff73abec4bc2c6ec4e98446"
+      }
+    },
+    {
+      "id": "S_088",
+      "godotCount": 130639,
+      "cocosCount": 130639,
+      "samples": 16330,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 65,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 22,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_088.json",
+        "sha256": "5a1c7da0e0d5d2a1c6070c4b76935e37cc529c86c63ce55775ba9b433064015f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_088.json",
+        "sha256": "f5f7339dac90613d83e4393f704fe15e5a7161af830d7db1cbe0f7880e8a28ce"
+      }
+    },
+    {
+      "id": "S_089",
+      "godotCount": 141612,
+      "cocosCount": 141612,
+      "samples": 17702,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 101,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inputs": 12,
+      "legalCells": 134,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 12,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_089.json",
+        "sha256": "5c9373cd9f7dc13aea0a057189b9e73fc12cca4ff10257713541b37e0e91c117"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_089.json",
+        "sha256": "2feabd0a4340a79c0d9dae6030d5b71913fbf31178ccae1ab15f0ea6726aac72"
+      }
+    },
+    {
+      "id": "S_090",
+      "godotCount": 59828,
+      "cocosCount": 59828,
+      "samples": 7479,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 32,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 45,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_090.json",
+        "sha256": "e60313579b1d7072d29f1fea85e56181cc1d8a9da629c0bc8138d3d74da28947"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_090.json",
+        "sha256": "8f4b2511325d7dc6bd459d8054b4b9e84579ab2950174efa18bb8d3aabf9611e"
+      }
+    },
+    {
+      "id": "S_091",
+      "godotCount": 99437,
+      "cocosCount": 99437,
+      "samples": 12430,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 133,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 80,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_091.json",
+        "sha256": "521516e037d5f2a026f11e4be0d9e4051e11c0c83980e890a1251dc1528361a8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_091.json",
+        "sha256": "ffb57761ae897dd00d6f110f10e9ea800a79719729547cb8e931cb5f99038186"
+      }
+    },
+    {
+      "id": "S_092",
+      "godotCount": 59845,
+      "cocosCount": 59845,
+      "samples": 7481,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 16,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 25,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_092.json",
+        "sha256": "b7ba4696a171f2ec1f0b3ba4b9567faffc5cd690c3ef9ad2846e7c47d1e28917"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_092.json",
+        "sha256": "9779a52aa353e6d16553d7d82627e2a9a126e74ac50e6c465e5e19a8e5ceda09"
+      }
+    },
+    {
+      "id": "S_093",
+      "godotCount": 58917,
+      "cocosCount": 58917,
+      "samples": 7365,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 15,
+      "choices": 1,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 5,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_093.json",
+        "sha256": "8ddff4c926a08080d49f92ebcbdfc591075b05afc9d1c5ff249bee321da8a37a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_093.json",
+        "sha256": "11ddbded280fc9a19b70cf35eecf539563dc61e132c4dcb940a22997ba6af2b8"
+      }
+    },
+    {
+      "id": "S_094",
+      "godotCount": 106361,
+      "cocosCount": 106361,
+      "samples": 13296,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 78,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_094.json",
+        "sha256": "8f1d1d9766a3a4400fb34cf8d290da845b3de3300b9dc58d6d88f574f2f020d7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_094.json",
+        "sha256": "e43698fa92bfcdf2ff395b7aafcad716f4858fe12771fa68a211c7b6f93083e0"
+      }
+    },
+    {
+      "id": "S_095",
+      "godotCount": 82449,
+      "cocosCount": 82449,
+      "samples": 10307,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 29,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 2,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_095.json",
+        "sha256": "a506dd6e2cd7cb237edf4fde703a2f4f5650e1c841932480ca011da1dfeac389"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_095.json",
+        "sha256": "dd0b78db986d1780824b533397fd2b341ce4932eeef6504ef41e6b6068e97d69"
+      }
+    },
+    {
+      "id": "S_096",
+      "godotCount": 250160,
+      "cocosCount": 250160,
+      "samples": 31270,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 416,
+      "units": 56,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 70,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_096.json",
+        "sha256": "5ebefd3c57c3b14282a556842580006723b2bb1dcc4869902d2da7427c08f92a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_096.json",
+        "sha256": "40ad5e54f9ea1a5d306c9d5e5e057a52a662e1730e44ec02614fa1a3d0837398"
+      }
+    },
+    {
+      "id": "S_097",
+      "godotCount": 96137,
+      "cocosCount": 96137,
+      "samples": 12018,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 14,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_097.json",
+        "sha256": "b96e91c078eeab5abb6f884eb63169e96b2d5b5585499d1c5682f02478340e28"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_097.json",
+        "sha256": "bee066b138b5b466cc6d9a9f07f0937243e788d04ee95a01543f4c35bbfa847a"
+      }
+    },
+    {
+      "id": "S_098",
+      "godotCount": 86301,
+      "cocosCount": 86301,
+      "samples": 10788,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 98,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_098.json",
+        "sha256": "2f005635241b873988a0db67897d7af9ffcbde7965a7b7f5975b579fc2274040"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_098.json",
+        "sha256": "73e520c8c7cf4b56a703c1f7d253b320aea709044e57a263aa2662a353694427"
+      }
+    },
+    {
+      "id": "S_099",
+      "godotCount": 286,
+      "cocosCount": 286,
+      "samples": 36,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 2,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_099.json",
+        "sha256": "a6d28e653452fc6351f42200161b101e65db7e032c4bd91e38c6781c0654ce6f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_099.json",
+        "sha256": "718b041468de4fa4f0109de602d50803b138afb2000cea8b1d9248f6846a41ce"
+      }
+    },
+    {
+      "id": "S_101",
+      "godotCount": 82350,
+      "cocosCount": 82350,
+      "samples": 10294,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 31,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 8,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_101.json",
+        "sha256": "b59a5ac6377aa556929d393c29026c0c419faf5d631f04cf72ff9f5c7edc7a94"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_101.json",
+        "sha256": "dd3c220d030b5382daa4fe559ea1fa9dfd19e2284c74ae1891a3f9a0c52b7a1b"
+      }
+    },
+    {
+      "id": "S_102",
+      "godotCount": 129989,
+      "cocosCount": 129989,
+      "samples": 16249,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inputs": 12,
+      "legalCells": 65,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 12,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_102.json",
+        "sha256": "deeb2bfde4d19af3c986037d8d2010e407615f9fd08fa4f6e66cf7bcfb9bf9bd"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_102.json",
+        "sha256": "6dacfd024e7e15672e6361057c298846822b40fd4a1711a7a37ec3762fb141b6"
+      }
+    },
+    {
+      "id": "S_103",
+      "godotCount": 105956,
+      "cocosCount": 105956,
+      "samples": 13245,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 30,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_103.json",
+        "sha256": "a5932e8cb04aa36d09686fe6846d01af938d140f008954fb3e8116584d0bc57e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_103.json",
+        "sha256": "ae926223e090f060e28805a62dffe92d8807de6e9f19e81421823551b53268e3"
+      }
+    },
+    {
+      "id": "S_104",
+      "godotCount": 106516,
+      "cocosCount": 106516,
+      "samples": 13315,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 75,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 34,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_104.json",
+        "sha256": "41ed4498f96c6576d43455dbed0a46c81f0dc2b9438b07321d7ad6cecc85badf"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_104.json",
+        "sha256": "82a88117074469418446bf0e4a474aced8973b815069a8362bf4d234326eca31"
+      }
+    },
+    {
+      "id": "S_105",
+      "godotCount": 95435,
+      "cocosCount": 95435,
+      "samples": 11930,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 22,
+      "legalCells": 28,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          15,
+          0
+        ],
+        "cocos": [
+          8,
+          0
+        ]
+      },
+      "gameplayCommands": 7,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_105.json",
+        "sha256": "d1b31f58fab9c882b31d8645ab863bb6528bd7fcb9f71b650b89597ffb586d38"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_105.json",
+        "sha256": "b39e8aee603f89d36123bcffbca52d36552a9026e276049e23464e1ea4c8673d"
+      }
+    },
+    {
+      "id": "S_106",
+      "godotCount": 6845,
+      "cocosCount": 6845,
+      "samples": 856,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 104,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inputs": 12,
+      "legalCells": 163,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 12,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_106.json",
+        "sha256": "8d31b79efd89e5b7c6a6cac1f3fda044b365c7731f38c6578dc3a72237abe631"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_106.json",
+        "sha256": "f9ba6616f5dadb2483d59a528c06d878af1f078ca7a2eca7eb55bbfcc03576ed"
+      }
+    },
+    {
+      "id": "S_107",
+      "godotCount": 83984,
+      "cocosCount": 83984,
+      "samples": 10498,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 71,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 54,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_107.json",
+        "sha256": "da0d48a346936f38c41dd7f2890fb0b66970604be6acf3a48cb4590b6064230a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_107.json",
+        "sha256": "331b67801d819b7ffec5f99cd2310770720be7b643fd0f062e71e5dd36340190"
+      }
+    },
+    {
+      "id": "S_110",
+      "godotCount": 94665,
+      "cocosCount": 94665,
+      "samples": 11834,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 11,
+      "units": 35,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 37,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_110.json",
+        "sha256": "e91ee98671f3cf3317c1677cc07c46e9d401f2a23146749d70a9a42c2bfad222"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_110.json",
+        "sha256": "7ac26f765167343c53d2c1cb2e708de9b28c5647d80028dbc7808b917065861a"
+      }
+    },
+    {
+      "id": "S_111",
+      "godotCount": 116752,
+      "cocosCount": 116752,
+      "samples": 14594,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 90,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 50,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_111.json",
+        "sha256": "5809aaee6429c38a810030a5fef0e9e2479cefeb3fd0f357b6def699b6608ed8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_111.json",
+        "sha256": "5597ee2eb13e03c9b26a43b0535973fc7b71ca8bdbec689c8f58ab914aee7d8f"
+      }
+    },
+    {
+      "id": "S_112",
+      "godotCount": 118424,
+      "cocosCount": 118424,
+      "samples": 14803,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 48,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 41,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_112.json",
+        "sha256": "90cda4670e73ffd6cc9a6b1f93df6e741d3efd576eeb734d0e43e91e46eb745c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_112.json",
+        "sha256": "754e5a4d0489d374c60677da9f62d66428922ea5c9e47f30daf900aa5361e157"
+      }
+    },
+    {
+      "id": "S_113",
+      "godotCount": 94284,
+      "cocosCount": 94284,
+      "samples": 11786,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 19,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_113.json",
+        "sha256": "906a51a5f5ae4eef2adadf5b9c231725492f13206e4a02f596c6a014e2bcac29"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_113.json",
+        "sha256": "c83dc71469bf9888b77005752ded7b06154054d978e600e2cafae05ca0843817"
+      }
+    },
+    {
+      "id": "S_114",
+      "godotCount": 117848,
+      "cocosCount": 117848,
+      "samples": 14731,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 67,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 45,
+      "moved": 3,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_114.json",
+        "sha256": "11ae8a9d0acabd765843d7293c3e9bf7a58704278ed627837a8d5d8f1a5c34e1"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_114.json",
+        "sha256": "dd0e81e4201a671a429c7607b976665bc1786ac038817a844f9391a29142f9dd"
+      }
+    },
+    {
+      "id": "S_115",
+      "godotCount": 417,
+      "cocosCount": 417,
+      "samples": 53,
+      "difference": "The scenario exited before a commandable player turn",
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "ordinals": [],
+      "inputs": 0,
+      "legalCells": 0,
+      "moved": 0,
+      "confirmations": {
+        "godot": [],
+        "cocos": []
+      },
+      "gameplayCommands": 0,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_115.json",
+        "sha256": "063957740e4738802c8d0a8e22fad0d0649b64631a157a6badb3ce37b06c98ce"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_115.json",
+        "sha256": "158aea637b1b1403cd366e605aec5cf0dacca0045ed946459c5b7285e7cbd306"
+      }
+    },
+    {
+      "id": "S_116",
+      "godotCount": 94310,
+      "cocosCount": 94310,
+      "samples": 11789,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 15,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_116.json",
+        "sha256": "9e1a41aff3b8c994c3e77bf1eb826bdcec7a4da70b383992f26ae7e51540a10f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_116.json",
+        "sha256": "81aeb4ad2b7b66dc3ed66f2dc462a2543871cf6d8acbbcae802437b4d2f04470"
+      }
+    },
+    {
+      "id": "S_117",
+      "godotCount": 94407,
+      "cocosCount": 94407,
+      "samples": 11801,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 6,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_117.json",
+        "sha256": "1ace895f6aa6474f87dc823233dcb3fd9a9e799f6ed11f007a6f064d9da2d49b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_117.json",
+        "sha256": "050c1cd1f9b4b44d9dae8176430870312d7f9b1ede76c5b2ae35d2e02fe98dd9"
+      }
+    },
+    {
+      "id": "S_118",
+      "godotCount": 105730,
+      "cocosCount": 105730,
+      "samples": 13217,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 45,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 43,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_118.json",
+        "sha256": "f1edf531d0eb75bfcf6b2420d03dc3b76fcbcff00cc93e2367ed50c3155beed9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_118.json",
+        "sha256": "9b0ed2900d287a74cb31151d84b43eca57da19db4691fd87b0cd9b8522451861"
+      }
+    },
+    {
+      "id": "S_119",
+      "godotCount": 130064,
+      "cocosCount": 130064,
+      "samples": 16258,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 26,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8,
+        16
+      ],
+      "inputs": 9,
+      "legalCells": 44,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 9,
+      "selectionExclusions": [],
+      "staySlots": [
+        1
+      ],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_119.json",
+        "sha256": "76135537afdfe0236b143536c8391e314a0150e859f415bab6d7d20bc8c6aed4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_119.json",
+        "sha256": "57497316d5a0d8b997711fa5e23727948092123f6a597e160471c9238276fbaa"
+      }
+    },
+    {
+      "id": "S_120",
+      "godotCount": 106779,
+      "cocosCount": 106779,
+      "samples": 13348,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 44,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_120.json",
+        "sha256": "d970f1f86acba15eacc28d2a9e45e8397f2193773504615fa34612bb42fe4752"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_120.json",
+        "sha256": "6ec932aba752221d1a454177e707213ec7c9d8131799eca47924193492d904e5"
+      }
+    },
+    {
+      "id": "S_121",
+      "godotCount": 106673,
+      "cocosCount": 106673,
+      "samples": 13335,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 32,
+      "units": 88,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 50,
+      "moved": 2,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_121.json",
+        "sha256": "98989c71c3ce7aafdf8ef7b87c779514f0eadaa5f7aa2cf3b55a13229fafddb0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_121.json",
+        "sha256": "10b6a5e00bcd2d7ea7051059b05120d24e5d4382ecf0f07f3fb58b94674d5064"
+      }
+    },
+    {
+      "id": "S_122",
+      "godotCount": 70435,
+      "cocosCount": 70435,
+      "samples": 8805,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 11,
+      "choices": 0,
+      "ordinals": [
+        0
+      ],
+      "inputs": 3,
+      "legalCells": 75,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0
+        ],
+        "cocos": [
+          0
+        ]
+      },
+      "gameplayCommands": 3,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_122.json",
+        "sha256": "46f6763ee02edffeeaec753f5027bf69733335cd22a647fd3fedb137a140ab1d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_122.json",
+        "sha256": "da7743b6e4b82742bfe69a2e7bf090244f19641df683e8d47677ee973126bbd2"
+      }
+    },
+    {
+      "id": "S_123",
+      "godotCount": 106540,
+      "cocosCount": 106540,
+      "samples": 13318,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 60,
+      "units": 30,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 2,
+      "moved": 0,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_123.json",
+        "sha256": "852c539fa4e9856a3cd85a7d3ff4812003d85689d5767bbfd79617b944be699b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_123.json",
+        "sha256": "1fa3eec6319b349ae39196485c9dd895caaa4ed810b465e0f871e99fd56b8089"
+      }
+    },
+    {
+      "id": "S_124",
+      "godotCount": 94126,
+      "cocosCount": 94126,
+      "samples": 11766,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 1,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 18,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_124.json",
+        "sha256": "ba04014639eb71abb19fb2949ab11bde17ab240ef735ebc7efd89ffa6d908ebc"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_124.json",
+        "sha256": "c7ae2f6e0f113cd5896b22deeb98cfc8e774237b9e50991584be8b45632f5bb8"
+      }
+    },
+    {
+      "id": "S_125",
+      "godotCount": 94517,
+      "cocosCount": 94517,
+      "samples": 11815,
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 21,
+      "choices": 0,
+      "ordinals": [
+        0,
+        8
+      ],
+      "inputs": 6,
+      "legalCells": 15,
+      "moved": 1,
+      "confirmations": {
+        "godot": [
+          0,
+          0
+        ],
+        "cocos": [
+          0,
+          0
+        ]
+      },
+      "gameplayCommands": 6,
+      "selectionExclusions": [],
+      "staySlots": [],
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-moves-native-final/S_125.json",
+        "sha256": "34a3a083165da2306820259d092e3825f6dabfa42a8d7c00507809269bbe7ecf"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/moves/S_125.json",
+        "sha256": "58ce8673ebf546f69b29a7cda31c5b2e5497bc57d808ac65f50e7f1d4e772346"
+      }
+    }
+  ]
+}

@@ -1,21 +1,90 @@
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
+import { verifyBoard } from './board.mjs';
+import { verifyCampaignSaves } from './saves.mjs';
+import { audioMeter, checkAudio } from './audio-meter.mjs';
 import { until, withChrome } from './devtools.mjs';
+import { runMainBattle, writeMainBattleEvidence } from './main-battle.mjs';
 
 const root = resolve(import.meta.dirname, '../../..');
+const audio = process.argv.includes('--audio');
 const story = process.argv.includes('--story');
 const windows = process.argv.includes('--windows');
-const battleTurn = process.argv.includes('--battle-turn');
+const saves = process.argv.includes('--saves');
+const mainBattle = process.argv.includes('--main-battle');
+const battleTapeArg = process.argv.find((arg) =>
+  arg.startsWith('--battle-tape='),
+);
+assert(!battleTapeArg || mainBattle, '--battle-tape requires --main-battle');
+const captureSuccessorSave = process.argv.includes('--capture-successor-save');
+assert(
+  !captureSuccessorSave || battleTapeArg,
+  '--capture-successor-save requires --main-battle and --battle-tape',
+);
+const dialogueHoldArg = process.argv.find((arg) =>
+  arg.startsWith('--dialogue-hold-ms='),
+);
+const dialogueHoldMs = dialogueHoldArg && Number(dialogueHoldArg.split('=')[1]);
+const messageHoldArg = process.argv.find((arg) =>
+  arg.startsWith('--message-hold-ms='),
+);
+const messageHoldMs = messageHoldArg && Number(messageHoldArg.split('=')[1]);
+assert(
+  !dialogueHoldArg ||
+    (battleTapeArg &&
+      Number.isSafeInteger(dialogueHoldMs) &&
+      dialogueHoldMs > 0),
+  '--dialogue-hold-ms requires --battle-tape and a positive integer',
+);
+assert(
+  !messageHoldArg ||
+    (battleTapeArg &&
+      !dialogueHoldArg &&
+      Number.isSafeInteger(messageHoldMs) &&
+      messageHoldMs > 0),
+  '--message-hold-ms requires --battle-tape and a positive integer and excludes --dialogue-hold-ms',
+);
+if (
+  process.argv.includes('--training-match') &&
+  !process.argv.includes('--aftermath')
+)
+  throw new Error('--training-match requires --aftermath');
+const controls = [
+  '--controls',
+  '--round',
+  '--aftermath',
+  '--motions',
+  '--gestures',
+  '--results',
+  '--system',
+].some((flag) => process.argv.includes(flag));
+const board = controls || process.argv.includes('--board');
+const poses = process.argv.includes('--poses');
+const battleTurn =
+  saves || poses || board || process.argv.includes('--battle-turn');
 const battleEntry = battleTurn || process.argv.includes('--battle-entry');
-const sortie = battleEntry || process.argv.includes('--sortie');
+const training = process.argv.includes('--training');
+const sortie = training || battleEntry || process.argv.includes('--sortie');
 const output = resolve(
   process.env.XINGAI_BROWSER_OUTPUT ??
-    join(root, '.xingai/evidence', story ? 't15' : 't14'),
+    join(
+      root,
+      '.xingai/evidence',
+      mainBattle
+        ? 's000-main-battle'
+        : saves
+          ? 'campaign-saves'
+          : story
+            ? 't15'
+            : 't14',
+    ),
 );
-const url = process.argv[2] ?? 'http://127.0.0.1:18765/';
+const url =
+  process.argv.slice(2).find((arg) => !arg.startsWith('--')) ??
+  'http://127.0.0.1:18765/';
 const chrome =
   process.env.CHROME ??
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -245,8 +314,130 @@ async function verifyCampWindows({ evaluate }, click) {
   return { trade, equipment, inventory, roster };
 }
 
+// At the first R_107 camp the only member is at the party average and the
+// treasury is empty. Exercise real menu replies without granting test funds.
+async function verifyTraining({ send, evaluate, errors }, click) {
+  const results = [];
+  const wait = async (expression, label) =>
+    until(async () => {
+      if (errors.length) throw new Error(errors.join('\n'));
+      return evaluate(`(() => {
+      const fault=document.querySelector('[data-xingai-fault]');
+      if(fault)throw new Error(fault.innerText);
+      return ${expression};
+    })()`);
+    }, label);
+  const capture = async (name) => {
+    const shot = await send('Page.captureScreenshot', { format: 'png' });
+    await writeFile(
+      join(output, 'training-' + name + '.png'),
+      Buffer.from(shot.data, 'base64'),
+    );
+  };
+  for (const row of [3, 0, 2, 1]) {
+    await clickControl(evaluate, click, '[data-xingai-window-menu]');
+    await clickControl(evaluate, click, '[data-xingai-open-training]');
+    const mode = ['normal', 'duel', 'auto', 'cancel'][row];
+    const selector = '[data-xingai-training-mode=' + mode + ']';
+    await wait(
+      `document.querySelectorAll('[data-xingai-training-mode]').length===4`,
+      'training options',
+    );
+    if (row === 3) await capture('modes');
+    await clickControl(evaluate, click, selector);
+    let message;
+    if (row !== 3) {
+      message = await wait(
+        `document.querySelector('[data-xingai-wait=message]')?.innerText`,
+        'training response ' + row,
+      );
+      assert.match(
+        message,
+        row === 1 ? /[资資]金不足/ : /目前无需练武了|目前無需練武了/,
+      );
+      await capture(row);
+      await clickControl(
+        evaluate,
+        click,
+        '[data-xingai-wait=message] [data-xingai-advance]:enabled, [data-xingai-wait=message] [data-xingai-system] button:enabled',
+      );
+    }
+    await wait(
+      `document.documentElement.dataset.xingaiPhase==='idle' && !document.querySelector('[data-xingai-wait]')`,
+      'training menu closed',
+    );
+    results.push({ row, mode, message });
+  }
+  return results;
+}
+
+// A paid training match is only available with a sufficient post-battle balance.
+// Run it through the same menu as the player, including the fee confirmation.
+async function verifyTrainingMatch(browser, click) {
+  const { send, evaluate, errors } = browser;
+  await reachIdle(browser, click, 'R_107.eex');
+  const control = (selector, label) =>
+    clickControl(evaluate, click, selector, label);
+  await control('[data-xingai-window-menu]');
+  await control('[data-xingai-open-training]');
+  await until(
+    () =>
+      evaluate("!!document.querySelector('[data-xingai-training-mode=duel]')"),
+    'duel option',
+  );
+  await control('[data-xingai-training-mode=duel]');
+  const commands = [];
+  const capture = async (name) => {
+    const { data } = await send('Page.captureScreenshot', { format: 'png' });
+    await writeFile(
+      join(output, 'training-' + name + '.png'),
+      Buffer.from(data, 'base64'),
+    );
+  };
+  let payment;
+  for (let i = 0; i < 32; i++) {
+    const state = await until(async () => {
+      if (errors.length) throw new Error(errors.join('\n'));
+      return evaluate(`(() => {
+        const fault=document.querySelector('[data-xingai-fault]');
+        if(fault)throw new Error(fault.innerText);
+        const ready = selector => document.querySelector(selector+':enabled')?.getBoundingClientRect()?.width;
+        const dialog=document.querySelector('[data-xingai-wait]');
+        if(ready('[data-xingai-training-ack]'))return {ack:true};
+        if(ready('[data-xingai-training-command=start]'))return {command:'start'};
+        if(ready('[data-xingai-training-command=attack]'))return {command:'attack'};
+        if(dialog?.dataset.xingaiWait==='yes-no')return {payment:dialog.innerText};
+        if(dialog?.dataset.xingaiWait==='message')return {message:dialog.innerText};
+        if(document.documentElement.dataset.xingaiPhase==='idle' && !document.querySelector('[data-xingai-training]'))return {idle:true};
+      })()`);
+    }, 'next training command');
+    if (state.idle) {
+      assert(commands.includes('attack'), 'expected training combat');
+      return { commands, payment };
+    }
+    if (state.payment) {
+      assert(!payment);
+      payment = state.payment;
+      await capture('payment');
+      await control('[data-xingai-wait=yes-no] button', '是');
+    } else if (state.command) {
+      if (!commands.includes(state.command)) await capture(state.command);
+      commands.push(state.command);
+      await control('[data-xingai-training-command=' + state.command + ']');
+    } else if (state.ack) {
+      await capture('ack');
+      await control('[data-xingai-training-ack]');
+    } else {
+      if (!payment)
+        throw new Error('Training fee unavailable: ' + state.message);
+      await control('[data-xingai-wait=message] button:enabled');
+    }
+  }
+  throw new Error('Training match exceeded input budget');
+}
+
 async function verifySortie(browser, click, route) {
-  const { send, evaluate } = browser;
+  const { evaluate } = browser;
   const toolbar = '[data-xingai-sortie-toolbar]';
   await reachIdle(
     browser,
@@ -264,81 +455,11 @@ async function verifySortie(browser, click, route) {
   const camp = battleEntry
     ? await verifyCampWindows(browser, click)
     : undefined;
-  const control = (selector) => clickControl(evaluate, click, selector);
-  await control(toolbar);
-  const roster = await until(
-    () =>
-      evaluate(`(async () => {
-        const modal = document.querySelector(${JSON.stringify(modal)});
-        if (!modal) return;
-        const art = [document.querySelector('${toolbar}'), ...modal.querySelectorAll('[data-xingai-sortie-roster], [data-xingai-sortie-lineup], [data-xingai-sortie-sprite]')];
-        if (art.some(el => !el.style.backgroundImage)) return;
-        await Promise.all(art.map(async el => {
-          const img = new Image();
-          img.src = el.style.backgroundImage.slice(5, -2);
-          await img.decode();
-        }));
-        return {
-          candidates: [...modal.querySelectorAll('[data-xingai-sortie-candidate]')].map(el => ({
-            person: Number(el.dataset.xingaiSortieCandidate), disabled: el.disabled, chosen: el.getAttribute('aria-pressed')
-          })),
-          selected: [...modal.querySelectorAll('[data-xingai-sortie-selected]')].map(el => Number(el.dataset.xingaiSortieSelected)),
-          confirmEnabled: !modal.querySelector('[data-xingai-sortie-confirm]').disabled,
-        };
-      })()`),
-    'R_107 sortie artwork and roster',
-  );
-  assert.deepEqual(roster, {
-    candidates: [{ person: 157, disabled: true, chosen: 'true' }],
-    selected: [157],
-    confirmEnabled: true,
-  });
-  const readSort = () =>
-    evaluate(`[...document.querySelectorAll('[data-xingai-sortie-sort]')].map(el => ({
-    label:el.textContent, active:el.getAttribute('aria-pressed') === 'true'
-  }))`);
-  const sort = [];
-  if (battleEntry) {
-    const sequence = [
-      [null, '順', '等級', true],
-      ['right', '順', '等級', false],
-      ['right', '順', '攻擊', false],
-      ['left', '順', '攻擊', true],
-      ['left', '武將名', '攻擊', true],
-    ];
-    for (const [side, left, right, leftActive] of sequence) {
-      if (side) await control(`[data-xingai-sortie-sort="${side}"]`);
-      const state = await readSort();
-      assert.deepEqual(state, [
-        { label: `<${left}>`, active: leftActive },
-        { label: `<${right}>`, active: !leftActive },
-      ]);
-      sort.push(state);
-    }
-  }
-  const shot = await send('Page.captureScreenshot', { format: 'png' });
-  await writeFile(
-    join(output, 'accept-sortie.png'),
-    Buffer.from(shot.data, 'base64'),
-  );
-  await control('[data-xingai-sortie-cancel]');
-  assert.deepEqual(
-    await evaluate(`({
-      phase: document.documentElement.dataset.xingaiPhase,
-      modal: !!document.querySelector(${JSON.stringify(modal)}),
-      toolbar: !document.querySelector('${toolbar}').hidden
-    })`),
-    { phase: 'idle', modal: false, toolbar: true },
-  );
-  await control(toolbar);
-  if (battleEntry) assert.deepEqual(await readSort(), sort.at(-1));
-  assert.equal(
-    await evaluate(
-      `document.querySelector('[data-xingai-sortie-selected]').dataset.xingaiSortieSelected`,
-    ),
-    '157',
-  );
-  await control('[data-xingai-sortie-confirm]');
+  const trainingResults = training
+    ? await verifyTraining(browser, click)
+    : undefined;
+  const priorInputs = await evaluate('observed.length');
+  await clickControl(evaluate, click, toolbar);
   const confirmed = await until(
     () =>
       evaluate(`(() => {
@@ -351,30 +472,52 @@ async function verifySortie(browser, click, route) {
             toolbar: !document.querySelector('${toolbar}').hidden,
             modal: !!document.querySelector(${JSON.stringify(modal)})};
       })()`),
-    'R_107 continuation after confirming sortie',
+    'R_107 continuation after forced sortie',
   );
   assert.equal(confirmed.file, 'R_107.eex');
   assert.equal(confirmed.toolbar, false);
   assert.equal(confirmed.modal, false);
   return {
     camp,
-    roster,
-    sort: battleEntry ? sort : undefined,
-    cancelled: true,
+    trainingResults,
     confirmed,
-    battle: battleEntry ? await verifyBattleEntry(browser, click) : undefined,
+    battle: battleEntry
+      ? await verifyBattleEntry(browser, click, priorInputs)
+      : undefined,
   };
 }
 
-async function verifyBattleEntry({ evaluate, errors }, click) {
+async function verifyBattleEntry(
+  { send, evaluate, errors },
+  click,
+  priorInputs,
+) {
   const rows = [6, 6, 1, 1, 1, 0];
+  let goalSeen = false;
+  const seen = new Set();
   for (let i = 0; i < (battleTurn ? 100 : 40); i++) {
     const state = await until(async () => {
       if (errors.length) throw new Error(errors.join('\n'));
+      if (poses && seen.size < 2) {
+        const state = await evaluate(`(() => {
+          if (document.querySelector('[data-battle-start-banner]')?.innerText==='开始作战')return 'start';
+          if (document.querySelector('[data-battle-scripted-pose="1"][data-battle-scripted-actor="0"]'))return 'cheer';
+        })()`);
+        if (state && !seen.has(state)) {
+          if (state === 'cheer')
+            await new Promise((resolve) => globalThis.setTimeout(resolve, 450));
+          const shot = await send('Page.captureScreenshot', { format: 'png' });
+          await writeFile(
+            join(output, 'battle-script-' + state + '.png'),
+            Buffer.from(shot.data, 'base64'),
+          );
+          seen.add(state);
+        }
+      }
       return evaluate(`(() => {
         const phase = document.documentElement.dataset.xingaiPhase;
         const entered = observed.some(({file, kind}) => file === 'S_107.eex' && !kind);
-        const choices = observed
+        const choices = observed.slice(${priorInputs})
           .filter(({file, kind}) => file === 'R_107.eex' && kind === 'choice')
           .map(({selected}) => selected[0]);
         const campaign = document.querySelector('[data-xingai-campaign]');
@@ -404,17 +547,39 @@ async function verifyBattleEntry({ evaluate, errors }, click) {
           } else return {point:point(option)};
         } else {
           const next = panel.querySelector('button[data-xingai-advance]:enabled, [data-xingai-system] button:enabled');
-          if (next) return {point:point(next)};
+          if (next) return {
+            point:point(next),
+            goal: entered && panel.hasAttribute('data-xingai-battle-goal') &&
+              panel.dataset.xingaiTextState === 'ready' &&
+              ['戰鬥分出勝負。', '失败条件', '回合限制'].every(text => panel.textContent.includes(text))
+          };
         }
       })()`);
     }, 'S_107 entry input ' + i);
     if (state.entered) {
       assert.deepEqual(state.choices, rows);
-      return state;
+      if (battleTurn) assert.equal(goalSeen, true);
+      if (poses) assert.deepEqual([...seen], ['cheer', 'start']);
+      return { ...state, goalSeen, poses: Array.from(seen) };
     }
+    if (state.goal) goalSeen = true;
     await click(state.point);
   }
   throw new Error('Exceeded R_107 battle setup input budget');
+}
+
+function observeCampaign(evaluate) {
+  return evaluate(`(() => {
+    globalThis.observed=[];
+    window.addEventListener('xingai-session',({detail:{entered,accepted}})=>{
+      if(entered)observed.push({file:entered});
+      if(!accepted)return;
+      const file=accepted.location.file;
+      const {kind,item,level,options}=accepted.request.payload;
+      if(kind==='grant') observed.push({file,kind,item,level});
+      if(kind==='choice') observed.push({file,kind,options,selected:accepted.reply.payload.selected});
+    });
+  })()`);
 }
 
 async function run({ send, evaluate, errors }, route) {
@@ -484,17 +649,10 @@ async function run({ send, evaluate, errors }, route) {
   })()`),
   );
   await wait("document.documentElement.dataset.xingaiPhase==='title'", 'title');
+  if (audio) await checkAudio(evaluate, 'title');
+  await observeCampaign(evaluate);
   await click(
     await evaluate(`(() => {
-    globalThis.observed=[];
-    window.addEventListener('xingai-session',({detail:{entered,accepted}})=>{
-      if(entered)observed.push({file:entered});
-      if(!accepted)return;
-      const file=accepted.location.file;
-      const {kind,item,level,options}=accepted.request.payload;
-      if(kind==='grant') observed.push({file,kind,item,level});
-      if(kind==='choice') observed.push({file,kind,options,selected:accepted.reply.payload.selected});
-    });
     const r=document.getElementById('GameCanvas').getBoundingClientRect();
     const scale=Math.min(r.width/640,r.height/480);
     return {x:r.x+r.width/2+200*scale,y:r.y+r.height/2-134*scale};
@@ -518,6 +676,20 @@ async function run({ send, evaluate, errors }, route) {
       throw new Error(error.message + ' ' + JSON.stringify(ui));
     });
     assert.deepEqual(state.observed, expected.slice(0, state.observed.length));
+    if (saves && state.observed.length === expected.length) {
+      const browser = { send, evaluate, errors };
+      return verifyCampaignSaves(browser, output, click, {
+        async reachCamp() {
+          await reachIdle(browser, click, 'R_107.eex');
+        },
+        async startBattle() {
+          const priorInputs = await evaluate('observed.length');
+          await clickControl(evaluate, click, '[data-xingai-sortie-toolbar]');
+          return verifyBattleEntry(browser, click, priorInputs);
+        },
+        observe: () => observeCampaign(evaluate),
+      });
+    }
     if (state.observed.length === expected.length)
       return {
         route,
@@ -529,6 +701,24 @@ async function run({ send, evaluate, errors }, route) {
             : undefined,
         sortie: sortie
           ? await verifySortie({ send, evaluate, errors }, click, route)
+          : undefined,
+        board:
+          board && route === 'accept'
+            ? await verifyBoard({ send, evaluate, errors }, output, controls)
+            : undefined,
+        trainingMatch:
+          route === 'accept' && process.argv.includes('--training-match')
+            ? await verifyTrainingMatch({ send, evaluate, errors }, click)
+            : undefined,
+        audio: audio
+          ? await checkAudio(
+              evaluate,
+              route === 'accept'
+                ? battleTurn
+                  ? 'S_107.eex'
+                  : 'R_107.eex'
+                : 'R_110.eex',
+            )
           : undefined,
         observed: state.observed,
         afterEntry: await evaluate(
@@ -586,9 +776,18 @@ async function run({ send, evaluate, errors }, route) {
   throw new Error('Exceeded input budget');
 }
 
-await mkdir(output, { recursive: true });
+if (captureSuccessorSave) {
+  await mkdir(dirname(output), { recursive: true });
+  await mkdir(output);
+} else {
+  await mkdir(output, { recursive: true });
+}
 await withChrome(chrome, async (browser) => {
   await browser.send('Runtime.enable');
+  if (audio)
+    await browser.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: audioMeter,
+    });
   await browser.send('Page.enable');
   await browser.send('Emulation.setDeviceMetricsOverride', {
     width: 960,
@@ -596,11 +795,106 @@ await withChrome(chrome, async (browser) => {
     deviceScaleFactor: 1,
     mobile: false,
   });
-  const results = [];
-  for (const route of ['accept', 'decline'])
-    results.push(await run(browser, route));
-  await writeFile(
-    join(output, 'campaign.json'),
-    JSON.stringify({ browser: browser.version, url, results }, null, 2) + '\n',
-  );
+  const report = { browser: browser.version, url, results: [] };
+  if (mainBattle) {
+    const replay = JSON.parse(
+      await readFile(join(root, 'tools/xingai/story-replays.json'), 'utf8'),
+    ).R_150;
+    const tape = battleTapeArg
+      ? JSON.parse(
+          await readFile(
+            resolve(battleTapeArg.slice('--battle-tape='.length)),
+            'utf8',
+          ),
+        )
+      : undefined;
+    if (tape) {
+      assert.equal(tape.version, 2, 'Expected a version 2 battle tape');
+      assert(
+        /^[SR]_\d{3}$/.test(tape.scenario),
+        'Invalid battle tape scenario',
+      );
+      assert(
+        Number.isInteger(tape.seed) &&
+          tape.seed >= 0 &&
+          tape.seed <= 0x7fffffff,
+        'Invalid battle tape seed',
+      );
+      assert(
+        Array.isArray(tape.choices) && Array.isArray(tape.commands),
+        'Invalid battle tape inputs',
+      );
+    }
+    const log = {
+      browser: browser.version,
+      url,
+      replay,
+      tape,
+      dialogueHoldMs,
+      messageHoldMs,
+      ...(captureSuccessorSave && { captureSuccessorSave }),
+      inputs: [],
+      choices: [],
+      states: [],
+    };
+    try {
+      await runMainBattle(browser, { output, url, replay, log, tape });
+    } catch (error) {
+      log.failure = String(error.stack ?? error);
+      try {
+        const shot = await browser.send('Page.captureScreenshot', {
+          format: 'png',
+        });
+        await writeFile(
+          join(output, 'failure.png'),
+          Buffer.from(shot.data, 'base64'),
+        );
+      } catch (captureError) {
+        log.captureFailure = String(captureError);
+      }
+      throw error;
+    } finally {
+      log.errors = browser.errors;
+      log.warnings = browser.warnings;
+      if (tape) {
+        try {
+          await writeMainBattleEvidence(browser, output, log);
+        } catch (error) {
+          log.evidenceFailure = String(error.stack ?? error);
+          if (!log.failure) process.exitCode = 1;
+        }
+      }
+      await writeFile(
+        join(output, 'main-battle.json'),
+        JSON.stringify(log, null, 2) + '\n',
+      );
+    }
+    return;
+  }
+  try {
+    for (const route of saves ? ['accept'] : ['accept', 'decline'])
+      report.results.push(await run(browser, route));
+  } catch (error) {
+    report.failure = String(error.stack ?? error);
+    if (!saves) throw error;
+    try {
+      const shot = await browser.send('Page.captureScreenshot', {
+        format: 'png',
+      });
+      await writeFile(
+        join(output, 'failure.png'),
+        Buffer.from(shot.data, 'base64'),
+      );
+    } catch (captureError) {
+      report.captureFailure = String(captureError);
+    }
+    throw error;
+  } finally {
+    if (saves) report.errors = browser.errors;
+    if (saves || !report.failure)
+      await writeFile(
+        join(output, saves ? 'saves.json' : 'campaign.json'),
+        JSON.stringify(report, null, 2) + '\n',
+      );
+  }
 });

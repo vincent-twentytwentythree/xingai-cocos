@@ -213,11 +213,9 @@ class PhysicalTurn {
       points,
       restrictActivityArea: true,
       onReach: (cell) => {
-        if (
-          slot === EMPTY_MAP_CELL &&
-          this.movement.map.slotAt(cell) === EMPTY_MAP_CELL
-        )
+        if (this.movement.map.slotAt(cell) === EMPTY_MAP_CELL)
           slot = this.targets[this.index(cell)];
+        return this.enemies.some((enemy) => enemy.slot === slot);
       },
     });
     return this.enemies.find((enemy) => enemy.slot === slot);
@@ -233,14 +231,16 @@ class PhysicalTurn {
       points,
       zones,
       restrictActivityArea: true,
-      onReach: (cell) => cells.push(cell),
+      onReach: (cell) => {
+        cells.push(cell);
+      },
     });
     for (const cell of cells) {
       const own = sameCell(cell, this.turn.position);
       if (
         !own &&
         (this.movement.map.slotAt(cell) !== EMPTY_MAP_CELL ||
-          !range.pathTo(cell).length)
+          !range.pathTo(cell, false).length)
       )
         continue;
       this.evaluateCell(cell, own, range);
@@ -313,8 +313,9 @@ class PhysicalTurn {
     let target: UnitView | undefined;
     try {
       memory.w16(VIRTUAL_TILE, cell.x | (cell.y << 8));
-      memory.w8(WALKED, range.pathTo(cell).length);
-      for (const enemy of this.actions.attackCandidates(this.unit, cell)) {
+      const candidates = this.actions.attackCandidates(this.unit, cell);
+      if (candidates.length) memory.w8(WALKED, range.pathTo(cell).length);
+      for (const enemy of candidates) {
         const score = this.physicalScore(enemy, cell);
         if (score >= value) {
           target = enemy;
@@ -345,7 +346,7 @@ class PhysicalTurn {
     )
       return 1;
     score += Math.max(Math.trunc((damage * 100) / enemy.hp), 1);
-    if (enemy.statusTurns(1)) score += 8;
+    if (enemy.statusTurns(0)) score += 8;
     score +=
       memory.r32(enemy.address) === memory.r16(READER_TARGET) ||
       enemy.slot === 60
@@ -403,18 +404,26 @@ class PhysicalTurn {
       );
   }
 
-  private approach(goal: UnitPosition, zones: readonly (0 | 1 | 2)[]): boolean {
-    if (sameCell(goal, this.turn.position)) return false;
+  private approach(
+    origin: UnitPosition,
+    zones: readonly (0 | 1 | 2)[],
+    goal = origin,
+  ): boolean {
+    if (sameCell(origin, this.turn.position)) return false;
     for (const zone of zones) {
       const range = this.movement.moveRange(this.unit, {
         points: 0xff,
-        origin: goal,
+        origin,
         target: this.turn.position,
         zones: zone,
       });
       if (!range.cells.some(({ cell }) => sameCell(cell, this.turn.position)))
         continue;
-      const { cell, bonus } = range.approach(this.turn.position, this.points);
+      const { cell, bonus } = range.approach(
+        this.turn.position,
+        this.points,
+        goal,
+      );
       this.goalBonus(cell, bonus);
       this.evaluate(this.points);
       return true;
@@ -441,6 +450,7 @@ class PhysicalTurn {
 
   private active(holdIfUnmoved = false): void {
     if (this.firstTarget(this.points)) {
+      this.context.state.memory.w32(0x4b2c1c, 1);
       this.evaluate(this.points);
       if (
         !sameCell(this.destination, this.turn.position) ||
@@ -454,7 +464,15 @@ class PhysicalTurn {
       if (holdIfUnmoved) this.evaluate(0);
       return;
     }
-    const approached = this.approach(enemy.position, [1, 2]);
+    // Allied units can reuse the leader's cost grid while retaining the enemy goal.
+    const approached =
+      this.approach(enemy.position, [1, 2]) ||
+      (this.unit.kind === 1 &&
+        this.approach(
+          this.context.state.unit(0).position,
+          [1],
+          enemy.position,
+        ));
     if (
       approached &&
       holdIfUnmoved &&

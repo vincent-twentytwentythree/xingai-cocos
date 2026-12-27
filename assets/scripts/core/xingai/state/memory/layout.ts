@@ -21,3 +21,27 @@ export const SAVE_RANGES = [
   [0x48b000, 0x4be000],
   [0x501000, 0x531000],
 ] as const;
+
+export function isImageChangeRange(start: number, length: number): boolean {
+  const end = start + length;
+  return (
+    Number.isInteger(start) &&
+    Number.isInteger(length) &&
+    length > 0 &&
+    start >= IMAGE_BASE &&
+    end <= IMAGE_END &&
+    SAVE_RANGES.every(([first, last]) => end <= first || start >= last)
+  );
+}
+
+export function isSparsePage(index: number): boolean {
+  const start = index * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  return (
+    Number.isInteger(index) &&
+    start >= 0 &&
+    end <= 0x100000000 &&
+    !(start >= IMAGE_BASE && end <= IMAGE_END) &&
+    !(start >= HEAP_BASE && end <= HEAP_BASE + HEAP_SIZE)
+  );
+}

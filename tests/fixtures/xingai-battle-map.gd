@@ -120,7 +120,10 @@ class StrategyInput extends BattleInput:
 		return 60 if accept and st.units[60].hp > 0 else 0xff
 
 class StrategyProbe extends BattleStrategy:
-	func _intro() -> void:
+	func _look(_cell: Vector2i) -> void:
+		pass
+
+	func _msg(_text: String) -> void:
 		pass
 
 	func _ticks(_n: int) -> void:

@@ -1,9 +1,19 @@
 import { extensionNumbers } from '../eex/handlers/extensions';
+import { createScriptedBattleDuel } from '../duel/scripted';
+import { createTrainingEex } from '../duel/training-eex';
 import { readEexInteger } from '../eex/handlers/operands';
-import { commitItemGrant } from '../eex/handlers/party';
+import {
+  commitItemGrant,
+  compareAttribute,
+  getItemHandler,
+  recordItem,
+  testPersonAttribute,
+  writePersonAttribute,
+} from '../eex/handlers/party';
 import {
   effectWait,
   inputWait,
+  type BattleRewardItem,
   type CommonContinuation,
   type CommonEffect,
   type CommonEexProtocol,
@@ -11,12 +21,14 @@ import {
   type CommonResult,
 } from '../eex/handlers/protocol';
 import { expandEexText, writeEexText } from '../eex/handlers/text';
+import { transfer, type TransferRules } from '../eex/handlers/transfer';
 import type { EexHandler, EexHost, EexInvocation } from '../eex/machine/host';
 import type { CampaignState } from '../state/records/campaign';
 import {
   CURRENT_PERSON,
   EV,
   GS,
+  NO_ITEM,
   NO_PERSON,
   SORTIE_EXCLUDED,
   SORTIE_FORCED,
@@ -32,13 +44,17 @@ import type { UnitPosition, UnitView } from '../state/records/unit';
 import {
   BATTLE_STATE,
   autoLevel,
+  battleSpeakerUnit,
   DEPLOYMENT_COUNT,
   deployBattlefield,
+  directionBits,
+  setDeploymentPosition,
   deploymentEntry as entry,
   equipCode,
   initializeUnit,
   maximumResource,
   placeDeploymentUnit,
+  resetBattleUnit,
   selectUnit,
   setUnitAi,
   deploymentBaseLevel,
@@ -50,10 +66,18 @@ import {
   battleMapId,
   decodeBattleMap,
   obstaclePatch,
+  type BattleMapDefinition,
 } from './map/map';
-import { BattleMovement, battleHomeSide } from './map/movement';
+import { BattleMovement, battleHomeSide, facingToward } from './map/movement';
 import { BattleActions } from './rules/actions';
+import { BattleProgression } from './rules/progression';
 import { BattleTurnMovement, sameCell } from './turns/movement';
+import type {
+  BattleLevelUp,
+  BattleMotion,
+  ObserveBattleMotion,
+} from './turns/motion';
+import type { BattleResultPanel, ObserveBattleResult } from './results';
 
 import {
   BattleStrategies,
@@ -61,15 +85,35 @@ import {
   type StrategyRecord,
 } from './rules/strategies';
 
+type BattleField = Pick<
+  BattleMapDefinition,
+  'id' | 'imageKey' | 'width' | 'height'
+>;
+
+interface BattleFieldCheckpoint {
+  readonly map: number;
+  readonly victory: string;
+  readonly goal: string;
+  readonly triggers: readonly number[];
+}
+
 export interface BattleHost extends EexHost<CampaignState, CommonEexProtocol> {
+  cancelDuel(game: CampaignState): void;
   isFieldReady(game: CampaignState): boolean;
+  field(game: CampaignState): BattleField | undefined;
+  objectiveText(game: CampaignState): string;
+  captureField(game: CampaignState): BattleFieldCheckpoint | undefined;
+  restoreField(game: CampaignState, value: unknown): void;
   strategyRules(
     game: CampaignState,
     controller?: StrategyController,
+    observeMotion?: ObserveBattleMotion,
+    observeResult?: ObserveBattleResult,
   ): BattleStrategies;
 }
 
 const SORTIE_LIMIT = 20;
+const MAP_ID = 0x510cfe;
 const DEPLOYMENT_PAGE = 0x500ad4;
 const CLIMATE = 0x496e21;
 const WEATHER_LEVEL = 0x496e22;
@@ -100,12 +144,6 @@ export const battleReplayPrompt = {
   text: '再玩一次吗？',
 } as const;
 
-function compare(actual: number, expected: number, mode: number): boolean {
-  if (mode === 0) return actual >= expected;
-  if (mode === 1) return actual < expected;
-  return actual === expected;
-}
-
 function countsAs(unit: UnitView, code: number): boolean {
   if (!unit.onMap) return false;
   let kind = unit.kind > 6 ? 0 : unit.kind;
@@ -130,10 +168,11 @@ function matchesCellUnit(
   return unit.slot === ((selector - 4) & 0xff);
 }
 
-function firstDeployedUnit(game: CampaignState, person: number) {
+function firstDeployedUnit(game: CampaignState, person: number, live = false) {
   for (let slot = 0; slot < UNIT_COUNT; ++slot) {
     const unit = game.unit(slot);
-    if (unit.onMap && unit.personId === person) return unit;
+    if (unit.onMap && unit.personId === person && (!live || unit.hp !== 0))
+      return unit;
   }
 }
 
@@ -242,7 +281,11 @@ const stageCondition: BattleHandler = {
         break;
       }
       case 0x3f:
-        test = compare(game.memory.r8(BATTLE_STATE + 2) + 1, a(0), a(1));
+        test = compareAttribute(
+          game.memory.r8(BATTLE_STATE + 2) + 1,
+          a(0),
+          a(1),
+        );
         break;
       case 0x40:
         test = game.memory.r8(BATTLE_STATE + 0x10) === (a(0) & 0xff);
@@ -269,7 +312,7 @@ const stageCondition: BattleHandler = {
           }
           ++count;
         }
-        test = compare(count & 0xff, a(1), a(2));
+        test = compareAttribute(count & 0xff, a(1), a(2));
       }
     }
     return { kind: 'complete', test };
@@ -283,6 +326,30 @@ const refreshed = {
   ...complete,
   effects: [{ kind: 'battle-refresh' }],
 } as const;
+
+function scriptedRemovalResult(
+  motions: readonly BattleMotion[],
+  effects: readonly CommonEffect[] = [],
+): CommonResult {
+  if (motions.length === 0)
+    return { ...refreshed, effects: [...effects, ...refreshed.effects] };
+  // Keep the script at the removing instruction until the retreat finishes.
+  return {
+    ...effectWait({ kind: 'battle-refresh' }),
+    effects: [
+      ...effects,
+      { kind: 'battle-motion', motions, authoredCamera: true },
+    ],
+  };
+}
+
+function scriptedStatusAnimation(status: number): number | undefined {
+  if (status & 0x80) return 0x2c;
+  if (status & 0x10) return 0x31;
+  if (status & 8) return 0x30;
+  if (status & 4) return 0x33;
+  if (status & 2) return 0x32;
+}
 
 function selectedOrFirst(
   game: CampaignState,
@@ -326,45 +393,14 @@ function orDefault(value: number, fallback = 0): number {
   return value === 0xffff ? fallback : value;
 }
 
-function directionBits(direction: number): number {
-  return [0x20, 8, 0x40, 0x10][direction & 0xff] ?? 0x40;
-}
-
 const testAttributes: BattleHandler = {
   execute(game, invocation) {
     const selector = operand(game, invocation, 0) & 0xffff;
     const attribute = operand(game, invocation, 1) & 0xff;
     const target = operand(game, invocation, 2) >>> 0;
     const mode = operand(game, invocation, 3) & 0xff;
-    function matches(personId: number, unit?: UnitView): boolean {
-      if (attribute === 7 || attribute === 8) {
-        if (!unit) return false;
-        return compare(
-          attribute === 7 ? unit.hp : unit.mp & 0xffff,
-          target,
-          mode,
-        );
-      }
-      const person = game.person(personId);
-      const { memory } = game;
-      if (attribute === 15) {
-        for (let slot = 0; slot < 3; ++slot) {
-          if (memory.r8(person.address + 0x2e + 3 * slot) === target) {
-            game.variables.setEv(4068, personId);
-            return true;
-          }
-        }
-        return false;
-      }
-      let value = 0;
-      if (attribute < 5) value = person.stat(attribute);
-      else if (attribute === 5) value = memory.r32(person.address + 0x1b);
-      else if (attribute === 6) value = memory.r16(person.address + 0x1f);
-      else if (attribute === 9) value = person.level;
-      else if (attribute >= 10)
-        value = memory.r8(person.address + 0x17 + attribute);
-      return compare(value, target, mode);
-    }
+    const matches = (person: number, unit?: UnitView) =>
+      testPersonAttribute(game, person, attribute, target, mode, unit);
     let test = false;
     if (selector < 0x400) {
       const slot = game.unitSlotOfPerson(selector);
@@ -498,22 +534,8 @@ const deploy: BattleHandler = {
 
 const deployPosition: BattleHandler = {
   execute(game, invocation) {
-    const { memory, variables } = game;
     const a = (i: number) => operand(game, invocation, i);
-    const slot = a(0);
-    const hidden = orDefault(a(4));
-    if (variables.ev(4057) !== 0xffff) {
-      const address = 0x507680 + 3 * slot;
-      memory.write(address, Uint8Array.of(a(1), a(2), hidden));
-      return complete;
-    }
-    if (slot < 0 || slot >= DEPLOYMENT_COUNT) return { kind: 'complete' };
-    const address = entry(slot);
-    if (memory.r32(address) === NO_PERSON || (memory.r8(address + 8) & 3) !== 0)
-      return { kind: 'complete' };
-    memory.w8(address + 4, a(1));
-    memory.w8(address + 5, a(2));
-    memory.w32(address + 8, (hidden !== 0 ? 4 : 0) | directionBits(a(3)));
+    setDeploymentPosition(game, a(0), a(1), a(2), a(3), a(4), false);
     return complete;
   },
 };
@@ -571,7 +593,7 @@ const camera: BattleHandler = {
   resume(_game, _invocation, _pending, reply) {
     return reply.kind === 'effect'
       ? { kind: 'complete' }
-      : { kind: 'reject', reason: 'Expected battle camera acknowledgement' };
+      : { kind: 'reject', reason: 'Expected battle effect acknowledgement' };
   },
 };
 
@@ -852,16 +874,71 @@ export function createBattleHost(
   mapIndex: unknown,
   deployment: DeploymentRules,
   strategies: readonly StrategyRecord[] = [],
+  observeResult?: ObserveBattleResult,
+  presentResults = false,
 ): BattleHost {
-  const ready = new WeakSet<CampaignState>();
+  const ready = new WeakMap<CampaignState, BattleField>();
   const objectives = new WeakMap<CampaignState, Set<number>>();
   const victoryText = new WeakMap<CampaignState, string>();
+  const goalText = new WeakMap<CampaignState, string>();
   const testAdjacent = adjacent(deployment);
+  const classGrowth = (id: number) => deployment.classes.get(id)?.growth;
+  const transferRules: TransferRules = {
+    levelUp: (game, person, levels) =>
+      levelUpPerson(game, person, levels, classGrowth),
+    growthSum: (game, person, stat) =>
+      personGrowthSum(game, game.person(person), stat, classGrowth),
+    onFieldWritten(game) {
+      if (ready.has(game)) new BattleMap(game.memory).rebuildOccupancy();
+    },
+  };
+  const actionsFor = (
+    game: CampaignState,
+    movement?: BattleMovement,
+    resultObserver = observeResult,
+    observeMotion?: ObserveBattleMotion,
+  ) =>
+    new BattleActions(
+      game,
+      deployment,
+      movement,
+      {},
+      undefined,
+      observeMotion,
+      resultObserver,
+    );
+  function postScriptedAction(
+    game: CampaignState,
+    effects: readonly CommonEffect[] = [],
+  ): CommonResult {
+    const motions: BattleMotion[] = [];
+    actionsFor(game, undefined, observeResult, (motion) =>
+      motions.push(motion),
+    ).postAction();
+    return scriptedRemovalResult(motions, effects);
+  }
+  const duel = createScriptedBattleDuel((game, slot, amount) => {
+    const levels: BattleLevelUp[] = [];
+    new BattleProgression(
+      game,
+      deployment,
+      new BattleMovement(game, deployment).effects,
+      (motion) => {
+        if (motion.kind === 'level-up') levels.push(motion);
+      },
+      strategies,
+    ).gainExp(game.unit(slot), amount);
+    return levels;
+  });
+  const training = createTrainingEex(deployment, duel.handler);
   type Walk = Extract<CommonContinuation, { kind: 'battle-scripted-walk' }>;
   type WalkResult = Extract<CommonResult, { kind: 'wait' | 'complete' }>;
-  const walkingRules = (game: CampaignState) => {
+  const walkingRules = (
+    game: CampaignState,
+    resultObserver = observeResult,
+  ) => {
     const movement = new BattleMovement(game, deployment);
-    const actions = new BattleActions(game, deployment, movement);
+    const actions = actionsFor(game, movement, resultObserver);
     return {
       movement: new BattleTurnMovement(game, movement, actions),
       items: actions.items,
@@ -993,7 +1070,7 @@ export function createBattleHost(
         return walk.mine
           ? showMineBlast(game, walk, walk.mine)
           : showWalk(game, walk);
-      const { movement, items } = walkingRules(game);
+      const { movement } = walkingRules(game);
       if (payload.kind === 'battle-walk') {
         const mine = movement.advanceScriptedWalk(
           game.unit(walk.slot),
@@ -1012,11 +1089,31 @@ export function createBattleHost(
       }
       const mine = walk.mine;
       if (payload.kind === 'battle-cell-effect' && mine?.itemId !== undefined) {
+        const motions: BattleResultPanel[] = [];
+        const { items } = walkingRules(
+          game,
+          presentResults
+            ? (event) => {
+                if (event.kind === 'result-panel' && event.panel)
+                  motions.push(event.panel);
+                observeResult?.(event);
+              }
+            : observeResult,
+        );
         const queued = [...mine.queued];
         for (const cell of items.resolveMineBlast(mine.cell, mine.itemId)) {
           if (!queued.some((other) => sameCell(cell, other))) queued.push(cell);
         }
-        return nextMineBlast(game, walk, queued);
+        const next = nextMineBlast(game, walk, queued);
+        return motions.length
+          ? {
+              ...next,
+              effects: [
+                { kind: 'battle-motion', motions },
+                ...(next.effects ?? []),
+              ],
+            }
+          : next;
       }
       return { kind: 'reject', reason: 'Unexpected battle movement effect' };
     },
@@ -1030,12 +1127,7 @@ export function createBattleHost(
           : selector;
       if (id >= 0x400) return { kind: 'complete' };
       const before = game.person(id).level;
-      levelUpPerson(
-        game,
-        id,
-        operand(game, invocation, 1) & 0xff,
-        (classId) => deployment.classes.get(classId)?.growth,
-      );
+      levelUpPerson(game, id, operand(game, invocation, 1) & 0xff, classGrowth);
       if (ready.has(game)) new BattleMap(game.memory).rebuildOccupancy();
       return { ...refreshed, changed: game.person(id).level !== before };
     },
@@ -1053,7 +1145,7 @@ export function createBattleHost(
       const id = battleMapId(operand(game, invocation, 4), variables.ev(4051));
       const definition = decodeBattleMap(mapIndex, id);
       variables.setEv(4051, 0);
-      memory.w16(0x510cfe, id);
+      memory.w16(MAP_ID, id);
       resetBattlefield(game);
       memory.w8(BATTLE_STATE + 3, memory.r8(SETTINGS + 0xa));
       const map = new BattleMap(memory);
@@ -1062,7 +1154,8 @@ export function createBattleHost(
       memory.fill(0x501ae2, 0x1e, 0xff);
       map.load(definition);
       deployBattlefield(game, map, deployment);
-      ready.add(game);
+      const { imageKey, width, height } = definition;
+      ready.set(game, Object.freeze({ id, imageKey, width, height }));
       return complete;
     },
     resume(game, invocation, pending, reply) {
@@ -1112,77 +1205,77 @@ export function createBattleHost(
         selector >= 0x400 && selector <= 0x402
           ? game.memory.r16(CURRENT_PERSON)
           : selector;
-      const attribute = operand(game, invocation, 1) & 0xff;
-      const mode = operand(game, invocation, 2) & 0xff;
-      const value = operand(game, invocation, 3);
-      if (id >= 0x400 || attribute > 15 || mode > 2)
-        return { kind: 'complete' };
-      const person = game.person(id);
-      if (attribute >= 10 && attribute <= 14) {
-        const ability = attribute - 10;
-        const before = person.ability(ability);
-        const result =
-          mode === 0
-            ? value >>> 0
-            : mode === 1
-              ? before + value
-              : Math.max(0, before - (value >>> 0));
-        person.setAbility(ability, Math.min(result, 100));
-      } else if (attribute < 7) {
-        const { memory } = game;
-        const isHp = attribute === 5;
-        const address =
-          person.address + 0x11 + 2 * attribute + (attribute === 6 ? 2 : 0);
-        const before = isHp ? memory.r32(address) : memory.r16(address);
-        const reduction = Math.min(before, value >>> 0);
-        if (id < 102 && person.army !== 0xff) {
-          const merit = 0x508400 + 14 * id + 2 * attribute;
-          const bonus = memory.r16s(merit);
-          const base =
-            attribute < 5
-              ? personGrowthSum(
-                  game,
-                  person,
-                  attribute,
-                  (cls) => deployment.classes.get(cls)?.growth,
-                ) + person.ability(attribute)
-              : memory.r16(address) - bonus;
-          const prior = person.army === 0 ? bonus : 0;
-          memory.w16(
-            merit,
-            mode === 0
-              ? (value & 0xffff) - base
-              : prior + (mode === 1 ? value : -reduction),
-          );
-        }
-        const result =
-          mode === 1
-            ? Math.min(before + value, 9999)
-            : Math.min(
-                mode === 2
-                  ? before - reduction
-                  : isHp
-                    ? value >>> 0
-                    : value & 0xffff,
-                isHp ? 0xffff : 9999,
-              );
-        if (isHp) memory.w32(address, result);
-        else memory.w16(address, result);
-      } else if (attribute === 7 || attribute === 8) {
-        const unit = selectedOrFirst(game, id);
-        if (!unit?.onMap) return { kind: 'complete' };
-        const before = attribute === 7 ? unit.hp : unit.mp;
-        const applied =
-          mode === 2 ? Math.max(0, before - (value >>> 0)) : value;
-        setResource(game, unit, attribute, applied, mode === 1 ? 1 : 2);
-        game.variables.setEv(4044, 0);
-      } else if (attribute === 15) {
-        if (mode === 1) {
-          const slot = game.unitSlotOfPerson(id);
-          if (slot >= 0) game.memory.w8(0x501a84 + slot, value);
-        } else person.face = mode === 0 ? value & 0xffff : 0;
-      }
+      const changed = writePersonAttribute(
+        game,
+        id,
+        operand(game, invocation, 1) & 0xff,
+        operand(game, invocation, 2) & 0xff,
+        operand(game, invocation, 3),
+        transferRules.growthSum,
+        (attribute, value, mode) => {
+          const unit = selectedOrFirst(game, id);
+          if (!unit?.onMap) return false;
+          const before = attribute === 7 ? unit.hp : unit.mp;
+          const modeAddress = game.variables.evAddress(4044);
+          game.memory.w8(modeAddress, mode);
+          setResource(game, unit, attribute, value, game.variables.ev(4044));
+          game.memory.w8(modeAddress, 0);
+          return before !== (attribute === 7 ? unit.hp : unit.mp);
+        },
+      );
+      if (changed === undefined) return { kind: 'complete' };
       new BattleMap(game.memory).rebuildOccupancy();
+      return refreshed;
+    },
+  };
+  const changeSide: BattleHandler = {
+    execute(game, invocation) {
+      const person = operand(game, invocation, 0) & 0xffff;
+      if (person === NO_PERSON) return { kind: 'complete' };
+      let unit: UnitView | undefined;
+      for (let slot = 0; slot < UNIT_COUNT; slot++) {
+        const candidate = game.unit(slot);
+        if (candidate.personId !== person || candidate.state === 0) continue;
+        unit = candidate;
+        break;
+      }
+      const side = operand(game, invocation, 1) & 0xff;
+      const kind = Math.min(side, 2);
+      if (!unit || unit.kind === kind) return { kind: 'complete' };
+
+      const first = [0, 20, 60][kind];
+      const end = [20, 60, UNIT_COUNT][kind];
+      let destination: UnitView | undefined;
+      if (unit.state !== 3) {
+        for (let slot = first; slot < end; slot++) {
+          const candidate = game.unit(slot);
+          if (candidate.state !== 0) continue;
+          destination = candidate;
+          break;
+        }
+        if (!destination) actionsFor(game).retreat(unit, false);
+      }
+
+      if (side === 0) {
+        game.setMembership(person, 0);
+        for (let slot = 0; slot < 3; slot++) {
+          const item = game.person(person).rawEquipment(slot);
+          if (item) recordItem(game, deployment.items.get(item.id), item.id);
+        }
+      } else if (unit.kind === 0) {
+        game.setMembership(person, 0xff);
+      }
+      if (destination && destination.slot !== unit.slot) {
+        const { memory } = game;
+        memory.copy(destination.address, unit.address, UNIT_SIZE);
+        destination.kind = side === 0xff ? 2 : side;
+        destination.ai = side === 0 ? 7 : 1;
+        memory.w32(destination.address + 8, NO_ITEM);
+        destination.setByte(4, destination.slot);
+        memory.w32(entry(destination.slot), memory.r32(unit.address));
+        resetBattleUnit(game, unit);
+        new BattleMap(memory).rebuildOccupancy();
+      }
       return refreshed;
     },
   };
@@ -1191,31 +1284,34 @@ export function createBattleHost(
       const a = (index: number) => operand(game, invocation, index) & 0xffff;
       const mode = orDefault(a(0));
       const map = new BattleMap(game.memory);
+      const place = (unit: UnitView, address: number): CommonResult => {
+        placeDeploymentUnit(game, map, unit, address, deployment);
+        return {
+          ...effectWait({
+            kind: 'battle-unit-appear',
+            slot: unit.slot,
+            cell: unit.position,
+          }),
+          effects: refreshed.effects,
+        };
+      };
       if (mode === 1) {
         const slot = a(2) & 0xff;
-        if (slot < UNIT_COUNT && game.unit(slot).state === 1) {
-          placeDeploymentUnit(
-            game,
-            map,
-            game.unit(slot),
-            entry(slot),
-            deployment,
-          );
-          return refreshed;
-        }
+        if (slot < UNIT_COUNT && game.unit(slot).state === 1)
+          return place(game.unit(slot), entry(slot));
       } else if (mode === 0) {
         const unit = selectUnit(game, a(1));
         if (unit && !unit.onMap) {
           for (let index = 0; index < DEPLOYMENT_COUNT; ++index) {
             const address = entry(index);
             if (game.memory.r16(address) !== unit.personId) continue;
-            placeDeploymentUnit(game, map, unit, address, deployment);
-            return refreshed;
+            return place(unit, address);
           }
         }
       }
       return { kind: 'complete' };
     },
+    resume: camera.resume,
   };
   const unitAttributes: BattleHandler = {
     execute(game, invocation) {
@@ -1260,29 +1356,97 @@ export function createBattleHost(
       const hp = operand(game, invocation, 11) >>> 0;
       const mp = a(12);
       const resourceMode = game.variables.ev(4044);
-      for (const unit of units) {
-        if (index < 6 && buff !== 0xffff)
-          unit.setBuff(index, buff === 2 ? 6 : buff === 1 ? 3 : buff & 0xff);
-        if (status !== 0xffff)
+      const effects: CommonEffect[] = [];
+      const animateTogether = mode === 2 && game.variables.ev(4043) === 0;
+      const presentAttribute = (cell: UnitPosition, id?: number) => {
+        if (scrolls(game)) effects.push({ kind: 'battle-camera', cell });
+        if (id !== undefined && id !== 0xff)
+          effects.push({
+            kind: 'battle-cell-effect',
+            animation: 'meff',
+            cell,
+            id,
+            authoredCamera: true,
+          });
+      };
+      const presentGroup = (id?: number) => {
+        if (units.length && id !== undefined && id !== 0xff)
+          effects.push({
+            kind: 'battle-group-effect',
+            cells: units.map((unit) => unit.position),
+            id,
+          });
+      };
+      // Rectangular buffs and status effects prepare the strategy target list used by later AI scoring.
+      const group =
+        mode === 2 && ((index < 7 && buff !== 0xffff) || status !== 0xffff)
+          ? new BattleStrategies(game, deployment, strategies)
+          : undefined;
+      if (index < 7 && buff !== 0xffff) {
+        group?.scriptedCast(0, 0, units);
+        if (index < 6) {
+          const value = buff === 2 ? 6 : buff === 1 ? 3 : buff & 0xff;
+          const animation = 0x43e776 + 2 * index;
+          if (animateTogether) {
+            const id =
+              value === 0 || value === 6
+                ? game.memory.r8(animation + Number(value === 6))
+                : 0x2c;
+            presentGroup(id);
+          }
+          for (const unit of units) {
+            if (!animateTogether) {
+              const previous = unit.buff(index);
+              const id =
+                previous === value
+                  ? undefined
+                  : game.memory.r8(animation + Number(value > previous));
+              presentAttribute(unit.position, id);
+            }
+            unit.setBuff(index, value);
+          }
+        }
+      }
+      if (status !== 0xffff) {
+        group?.scriptedCast(0, 0, units);
+        const id = scriptedStatusAnimation(status);
+        if (animateTogether) presentGroup(id);
+        for (const unit of units) {
+          if (!animateTogether) presentAttribute(unit.position, id);
           for (let field = 0; field < 4; ++field)
             if ((status & (2 << field)) !== 0)
               unit.status =
                 (status & 0x80) !== 0
                   ? unit.status & ~(3 << (field * 2))
                   : unit.status | game.memory.r8(0x4240ce + field);
+        }
+      }
+      for (const unit of units) {
         if (hp !== 0) setResource(game, unit, 7, hp, resourceMode);
         if (mp !== 0) setResource(game, unit, 8, mp, resourceMode);
       }
-      new BattleActions(game, deployment).postAction();
-      return refreshed;
+      return postScriptedAction(game, effects);
     },
+    resume: camera.resume,
   };
   const remove: BattleHandler = {
     execute(game, invocation) {
       const a = (index: number) => operand(game, invocation, index) & 0xffff;
-      const actions = new BattleActions(game, deployment);
+      const motions: BattleMotion[] = [];
+      const actions = actionsFor(game, undefined, observeResult, (motion) =>
+        motions.push(motion),
+      );
       const map = new BattleMap(game.memory);
       const silent = invocation.instruction.op === 0x31;
+      const animated = !silent && orDefault(a(7)) !== 0;
+      const retreat = (unit: UnitView) => {
+        if (!silent) unit.flags |= 0x80;
+        try {
+          actions.retreat(unit, silent, animated);
+        } finally {
+          if (!silent) unit.flags &= ~0x80;
+        }
+      };
       if (a(0) === 0 || (!silent && a(0) === 0xffff)) {
         const selector = a(1);
         const slot = game.memory.r8(0x500ac0);
@@ -1293,10 +1457,7 @@ export function createBattleHost(
               ? game.unit(slot)
               : undefined
             : selectUnit(game, selector);
-        if (unit) {
-          actions.retreat(unit, silent);
-          if (!silent) unit.flags &= ~0x80;
-        }
+        if (unit) retreat(unit);
       } else {
         const [x1, y1, x2, y2] = [2, 3, 4, 5].map((index) => a(index) & 0xff);
         const kind = orDefault(a(6), 6);
@@ -1306,14 +1467,13 @@ export function createBattleHost(
             if (slot >= UNIT_COUNT) continue;
             const unit = game.unit(slot);
             if (!countsAs(unit, kind)) continue;
-            actions.retreat(unit, silent);
-            if (!silent) unit.flags &= ~0x80;
+            retreat(unit);
           }
         }
       }
-      map.rebuildOccupancy();
-      return refreshed;
+      return scriptedRemovalResult(motions);
     },
+    resume: camera.resume,
   };
   function reviveUnit(
     game: CampaignState,
@@ -1338,7 +1498,6 @@ export function createBattleHost(
       );
       const map = new BattleMap(memory);
       initializeUnit(game, map, deployment, unit, address, origin);
-      map.rebuildOccupancy();
       return true;
     }
     return false;
@@ -1354,9 +1513,17 @@ export function createBattleHost(
           : slot < UNIT_COUNT
             ? game.unit(slot)
             : undefined;
-      return unit && reviveUnit(game, unit, { x: a(3), y: a(4) }, a(5))
+      if (!unit || !reviveUnit(game, unit, { x: a(3), y: a(4) }, a(5)))
+        return { kind: 'complete' };
+      return {
+        ...effectWait({ kind: 'battle-camera', cell: unit.position }),
+        effects: [{ kind: 'audio', channel: 'se', id: 0xf }],
+      };
+    },
+    resume(_game, _invocation, _pending, reply) {
+      return reply.kind === 'effect'
         ? refreshed
-        : { kind: 'complete' };
+        : { kind: 'reject', reason: 'Expected revival camera acknowledgement' };
     },
   };
 
@@ -1426,26 +1593,104 @@ export function createBattleHost(
       return refreshed;
     },
   };
+  const itemGrant = getItemHandler(
+    deployment.items,
+    (game, invocation, item) => {
+      const flag = operand(game, invocation, 2) & 0xffff;
+      if (flag === 0 || flag === 0xffff) return;
+      const person = operand(game, invocation, 3) & 0xffff;
+      let recipient: UnitView | undefined;
+      if (person < 0x400) {
+        for (let slot = 0; slot < UNIT_COUNT; ++slot) {
+          const unit = game.unit(slot);
+          if (unit.personId === person && unit.active) {
+            recipient = unit;
+            break;
+          }
+        }
+      } else if (person < 0x403) {
+        const slot = game.memory.r8(0x500ac0);
+        if (slot < UNIT_COUNT) {
+          const unit = game.unit(slot);
+          if (unit.onMap && game.memory.r16(CURRENT_PERSON) === unit.personId)
+            recipient = unit;
+        }
+      }
+      if (!recipient) return;
+      const cell = recipient.position;
+      return {
+        kind: 'battle-item-lift',
+        slot: recipient.slot,
+        facing: recipient.facing,
+        cell,
+        focus: (game.variables.ev(4087) & 0xff) === 0 ? cell : undefined,
+        icon: item.icon ?? item.id,
+      };
+    },
+  );
   const reward: BattleHandler = {
     execute(game, invocation) {
       const average = game.partyAverageLevel();
-      game.gold += (operand(game, invocation, 0) >>> 0) + (average + 7) * 100;
+      const gold = (operand(game, invocation, 0) >>> 0) + (average + 7) * 100;
+      const items: BattleRewardItem[] = [];
       for (let index = 1; index <= 5; index += 2) {
         const id = operand(game, invocation, index) & 0xffff;
         if (id === 0xffff) continue;
         const item = deployment.items.get(id & 0xff);
+        items.push({
+          id,
+          level:
+            orDefault(operand(game, invocation, index + 1) & 0xffff) & 0xff,
+          name: item?.name ?? '',
+          icon: item && (item.icon ?? item.id),
+          consumable: item?.category_code === 3,
+        });
+      }
+      const mode = orDefault(operand(game, invocation, 7) & 0xffff);
+      const track = 9 + 2;
+      game.memory.w8(GS + 4, track);
+      return {
+        ...effectWait(
+          { kind: 'battle-reward', gold, mode, items },
+          { kind: 'battle-reward', gold, average, items },
+        ),
+        effects: [{ kind: 'audio', channel: 'bgm', id: track }],
+      };
+    },
+    resume(game, _invocation, pending, reply) {
+      if (reply.kind !== 'effect' || reply.payload.kind !== 'done')
+        return {
+          kind: 'reject',
+          reason: 'Expected reward screen acknowledgement',
+        };
+      const reward = pending.continuation;
+      if (reward?.kind !== 'battle-reward')
+        return { kind: 'fault', reason: 'Missing battle reward continuation' };
+      game.gold += reward.gold >>> 0;
+      for (const { id, level: requestedLevel, consumable } of reward.items) {
+        const item = deployment.items.get(id & 0xff);
         if (!item) continue;
-        let level =
-          orDefault(operand(game, invocation, index + 1) & 0xffff) & 0xff;
-        if (item.category_code <= 1 && level === 0)
-          level = autoLevel(average, item.treasure);
-        if (item.category_code === 3)
-          game.inventory.changeConsumables(item.id, level + 1);
+        const level =
+          item.category_code <= 1 && requestedLevel === 0
+            ? autoLevel(reward.average, item.treasure)
+            : requestedLevel;
+        if (consumable) game.inventory.changeConsumables(item.id, level + 1);
         commitItemGrant(game, item, id, level);
       }
       return complete;
     },
   };
+  type ScriptedTurn = Extract<CommonContinuation, { kind: 'battle-turn' }>;
+  function finishTurn(game: CampaignState, turn: ScriptedTurn): CommonResult {
+    game.unit(turn.slot).facing = turn.facing;
+    const effects: CommonEffect[] = [];
+    if (turn.sound) effects.push({ kind: 'audio', channel: 'se', id: 6 });
+    effects.push({ kind: 'battle-refresh' });
+    return turn.wait
+      ? { ...effectWait({ kind: 'battle-turn-wait' }), effects }
+      : { ...complete, effects };
+  }
+
   const faceUnit: BattleHandler = {
     execute(game, invocation) {
       const a = (index: number) => operand(game, invocation, index);
@@ -1453,26 +1698,43 @@ export function createBattleHost(
       if (!unit?.onMap) return { kind: 'complete' };
       const selector = a(1) & 0xffff;
       let direction = a(2) & 0xff;
-      if (selector !== 0xffff) {
+      if (selector === 0xffff) {
+        if (direction === unit.facing) return { kind: 'complete' };
+      } else {
         const target = selectedOrFirst(game, selector);
         if (!target?.onMap) return { kind: 'complete' };
-        const origin = unit.position;
-        const cell = target.position;
-        direction =
-          cell.x === origin.x
-            ? cell.y > origin.y
-              ? 2
-              : 0
-            : cell.x > origin.x
-              ? 1
-              : 3;
+        direction = facingToward(unit.position, target.position);
         if (direction === unit.facing) return { kind: 'complete' };
         const back = a(3) & 0xffff;
         if (back > 0 && back < 0x8000) direction = (direction + 2) & 3;
       }
-      if (direction === unit.facing) return { kind: 'complete' };
-      unit.facing = direction;
-      return refreshed;
+      const turn: ScriptedTurn = {
+        kind: 'battle-turn',
+        slot: unit.slot,
+        facing: direction,
+        sound: selector !== 0xffff || game.memory.r8(0x500ad7) !== 2,
+        wait: a(5) !== 0,
+      };
+      if (a(4) === 0) return finishTurn(game, turn);
+      return effectWait(
+        {
+          kind: 'battle-turn-wait',
+          focus:
+            (game.variables.ev(4087) & 0xff) === 0 ? unit.position : undefined,
+        },
+        turn,
+      );
+    },
+    resume(game, _invocation, pending, reply) {
+      if (reply.kind !== 'effect' || reply.payload.kind !== 'done')
+        return {
+          kind: 'reject',
+          reason: 'Expected scripted turn acknowledgement',
+        };
+      const turn = pending.continuation;
+      return turn?.kind === 'battle-turn'
+        ? finishTurn(game, turn)
+        : { kind: 'complete' };
     },
   };
   const objectiveTest: BattleHandler = {
@@ -1535,12 +1797,16 @@ export function createBattleHost(
   };
   const goal: BattleHandler = {
     execute(game, { instruction }) {
-      const text = victoryText.get(game) || String(instruction.args[0] ?? '');
+      const message = String(instruction.args[0] ?? '');
+      goalText.set(game, message);
+      const text = victoryText.get(game) || message;
       const limit = game.memory.r8(BATTLE_STATE + 3);
       return inputWait({
-        kind: 'message',
+        kind: 'dialogue',
         text: limit ? `${text}\n回合限制：${limit}回合` : text,
-        style: 2,
+        speaker: null,
+        style: 0,
+        layout: 'battle-goal',
       });
     },
     resume(_game, _invocation, _pending, reply) {
@@ -1558,18 +1824,38 @@ export function createBattleHost(
         0,
       );
       const flag = orDefault(operand(game, invocation, 4) & 0xffff);
-      if (rectangle === -1) return { kind: 'complete' };
-      if (flag === 0) {
+      const stored = memory.r8(BATTLE_STATE + 8) === 1;
+      if (rectangle === -1 && !stored && !flag) return { kind: 'complete' };
+      const area =
+        rectangle === -1 ? memory.r32(BATTLE_STATE + 0xc) : rectangle;
+      if (rectangle !== -1 && flag === 0) {
         memory.w32(BATTLE_STATE + 0xc, rectangle);
         memory.w8(BATTLE_STATE + 8, 1);
-        return complete;
-      }
-      if (memory.r8(BATTLE_STATE + 8) !== 1) {
+      } else if (rectangle !== -1 && !stored) {
         memory.w32(BATTLE_STATE + 0xc, 0);
-        return complete;
       }
-      return { kind: 'complete' };
+      const map = new BattleMap(memory);
+      if (!map.width || !map.height) return complete;
+      const corner = (value: number) => ({
+        x: Math.min(value & 0xff, map.width - 1),
+        y: Math.min((value >>> 8) & 0xff, map.height - 1),
+      });
+      const from = corner(area);
+      const to = corner(area >>> 16);
+      if (from.x > to.x || from.y > to.y) return complete;
+      const mid = (a: number, b: number) =>
+        b - a > 2 ? a + Math.ceil((b - a) / 2) : a;
+      return effectWait({
+        kind: 'battle-goal-area',
+        from,
+        to,
+        focus:
+          (game.variables.ev(4087) & 0xff) === 0
+            ? { x: mid(from.x, to.x), y: mid(from.y, to.y) }
+            : undefined,
+      });
     },
+    resume: camera.resume,
   };
   const adjustTurnLimit: BattleHandler = {
     execute(game, invocation) {
@@ -1640,7 +1926,7 @@ export function createBattleHost(
   };
   const scriptedCast: BattleHandler = {
     execute(game, { instruction }) {
-      const [power = 0, id = 0, , ...fields] = extensionNumbers(
+      const [power = 0, id = 0, camera = 0, ...fields] = extensionNumbers(
         game,
         instruction,
       );
@@ -1648,6 +1934,8 @@ export function createBattleHost(
       const map = new BattleMap(game.memory);
       const targets: UnitView[] = [];
       const sub = instruction.ext?.sub;
+      const shown: UnitPosition[] = [];
+      let focus: UnitPosition | undefined;
       if (sub === 1) {
         for (const person of fields) {
           if (person < 0 || person >= 0x400) continue;
@@ -1655,6 +1943,8 @@ export function createBattleHost(
           if (unit?.onMap) targets.push(unit);
           if (targets.length === UNIT_COUNT) break;
         }
+        focus = targets[0]?.position;
+        shown.push(...targets.map((target) => target.position));
       } else {
         const [side = 0, ...coordinates] = fields;
         const cells: { x: number; y: number }[] = [];
@@ -1674,9 +1964,12 @@ export function createBattleHost(
             for (let x = x1; x <= x2 && cells.length < 120; ++x)
               cells.push({ x, y });
         }
-        if (cells[0]?.y !== 0xff) {
+        const first = cells[0];
+        if (first && first.x !== 0xff && first.y !== 0xff) {
+          focus = first;
           for (const cell of cells) {
             if (cell.x === 0xff) break;
+            shown.push(cell);
             const slot = map.slotAt(cell);
             if (slot >= UNIT_COUNT) continue;
             const unit = game.unit(slot);
@@ -1685,18 +1978,60 @@ export function createBattleHost(
           }
         }
       }
+      const health = targets.map((target) => target.hp);
       new BattleStrategies(game, deployment, strategies).scriptedCast(
         id,
         power,
         targets,
       );
-      return targets.length ? refreshed : complete;
+      if (!focus) return complete;
+      const effects: CommonEffect[] = [];
+      if (camera && (game.variables.ev(4087) & 0xff) === 0)
+        effects.push({ kind: 'battle-camera', cell: focus });
+      effects.push({
+        kind: 'battle-group-effect',
+        id,
+        cells: shown,
+        ...(power
+          ? {
+              impacts: targets.map((target, index) => ({
+                slot: target.slot,
+                recovery: power > 0,
+                cell: target.position,
+                change: target.hp - health[index],
+              })),
+            }
+          : {}),
+      });
+      if (targets.length) effects.push(...refreshed.effects);
+      return { ...complete, effects };
     },
   };
-  const presentation: BattleHandler = {
-    execute() {
-      return { kind: 'complete' };
+  const unitPose: BattleHandler = {
+    execute(game, invocation) {
+      const a = (index: number) => operand(game, invocation, index) & 0xffff;
+      const action = a(1);
+      if (action === 0xffff) return { kind: 'complete' };
+      const unit = selectedOrFirst(game, a(0));
+      if (!unit?.onMap) return { kind: 'complete' };
+      const code = action & 0xff;
+      const waits = code !== 0 && code !== 11;
+      return effectWait({
+        kind: 'battle-unit-pose',
+        slot: unit.slot,
+        facing: unit.facing,
+        action: code,
+        focus:
+          (game.variables.ev(4087) & 0xff) === 0 ? unit.position : undefined,
+        preTicks: waits && a(2) !== 0 ? 8 : 0,
+        postTicks: waits && a(3) !== 0 ? 8 : 0,
+      });
     },
+    resume: camera.resume,
+  };
+  const startBanner: BattleHandler = {
+    execute: () => effectWait({ kind: 'battle-start' }),
+    resume: camera.resume,
   };
 
   function setResource(
@@ -1728,6 +2063,19 @@ export function createBattleHost(
     else unit.mp = next;
   }
 
+  const spriteChange: BattleHandler = {
+    execute(game, invocation) {
+      const result = common
+        .handler(invocation.instruction)
+        ?.execute(game, invocation) ?? {
+        kind: 'fault',
+        reason: 'Missing sprite change handler',
+      };
+      if (result.kind !== 'complete' || !ready.has(game)) return result;
+      new BattleMap(game.memory).rebuildOccupancy();
+      return refreshed;
+    },
+  };
   const classChange: BattleHandler = {
     execute(game, invocation) {
       const result = common
@@ -1747,20 +2095,88 @@ export function createBattleHost(
   };
   return {
     isFieldReady: (game) => ready.has(game),
-    strategyRules(game, controller) {
+    endScenario: (game) => new BattleMap(game.memory).clearObstacleOrder(),
+    field: (game) => ready.get(game),
+    objectiveText: (game) =>
+      expandEexText(game, victoryText.get(game) || goalText.get(game) || ''),
+    captureField(game) {
+      const field = ready.get(game);
+      if (!field) return undefined;
+      return {
+        map: field.id,
+        victory: victoryText.get(game) ?? '',
+        goal: goalText.get(game) ?? '',
+        triggers: Array.from(objectives.get(game) ?? []),
+      };
+    },
+    restoreField(game, value) {
+      const saved = value as Partial<BattleFieldCheckpoint> | null;
+      if (
+        !saved ||
+        saved.map !== game.memory.r16(MAP_ID) ||
+        typeof saved.victory !== 'string' ||
+        typeof saved.goal !== 'string' ||
+        !Array.isArray(saved.triggers) ||
+        saved.triggers.length > 2 ||
+        saved.triggers.some(
+          (trigger) => trigger !== 0x42 && trigger !== 0x43,
+        ) ||
+        new Set(saved.triggers).size !== saved.triggers.length
+      )
+        throw new TypeError('Invalid battle field checkpoint');
+
+      const { id, imageKey, width, height } = decodeBattleMap(
+        mapIndex,
+        saved.map,
+      );
+      const field = { id, imageKey, width, height };
+      if (!new BattleMap(game.memory).matchesCheckpoint(field))
+        throw new TypeError('Invalid battle map memory');
+
+      ready.set(game, Object.freeze(field));
+      victoryText.set(game, saved.victory);
+      goalText.set(game, saved.goal);
+      objectives.set(game, new Set(saved.triggers));
+    },
+    strategyRules(
+      game,
+      controller,
+      observeMotion,
+      resultObserver = observeResult,
+    ) {
       const movement = new BattleMovement(game, deployment);
       const moves = new BattleTurnMovement(
         game,
         movement,
-        new BattleActions(game, deployment, movement),
+        new BattleActions(
+          game,
+          deployment,
+          movement,
+          {},
+          undefined,
+          observeMotion,
+          resultObserver,
+        ),
       );
-      return new BattleStrategies(game, deployment, strategies, movement, {
-        // Synchronous callers may supply their choices. Player casts yield them.
-        moveSelect: () => false,
-        scriptedMove: (unit, goal, facing) =>
-          moves.scriptedMove(unit, goal, facing),
-        ...controller,
-      });
+      return new BattleStrategies(
+        game,
+        deployment,
+        strategies,
+        movement,
+        {
+          // Synchronous callers may supply their choices. Player casts yield them.
+          moveSelect: () => false,
+          scriptedMove: (unit, goal, facing) =>
+            moves.scriptedMove(unit, goal, facing),
+          ...controller,
+        },
+        observeMotion,
+        resultObserver,
+      );
+    },
+    cancelDuel(game) {
+      training.cancel(game);
+      duel.cancel(game);
     },
     handler(instruction) {
       switch (instruction.op) {
@@ -1806,24 +2222,58 @@ export function createBattleHost(
         case 0x15:
           return {
             execute(game, invocation) {
-              return inputWait({
-                kind: 'dialogue',
-                text: expandEexText(
-                  game,
-                  String(invocation.instruction.args[2] ?? ''),
-                ),
-                speaker: operand(game, invocation, 1) & 0xffff,
-                style: 0,
-              });
+              const speaker = operand(game, invocation, 1) & 0xffff;
+              if (speaker === NO_PERSON) return complete;
+              const focusSelector = operand(game, invocation, 0) & 0xffff;
+              const selected = selectUnit(game, focusSelector);
+              const focus = selected?.onMap
+                ? selected
+                : (firstDeployedUnit(game, focusSelector, true) ??
+                  firstDeployedUnit(game, speaker, true));
+              const unit = battleSpeakerUnit(game, speaker);
+              return inputWait(
+                {
+                  kind: 'dialogue',
+                  text: expandEexText(
+                    game,
+                    String(invocation.instruction.args[2] ?? ''),
+                  ),
+                  speaker,
+                  style: 0,
+                  ...(unit && {
+                    battleAnchor: {
+                      person: unit.personId,
+                      ...(unit.onMap && { cell: unit.position }),
+                    },
+                  }),
+                },
+                undefined,
+                focus && (game.variables.ev(4087) & 0xff) === 0
+                  ? [
+                      {
+                        kind: 'battle-camera',
+                        cell: focus.position,
+                        dialogueFocus: true,
+                      },
+                    ]
+                  : undefined,
+              );
             },
             resume: goal.resume,
           };
         case 0x36:
           return testAttributes;
+        case 0x35:
+        case 0x75:
+          return spriteChange;
         case 0x38:
           return attributes;
         case 0x39:
           return levelUp;
+        case 0x3b:
+          return changeSide;
+        case 0x3d:
+          return itemGrant;
         case 0x3e:
           return equipment;
         case 0x25:
@@ -1860,18 +2310,17 @@ export function createBattleHost(
         case 0x4f:
           return faceUnit;
         case 0x50:
+          return unitPose;
         case 0x5a:
-          return presentation;
+          return startBanner;
         case 0x51:
           return restoreUnits;
         case 0x52:
           return classChange;
         case 0x54:
           return {
-            execute(game) {
-              new BattleActions(game, deployment).postAction();
-              return refreshed;
-            },
+            execute: (game) => postScriptedAction(game),
+            resume: camera.resume,
           };
         case 0x55:
           return revive;
@@ -1887,10 +2336,26 @@ export function createBattleHost(
           return adjustTurnLimit;
         case 0x5e:
           return testActionPair;
+        case 0x5f:
+        case 0x60:
+        case 0x61:
+        case 0x62:
+        case 0x63:
+        case 0x64:
+        case 0x65:
+        case 0x66:
+          return duel.handler;
+        case 0x68:
+          return training.handler;
         case 0x6b:
           return cellAnimation;
         case 0x6d:
           return moveRelative;
+        case 0x78:
+          return {
+            execute: (game, invocation) =>
+              transfer(game, invocation, transferRules),
+          };
         case 0x72:
           if (instruction.ext && [1, 2, 3].includes(instruction.ext.sub))
             return scriptedCast;

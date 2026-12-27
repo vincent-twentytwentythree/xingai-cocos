@@ -130,3 +130,18 @@ it('holds the script wait and stops the current sound when the stage is cancelle
   expect(stop).toHaveBeenCalledOnce();
   expect(release).toHaveBeenCalledOnce();
 });
+
+it('releases a scoped duel sound on cancellation and keeps the current BGM', async () => {
+  const { playback, bgm, stage, effect, stop, release } = fixture();
+  await bgm(10);
+  await playback.apply(
+    { kind: 'audio', channel: 'se', id: 36 },
+    stage.signal,
+    true,
+  );
+  stage.abort();
+  expect(effect).toHaveBeenCalledOnce();
+  expect(stop).toHaveBeenCalledOnce();
+  expect(release).toHaveBeenCalledOnce();
+  expect(playback.currentTrack).toBe(10);
+});

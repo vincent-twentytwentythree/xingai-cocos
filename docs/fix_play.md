@@ -142,7 +142,7 @@ Read the reference [player guide](../../xingai-godot/docs/PLAYING.md), [architec
 
 ### M9 — Prove all 249 scenarios and connected routes
 
-Generate a report from the inventory. Each row must include the source digest, kind, ID, entry fixture and predecessor, input tape, random source, expected checkpoints, observed checkpoints, next scenario or terminal state, uncovered branches, comparison result, evidence paths and first failure.
+Generate a report from the inventory using the [scenario replay evidence contract](scenarios/EVIDENCE.md). Each row must include the source digest, kind, ID, entry fixture and predecessor, input tape, random source, expected checkpoints, observed checkpoints, next scenario or terminal state, uncovered branches, comparison result, evidence paths and first failure.
 
 | Status | Evidence required |
 | --- | --- |
@@ -205,7 +205,8 @@ The inventory command is available. The remaining commands below are planned int
 | `npm run xingai:import -- --source ../xingai-godot/game/assets` | Stage and verify local bundles. |
 | `npm run xingai:preview` | Resolve the original scene on the running Creator preview server. |
 | `npm run play` | Check the Web export and serve it on loopback with a clickable URL. |
-| `npm run xingai:compare -- --scenario R_000` | Replay one recorded fixture and report the earliest difference. |
+| `npm run xingai:compare -- --scenario R_000` | Compare one scenario's recorded evidence and report the earliest difference. |
+| `npm run xingai:compare -- --batch opening` | Compare every scenario in the opening batch. |
 | `npm run xingai:compare -- --all` | Compare all indexed scenarios and fail on incomplete evidence. |
 | `npm run xingai:browser` | Check visible frames, input, startup errors, network failures and persistence. |
 | `npm run xingai:report` | Publish local coverage counts and evidence references, grouped by kind and route. |

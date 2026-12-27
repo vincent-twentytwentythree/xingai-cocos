@@ -6,6 +6,7 @@ import {
 } from '../../state/records/growth';
 import {
   CURRENT_PERSON,
+  EV,
   GS,
   NO_ITEM,
   NO_PERSON,
@@ -44,10 +45,44 @@ export interface DeploymentRules {
   readonly items: ReadonlyMap<number, EexItem>;
   readonly families: ReadonlyMap<number, BattleFamily>;
   readonly skills?: readonly BattleSkill[];
+  readonly texts?: readonly (string | null)[];
 }
 
 export function deploymentEntry(slot: number): number {
   return 0x494fd4 + 16 * slot;
+}
+
+export function directionBits(direction: number): number {
+  return [0x20, 8, 0x40, 0x10][direction & 0xff] ?? 0x40;
+}
+
+export function setDeploymentPosition(
+  game: CampaignState,
+  slot: number,
+  x: number,
+  y: number,
+  direction: number,
+  hidden: number,
+  story: boolean,
+): void {
+  const { memory } = game;
+  const hide = hidden === 0xffff ? 0 : hidden;
+  const mode = story ? memory.r16(EV + 4 * 4057) : game.variables.ev(4057);
+  if (mode !== 0xffff) {
+    const address = 0x507680 + 3 * slot;
+    const coordinates = (x & 0xff) | ((y & 0xff) << 8);
+    if (story)
+      memory.w32(address, coordinates | ((hide & 0xff) << 16) | 0xff000000);
+    else memory.write(address, Uint8Array.of(x, y, hide));
+    return;
+  }
+  if (slot < 0 || slot >= DEPLOYMENT_COUNT) return;
+  const address = deploymentEntry(slot);
+  if (memory.r32(address) === NO_PERSON || (memory.r32(address + 8) & 3) !== 0)
+    return;
+  memory.w8(address + 4, x);
+  memory.w8(address + 5, y);
+  memory.w32(address + 8, (hide !== 0 ? 4 : 0) | directionBits(direction));
 }
 
 export function deploymentBaseLevel(game: CampaignState): number {
@@ -390,6 +425,13 @@ export function selectUnit(
   }
 }
 
+export function battleSpeakerUnit(game: CampaignState, person: number) {
+  const selected = selectUnit(game, person);
+  if (selected || person < 0 || person >= 0x400) return selected;
+  const slot = game.unitSlotOfPerson(person);
+  return slot < 0 ? undefined : game.unit(slot);
+}
+
 function setAi(
   game: CampaignState,
   unit: UnitView,
@@ -445,12 +487,25 @@ export function resetBattlefield(game: CampaignState): void {
   game.random.seed = Math.trunc(performance.now()) & 0x7fffffff;
   memory.w8(GS + 5, memory.r8(BATTLE_STATE));
   memory.w8(0x4b4234, 0);
+  memory.w8(0x500ac0, NO_ITEM);
   memory.w8(BATTLE_STATE + 5, 0);
   memory.w16(BATTLE_STATE + 1, 0);
   memory.fill(BATTLE_STATE + 8, 9, 0);
   memory.fill(BATTLE_STATE + 0x4fc, 8, 0);
   memory.w8(0x501ae1, 0);
   memory.fill(0x501ae2, 0x1e, 0xff);
+}
+
+export function resetBattleUnit(game: CampaignState, unit: UnitView): void {
+  unit.setByte(4, unit.slot);
+  unit.state = 0;
+  unit.setByte(0x2f, 0);
+  game.memory.w16(unit.address + 0xd, 0);
+  unit.personId = -1;
+  unit.position = { x: NO_ITEM, y: NO_ITEM };
+  unit.target = NO_ITEM;
+  game.memory.w32(unit.address + 0x20, NO_PERSON);
+  unit.setByte(0x1f, 1);
 }
 
 export function deployBattlefield(
@@ -465,17 +520,7 @@ export function deployBattlefield(
   const units = Array.from({ length: UNIT_COUNT }, (_, slot) =>
     game.unit(slot),
   );
-  for (const unit of units) {
-    unit.setByte(4, unit.slot);
-    unit.state = 0;
-    unit.setByte(0x2f, 0);
-    memory.w16(unit.address + 0xd, 0);
-    unit.personId = -1;
-    unit.position = { x: NO_ITEM, y: NO_ITEM };
-    unit.target = NO_ITEM;
-    memory.w32(unit.address + 0x20, NO_PERSON);
-    unit.setByte(0x1f, 1);
-  }
+  for (const unit of units) resetBattleUnit(game, unit);
 
   const nextSlot = [0, 20, 60];
   for (let index = 0; index < DEPLOYMENT_COUNT; ++index) {

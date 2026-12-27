@@ -195,6 +195,21 @@ async function verify(browser, name, url, output) {
   assert.deepEqual((await state()).emitted, []);
   await mouse('mouseReleased', settingsPoint);
   await waitFor(`xingaiProbe().emitted[0] === 'settings'`, 'mouse command');
+  await waitFor(
+    "!!document.querySelector('[data-xingai-title-settings][open]')",
+    'title settings',
+  );
+  await screenshot('-settings');
+  const cancel = await evaluate(`(() => {
+    const r = document.querySelector('[data-xingai-settings-cancel]').getBoundingClientRect();
+    return {x:r.x+r.width/2, y:r.y+r.height/2};
+  })()`);
+  await mouse('mousePressed', cancel);
+  await mouse('mouseReleased', cancel);
+  await waitFor(
+    "!document.querySelector('[data-xingai-title-settings]')",
+    'settings closed',
+  );
 
   if (name === 'web') {
     await resize(1280, 800);
@@ -217,10 +232,23 @@ async function verify(browser, name, url, output) {
   assert.deepEqual((await state()).emitted, ['settings']);
   await key('Enter', 'keyUp');
   await waitFor(`xingaiProbe().emitted[1] === 'exit'`, 'keyboard command');
+  assert.equal((await state()).message, '請關閉此分頁離開遊戲');
   const load = await logical(513, 170);
   await mouse('mousePressed', load);
   await mouse('mouseReleased', load);
   await waitFor(`xingaiProbe().emitted[2] === 'load'`, 'wide mouse command');
+  const slots = '[data-xingai-slot-picker="title-load"]';
+  await waitFor(
+    `document.querySelector('${slots}[aria-busy="false"]') &&
+      document.querySelectorAll('${slots} [data-xingai-slot]:not([data-xingai-slot="-1"])').length === 10`,
+    'ten title save slots',
+  );
+  await key('Escape', 'keyDown');
+  await key('Escape', 'keyUp');
+  await waitFor(
+    `!document.querySelector('${slots}')`,
+    'close title save slots',
+  );
 
   if (name === 'preview') await previewDevice('Apple iPhone 14 Pro');
   else await resize(480, 820, true);
@@ -261,7 +289,14 @@ async function verify(browser, name, url, output) {
     ),
   );
   if (name === 'preview') await previewDevice('WebpageFullScreen');
-  return { name, url, crop, touchViewport, inputs, state: result };
+  const renderer = await evaluate(`(() => {
+    const canvas = document.querySelector('#GameCanvas');
+    const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
+    if (!gl) return null;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    return gl.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+  })()`);
+  return { name, url, crop, touchViewport, inputs, state: result, renderer };
 }
 
 try {
@@ -291,6 +326,7 @@ try {
     });
     return {
       browser: browser.version,
+      graphics: browser.graphics,
       runs: [
         await verify(browser, 'web', values.web, output),
         await verify(browser, 'preview', values.preview, output),

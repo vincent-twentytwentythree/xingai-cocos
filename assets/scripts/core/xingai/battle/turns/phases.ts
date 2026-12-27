@@ -18,6 +18,8 @@ import {
   type BattleTurnOptions,
 } from './player';
 import { sameCell } from './movement';
+import { BattleMotionLog, type ObserveBattleMotion } from './motion';
+import type { ObserveBattleResult } from '../results';
 import {
   BattlePhaseUpkeep,
   refreshBattleVisibility,
@@ -26,7 +28,7 @@ import {
 
 const RESULT = BATTLE_STATE + 1;
 const ROUND = BATTLE_STATE + 2;
-const PHASE = BATTLE_STATE + 0x10;
+export const BATTLE_PHASE = BATTLE_STATE + 0x10;
 const PLAYER_INPUT = BATTLE_STATE + 0x520;
 const ORDER_DIRTY = BATTLE_STATE + 0x504;
 const AI_PASS = 0x500c47;
@@ -91,30 +93,56 @@ export class BattleTurnPhases {
   private readonly player: BattlePlayerTurn;
   private readonly loop: PhaseStep;
   private boundary?: Boundary;
+  private sceneAdvanced = false;
+  private readonly motions = new BattleMotionLog();
 
   constructor(
     private readonly game: CampaignState,
     private readonly rules: DeploymentRules,
     private readonly ai?: BattleAiDecisionPort,
     strategies: readonly StrategyRecord[] = [],
-    createStrategies?: () => BattleStrategies,
+    createStrategies?: (
+      observeMotion: ObserveBattleMotion,
+      observeResult?: ObserveBattleResult,
+    ) => BattleStrategies,
+    observeResult?: ObserveBattleResult,
+    presentResults = false,
+    resumePlayer?: { readonly completedAction: boolean },
   ) {
     this.movement = new BattleMovement(game, rules);
+    const result: ObserveBattleResult | undefined = presentResults
+      ? (event) => {
+          if (event.kind === 'result-panel' && event.panel)
+            this.motions.record(event.panel);
+          observeResult?.(event);
+        }
+      : observeResult;
     this.strategies =
-      createStrategies?.() ??
-      new BattleStrategies(game, rules, strategies, this.movement);
+      createStrategies?.(this.motions.record, result) ??
+      new BattleStrategies(
+        game,
+        rules,
+        strategies,
+        this.movement,
+        {},
+        this.motions.record,
+        result,
+      );
     this.actions = new BattleActions(
       game,
       rules,
       this.movement,
       {},
       this.strategies,
+      this.motions.record,
+      result,
     );
     this.upkeep = new BattlePhaseUpkeep(
       game,
       rules,
       this.movement,
       this.actions,
+      this.strategies,
     );
     this.player = new BattlePlayerTurn(
       game,
@@ -123,7 +151,12 @@ export class BattleTurnPhases {
       this.actions,
       this.strategies,
     );
-    this.loop = this.rounds();
+    this.loop = this.rounds(resumePlayer !== undefined);
+    if (resumePlayer) this.player.resumeAction(resumePlayer.completedAction);
+  }
+
+  takeMotions() {
+    return this.motions.take();
   }
 
   private get result(): number {
@@ -139,10 +172,24 @@ export class BattleTurnPhases {
     return this.player.options();
   }
 
+  checkpointAction(): boolean | undefined {
+    if (this.boundary !== 'player' || !this.hasPlayerInput) return undefined;
+    return this.player.checkpointAction();
+  }
+
+  get hasPlayerInput(): boolean {
+    const { memory } = this.game;
+    return (
+      !this.result &&
+      memory.r8(BATTLE_PHASE) === 0 &&
+      memory.r8(PLAYER_INPUT) === 1
+    );
+  }
+
   execute(command: BattleTurnCommand): boolean {
     if (this.boundary !== 'player' || this.result) return false;
     if (command.kind === 'end-phase') {
-      if (this.player.options().selection) return false;
+      if (!this.player.endPhase()) return false;
       this.next();
       return true;
     }
@@ -160,11 +207,12 @@ export class BattleTurnPhases {
     );
   }
 
-  finishCheckpoint(): void {
+  finishCheckpoint(sceneAdvanced = false): void {
+    this.sceneAdvanced = sceneAdvanced;
     this.refresh();
     if (this.boundary === 'player') {
       this.player.finishCheckpoint();
-      if (!this.result) return;
+      if (!this.result && !this.sceneAdvanced) return;
     }
     this.next();
   }
@@ -190,38 +238,46 @@ export class BattleTurnPhases {
   }
 
   private refresh(): void {
-    this.movement.map.rebuildOccupancy();
     refreshBattleVisibility(this.game, this.movement);
   }
 
-  private *rounds(): PhaseStep {
+  private *rounds(resumePlayer: boolean): PhaseStep {
     const { memory } = this.game;
     while (!this.result) {
       const round = memory.r8(ROUND);
-      const limit = memory.r8(BATTLE_STATE + 3);
-      if (round >= limit) return 'defeat';
-      memory.w8(0x4b4238, 0);
-      if (round !== 0) this.advanceWeather();
-      this.resetPhase(false);
-      memory.w8(PHASE, 0);
-      yield 'checkpoint';
-      if (round === 0) yield 'checkpoint';
-      if (!this.result) {
-        this.upkeep.side(0);
-        this.upkeep.playerRound();
-        this.refresh();
-        if (this.hasPlayerUnits()) {
-          memory.w8(PLAYER_INPUT, 1);
-          yield 'player';
-          memory.w8(PLAYER_INPUT, 0);
+      if (resumePlayer) {
+        // The saved round has already run upkeep and its opening script polls.
+        resumePlayer = false;
+        yield 'player';
+        memory.w8(PLAYER_INPUT, 0);
+      } else {
+        const limit = memory.r8(BATTLE_STATE + 3);
+        if (round >= limit) return 'defeat';
+        memory.w8(0x4b4238, 0);
+        if (round !== 0) this.advanceWeather();
+        this.resetPhase(false);
+        memory.w8(BATTLE_PHASE, 0);
+        yield 'checkpoint';
+        if (this.sceneAdvanced) return 'aftermath';
+        if (round === 0) yield 'checkpoint';
+        if (!this.result && !this.sceneAdvanced) {
+          this.upkeep.side(0);
+          this.upkeep.playerRound();
+          this.refresh();
+          yield* this.playerPhase();
         }
       }
-      if (!this.result) {
+      if (!this.result && !this.sceneAdvanced) {
         memory.w32(ORDER_DIRTY, 0);
         if (yield* this.aiPhase('ally')) return 'ai-unavailable';
-        if (!this.result && (yield* this.aiPhase('enemy')))
+        if (
+          !this.result &&
+          !this.sceneAdvanced &&
+          (yield* this.aiPhase('enemy'))
+        )
           return 'ai-unavailable';
       }
+      if (this.sceneAdvanced) return 'aftermath';
       if (this.result === 5) break;
       memory.w8(ROUND, round + 1);
     }
@@ -229,12 +285,17 @@ export class BattleTurnPhases {
     return this.result === 3 ? 'defeat' : 'aftermath';
   }
 
-  private hasPlayerUnits(): boolean {
+  private *playerPhase(): Generator<'player', void, void> {
+    const { memory } = this.game;
+    memory.w8(PLAYER_INPUT, 1);
     for (let slot = 0; slot < 60; ++slot) {
       const unit = this.game.unit(slot);
-      if (unit.onMap && unit.ai === 7 && (unit.flags & 0x80) === 0) return true;
+      if (unit.onMap && unit.ai === 7 && (unit.flags & 0x80) === 0) {
+        yield 'player';
+        break;
+      }
     }
-    return false;
+    memory.w8(PLAYER_INPUT, 0);
   }
 
   private advanceWeather(): void {
@@ -275,9 +336,9 @@ export class BattleTurnPhases {
     const { memory } = this.game;
     const enemy = phase === 'enemy';
     if (enemy) this.resetPhase(true);
-    memory.w8(PHASE, enemy ? 2 : 1);
+    memory.w8(BATTLE_PHASE, enemy ? 2 : 1);
     yield 'checkpoint';
-    if (this.result) return false;
+    if (this.result || this.sceneAdvanced) return false;
     if (enemy) {
       this.upkeep.side(1);
       this.refresh();
@@ -288,12 +349,20 @@ export class BattleTurnPhases {
     for (const pass of [0, 1] as const) {
       memory.w8(AI_PASS, pass);
       let order = 0;
-      while (!this.result && order < UNIT_COUNT) {
+      while (!this.result && !this.sceneAdvanced && order < UNIT_COUNT) {
         const unit = this.orderedActor(start, end, order);
         if (unit) {
           if (!this.ai) return true;
           yield 'ai-actor';
           this.prepareActor(unit);
+          // Resolve stale targets at the start of the action, after preparation.
+          if (
+            unit.target !== 0xff &&
+            (unit.target >= UNIT_COUNT || !this.game.unit(unit.target).onMap)
+          ) {
+            unit.target = 0xff;
+            unit.ai = 1;
+          }
           if (!unit.statusTurns(2)) this.decide(unit, phase, pass, this.ai);
           memory.w16(0x500e9a, 0);
           memory.w8(0x500c48, 0);
@@ -307,7 +376,14 @@ export class BattleTurnPhases {
               this.freeAction(this.game.unit(memory.r8(0x500e9d + count)));
             }
           }
-          if (!this.result && unit.acted) yield 'checkpoint';
+          if (!this.result && !this.sceneAdvanced && unit.acted) {
+            this.motions.record({
+              kind: 'camera',
+              mode: 'ensure-visible',
+              cell: unit.position,
+            });
+            yield 'checkpoint';
+          }
         }
         if (memory.r32(ORDER_DIRTY)) {
           this.computeOrder(start, enemy ? end : 59);
@@ -413,13 +489,6 @@ export class BattleTurnPhases {
     memory.w8(0x500ac0, unit.slot);
     memory.w32(0x4b2c1c, 0);
     memory.w8(LAST_ACTION, 0xff);
-    if (
-      unit.target !== 0xff &&
-      (unit.target >= UNIT_COUNT || !this.game.unit(unit.target).onMap)
-    ) {
-      unit.target = 0xff;
-      unit.ai = 1;
-    }
     const person = this.game.person(unit.personId);
     if (battleSkillType(this.game, unit, this.rules.skills) !== 1) return;
     const skill =
@@ -464,6 +533,14 @@ export class BattleTurnPhases {
         (unit.flags & 0x80) === 0
       )
         unit.ai = 3;
+      // The native physical attack clears the flood grid even when it finds no target.
+      if (
+        moveCells.length &&
+        unit.active &&
+        !(unit.flags & 0x82) &&
+        unit.ai !== 4
+      )
+        this.movement.clearCostGrid();
       return;
     }
     if (decision.kind === 'wait') {
@@ -476,7 +553,7 @@ export class BattleTurnPhases {
       unit.target === 0xff &&
       (unit.ai === 0 || unit.ai === 4) &&
       sameCell(move ?? unit.position, unit.point);
-    const target =
+    let target =
       decision.kind === 'attack'
         ? this.actions.attackTargetAt(unit, decision.cell, move)
         : undefined;
@@ -512,16 +589,35 @@ export class BattleTurnPhases {
         throw new Error(`Illegal AI strategy for slot ${unit.slot}`);
     }
     if (move) {
-      const walked = this.player.movementActions.walk(unit, move);
+      const walked = this.player.movementActions.walk(unit, move, {
+        preview: () => this.previewAiCamera(unit, true),
+      });
       if (walked === 'illegal')
         throw new Error(`Illegal AI move for slot ${unit.slot}`);
       if (walked === 'interrupted') return;
+      if (target) {
+        // Walking can clear occupied cells along the path. The native AI
+        // collects targets from the new position and falls back to the last one.
+        const candidates = this.actions.attackCandidates(unit);
+        const preferred = target.slot;
+        target =
+          candidates.find(({ slot }) => slot === preferred) ??
+          candidates.at(-1);
+      }
     }
     if (arrives) unit.ai = 3;
+    if (
+      decision.kind === 'attack' ||
+      decision.kind === 'training-attack' ||
+      (decision.kind === 'move' && !(unit.flags & 0x82) && unit.ai !== 4)
+    )
+      this.movement.clearCostGrid();
     if (decision.kind === 'family-special') this.strategies.familySpecial(unit);
     if (trainingTarget)
       this.actions.attackCommand(unit, trainingTarget, false, false);
     if (target) {
+      this.movement.face(unit, target.position);
+      this.previewAiCamera(unit, false);
       if (
         !(this.game.variables.ev(4087) & 0xff) &&
         battleSkillType(this.game, unit, this.rules.skills) === 1
@@ -531,12 +627,32 @@ export class BattleTurnPhases {
         this.actions.attackCommand(unit, target, false);
     }
     if (decision.kind === 'strategy') {
+      this.previewAiCamera(unit, false);
       if (this.strategies.cast(unit, decision.id, decision.cell).performed)
         unit.flags |= 6;
       this.game.memory.w8(LAST_ACTION, 2);
       if (decision.id === 0x39) this.game.memory.w32(ORDER_DIRTY, 1);
     }
     if ((unit.flags & 0x80) === 0 && unit.moved) unit.acted = true;
+  }
+
+  private previewAiCamera(unit: UnitView, moving: boolean): void {
+    if ((this.game.variables.ev(4087) & 0xff) !== 0) return;
+    const { memory } = this.game;
+    const cell = unit.position;
+    const hidden =
+      memory.r8(0x501bd2) >= 2 &&
+      (memory.r8(0x4934b0 + cell.x + cell.y * this.movement.map.width) &
+        0xd) ===
+        0;
+    const preview = !hidden && (!moving || memory.r8(0x501a79) === 0);
+    if (moving && preview) this.movement.moveRange(unit);
+    this.motions.record({
+      kind: 'camera',
+      cell,
+      mode: 'ai-preview',
+      preview,
+    });
   }
 
   private restoreAction(unit: UnitView): boolean {

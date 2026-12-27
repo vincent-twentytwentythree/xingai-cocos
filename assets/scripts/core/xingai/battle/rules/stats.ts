@@ -1,5 +1,6 @@
 import type { CampaignState } from '../../state/records/campaign';
 import { currentPersonGrowth, meritBonus } from '../../state/records/growth';
+import { UNIT_COUNT } from '../../state/records/layout';
 import type { UnitPosition, UnitView } from '../../state/records/unit';
 import {
   BATTLE_STATE,
@@ -250,13 +251,19 @@ export class BattleStats {
       value += percent((enemyCount + 1) * outnumbered, value);
     }
     let morale = 0;
-    for (const other of this.#nearby(center)) {
+    // Walking through an occupied cell can clear its entry while the unit stays on the board.
+    for (let slot = 0; slot < UNIT_COUNT; ++slot) {
+      const other = this.game.unit(slot);
       if (
         !other.onMap ||
         other.slot === unit.slot ||
         this.game.memory.r16(other.address) >= 0x400
       )
         continue;
+      const position = other.position;
+      const dx = Math.abs(position.x - center.x);
+      const dy = Math.abs(position.y - center.y);
+      if (dx > 1 || dy > 1 || (dx === 0 && dy === 0)) continue;
       if (
         !ai &&
         (!unit.hp ||

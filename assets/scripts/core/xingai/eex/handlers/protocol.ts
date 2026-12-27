@@ -1,12 +1,22 @@
 import type { StoryEffect } from '../../story/stage';
 import type { UnitPosition } from '../../state/records/unit';
 import type { BattleMoveStep } from '../../battle/map/movement';
+import type { BattleLevelUp, BattleMotion } from '../../battle/turns/motion';
 import type { ScriptedWalkState } from '../../battle/turns/movement';
+import type { ScriptedDuelEffect } from '../../duel/scripted';
+import type {
+  TrainingCommand,
+  TrainingEffect,
+  TrainingSnapshot,
+} from '../../duel/training';
 import type { EexHandlerResult } from '../machine/host';
 
 export type CommonEffect =
   | StoryEffect
+  | ScriptedDuelEffect
+  | TrainingEffect
   | { readonly kind: 'actors-clear' }
+  | { readonly kind: 'dialogue-speaker'; readonly speaker: number | null }
   | {
       readonly kind: 'menu';
       readonly visible: boolean;
@@ -30,6 +40,7 @@ export type CommonEffect =
       readonly mode?: number;
     }
   | { readonly kind: 'movie'; readonly id: number }
+  | { readonly kind: 'ending-credits'; readonly ending: number }
   | {
       readonly kind: 'caption';
       readonly text: string;
@@ -46,14 +57,72 @@ export type CommonEffect =
   | { readonly kind: 'loyalty'; readonly from: number; readonly to: number }
   | { readonly kind: 'history-changed' }
   | { readonly kind: 'battle-refresh' }
+  | {
+      readonly kind: 'battle-motion';
+      readonly motions: readonly BattleMotion[];
+      readonly authoredCamera?: true;
+    }
   | { readonly kind: 'battle-pictures' }
-  | { readonly kind: 'battle-camera'; readonly cell: UnitPosition }
+  | {
+      readonly kind: 'battle-camera';
+      readonly cell: UnitPosition;
+      readonly dialogueFocus?: true;
+    }
+  | { readonly kind: 'battle-turn-wait'; readonly focus?: UnitPosition }
+  | {
+      readonly kind: 'battle-item-lift';
+      readonly slot: number;
+      readonly facing: number;
+      readonly cell: UnitPosition;
+      readonly focus?: UnitPosition;
+      readonly icon: number;
+    }
+  | { readonly kind: 'battle-item-lift-end' }
+  | {
+      readonly kind: 'battle-reward';
+      readonly gold: number;
+      readonly mode: number;
+      readonly items: readonly BattleRewardItem[];
+    }
+  | {
+      readonly kind: 'battle-unit-pose';
+      readonly slot: number;
+      readonly facing: number;
+      readonly action: number;
+      readonly focus?: UnitPosition;
+      readonly preTicks: number;
+      readonly postTicks: number;
+    }
+  | { readonly kind: 'battle-start' }
+  | {
+      readonly kind: 'battle-goal-area';
+      readonly from: UnitPosition;
+      readonly to: UnitPosition;
+      readonly focus?: UnitPosition;
+    }
+  | {
+      readonly kind: 'battle-unit-appear';
+      readonly slot: number;
+      readonly cell: UnitPosition;
+    }
   | { readonly kind: 'battle-unit-blink'; readonly slot: number }
   | {
       readonly kind: 'battle-cell-effect';
       readonly cell: UnitPosition;
       readonly animation: 'meff' | 'mcall';
       readonly id: number;
+      readonly authoredCamera?: true;
+    }
+  | {
+      readonly kind: 'battle-group-effect';
+      readonly cells: readonly UnitPosition[];
+      readonly id: number;
+      readonly impacts?: readonly {
+        readonly slot: number;
+        readonly recovery: boolean;
+        readonly cell: UnitPosition;
+        readonly change: number;
+      }[];
     }
   | {
       readonly kind: 'battle-walk';
@@ -74,7 +143,20 @@ export type CommonEffect =
       readonly mode: number;
     };
 
+export interface BattleRewardItem {
+  readonly id: number;
+  readonly level: number;
+  readonly name: string;
+  readonly icon?: number;
+  readonly consumable: boolean;
+}
+
 export type CommonInput =
+  | {
+      readonly kind: 'training-command';
+      readonly state: TrainingSnapshot;
+      readonly commands: readonly TrainingCommand[];
+    }
   | {
       readonly kind: 'dialogue-three';
       readonly persons: readonly [number, number, number];
@@ -86,6 +168,11 @@ export type CommonInput =
       readonly text: string;
       readonly speaker: number | null;
       readonly style: number;
+      readonly layout?: 'battle-goal' | 'scripted-duel';
+      readonly battleAnchor?: {
+        readonly person: number;
+        readonly cell?: UnitPosition;
+      };
     }
   | { readonly kind: 'message'; readonly text: string; readonly style: number }
   | {
@@ -102,9 +189,11 @@ export type CommonInput =
       readonly portrait: number | null;
       readonly modal: boolean;
       readonly maximum: number;
+      readonly layout?: 'training-mode' | 'training-person';
     };
 
 export type CommonInputReply =
+  | { readonly kind: 'training-command'; readonly command: TrainingCommand }
   | { readonly kind: 'ack' }
   | { readonly kind: 'yes-no'; readonly yes: boolean }
   | { readonly kind: 'choice'; readonly selected: readonly number[] };
@@ -122,6 +211,20 @@ export type CommonContinuation =
       readonly rawId: number;
       readonly item: number;
       readonly level: number;
+      readonly lifted?: boolean;
+    }
+  | {
+      readonly kind: 'battle-turn';
+      readonly slot: number;
+      readonly facing: number;
+      readonly sound: boolean;
+      readonly wait: boolean;
+    }
+  | {
+      readonly kind: 'battle-reward';
+      readonly gold: number;
+      readonly average: number;
+      readonly items: readonly BattleRewardItem[];
     }
   | {
       readonly kind: 'dialogue';
@@ -129,6 +232,18 @@ export type CommonContinuation =
       readonly index: number;
     }
   | { readonly kind: 'loyalty'; readonly value: number }
+  | {
+      readonly kind: 'scripted-duel-speech';
+      readonly side: 0 | 1;
+      readonly pages: readonly (readonly string[])[];
+      readonly page: number;
+      readonly mode: number;
+    }
+  | {
+      readonly kind: 'scripted-duel-level-up';
+      readonly levels: readonly BattleLevelUp[];
+      readonly message: number;
+    }
   | {
       readonly kind: 'battle-scripted-walk';
       readonly slot: number;
@@ -148,7 +263,10 @@ export interface CommonEexProtocol {
   readonly input: CommonInput;
   readonly inputReply: CommonInputReply;
   readonly continuation: CommonContinuation;
-  readonly transition: { readonly kind: 'title' | 'exit' };
+  readonly transition: {
+    readonly kind: 'title' | 'exit';
+    readonly endingEmblem?: number;
+  };
 }
 
 export type CommonResult = EexHandlerResult<CommonEexProtocol>;
@@ -170,7 +288,7 @@ export const inputWait = (
   payload: CommonInput,
   continuation?: CommonContinuation,
   immediate?: readonly CommonEffect[],
-): CommonResult => ({
+): Extract<CommonResult, { kind: 'wait' }> => ({
   kind: 'wait',
   request: { kind: 'input', payload },
   continuation,

@@ -32,7 +32,15 @@ export class CampaignPlayback<T extends Clip> {
 
   constructor(private readonly ports: CampaignMediaPorts<T>) {}
 
-  async apply(effect: MediaEffect, signal: AbortSignal): Promise<void> {
+  get currentTrack(): number | undefined {
+    return this.music?.track;
+  }
+
+  async apply(
+    effect: MediaEffect,
+    signal: AbortSignal,
+    scoped = false,
+  ): Promise<void> {
     if (this.closed || signal.aborted) return;
     if (effect.kind === 'movie') {
       this.stopMusic();
@@ -76,7 +84,11 @@ export class CampaignPlayback<T extends Clip> {
       );
       if (this.cancelled(clip, signal) || !clip) return;
       if (mode <= 1) {
-        const stop = this.own(clip, () => this.ports.effect(clip, mode === 0));
+        const stop = this.own(
+          clip,
+          () => this.ports.effect(clip, mode === 0),
+          scoped ? signal : undefined,
+        );
         if (mode === 0) this.loop = stop;
         return;
       }
@@ -112,6 +124,10 @@ export class CampaignPlayback<T extends Clip> {
 
   close(): void {
     this.closed = true;
+    this.reset();
+  }
+
+  reset(): void {
     this.stopMusic();
     this.stopLoop();
     for (const stop of Array.from(this.owned)) stop();
@@ -133,7 +149,7 @@ export class CampaignPlayback<T extends Clip> {
     return true;
   }
 
-  private own(clip: T, play: () => Playing): () => void {
+  private own(clip: T, play: () => Playing, signal?: AbortSignal): () => void {
     let playback: Playing;
     try {
       playback = play();
@@ -143,10 +159,12 @@ export class CampaignPlayback<T extends Clip> {
     }
     const stop = () => {
       if (!this.owned.delete(stop)) return;
+      signal?.removeEventListener('abort', stop);
       playback.stop();
       clip.release();
     };
     this.owned.add(stop);
+    signal?.addEventListener('abort', stop, { once: true });
     void playback.ended.then(stop);
     return stop;
   }

@@ -34,6 +34,11 @@ it('gives Xingai an independent Creator scene and boot component', () => {
   const starterUuid = (starter as { uuid: string }).uuid;
   const xingaiUuid = (xingai as { uuid: string }).uuid;
   expect(xingaiUuid).not.toBe(starterUuid);
+  expect(
+    readProjectJson('../../profiles/v2/packages/preview.json'),
+  ).toMatchObject({
+    general: { start_scene: xingaiUuid },
+  });
   expect(readProjectJson('../../assets/scenes/Xingai.scene')).toEqual(
     expect.arrayContaining([
       expect.objectContaining({

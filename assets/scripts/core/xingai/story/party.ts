@@ -1,6 +1,13 @@
+import { BattleEffects } from '../battle/rules/effects';
+import { equipmentStat, specialValue } from '../battle/rules/equipment';
 import type { EexClass, EexItem } from '../eex/handlers/party';
 import type { CampaignState } from '../state/records/campaign';
 import { canEquip } from '../state/records/equipment';
+import {
+  currentPersonGrowth,
+  meritBonus,
+  type ClassGrowth,
+} from '../state/records/growth';
 import type { BagEntry } from '../state/records/inventory';
 import {
   BAG_SLOTS,
@@ -13,6 +20,8 @@ import {
 import type { Equipment, PersonView } from '../state/records/person';
 
 const gearSlots = [0, 1, 2] as const;
+const equipmentEffectRows = 0x50e000;
+const effectNames = 0x4cc600;
 const partyColumns = [
   'id',
   'classId',
@@ -72,15 +81,34 @@ export interface PartyOptions {
   };
 }
 
+interface EquipmentSkill {
+  readonly name: string;
+  readonly value: number;
+}
+
+export interface EquipmentDetail {
+  readonly stats: readonly number[];
+  readonly deltas: readonly number[];
+  readonly skills: readonly EquipmentSkill[];
+  readonly exclusive: readonly EquipmentSkill[];
+  readonly sets: readonly EquipmentSkill[];
+}
+
 export class CampaignParty {
   private sort?: NonNullable<PartyOptions['sort']>;
+  private readonly effects: BattleEffects;
 
   constructor(
     private readonly state: CampaignState,
     private readonly items: ReadonlyMap<number, EexItem>,
-    private readonly classes: ReadonlyMap<number, EexClass>,
+    private readonly classes: ReadonlyMap<
+      number,
+      EexClass & { growth?: ClassGrowth }
+    >,
     private readonly equipmentEnabled: boolean,
-  ) {}
+  ) {
+    this.effects = new BattleEffects(state, items);
+  }
 
   options(): PartyOptions {
     const { state, sort } = this;
@@ -167,6 +195,106 @@ export class CampaignParty {
     }
   }
 
+  sortieStats(id: number): readonly number[] {
+    const person = this.state.person(id);
+    return Array.from({ length: 8 }, (_, stat) => this.stat(person, stat));
+  }
+
+  equipmentDetail(id: number, warehouseSlot?: number): EquipmentDetail {
+    const { state } = this;
+    const person = state.person(id);
+    const worn = gearSlots.map((slot) => person.rawEquipment(slot));
+    const before = this.equipmentStats(person, worn);
+    const candidate =
+      warehouseSlot !== undefined &&
+      Number.isInteger(warehouseSlot) &&
+      warehouseSlot >= 0 &&
+      warehouseSlot < BAG_SLOTS
+        ? state.inventory.at(warehouseSlot)
+        : null;
+    const item = candidate && this.items.get(candidate.id);
+    const equipped = [...worn];
+    const usable = item && this.usable(person, item);
+    if (usable) equipped[item.category_code] = candidate;
+    const stats = usable ? this.equipmentStats(person, equipped) : before;
+    return {
+      stats,
+      deltas: stats.map((value, stat) => value - before[stat]),
+      ...this.equipmentSkills(person, equipped),
+    };
+  }
+
+  private equipmentStats(
+    person: PersonView,
+    equipped: readonly (Equipment | null)[],
+  ): readonly number[] {
+    // 神魔附体 can change derived stats and the base of percentage bonuses.
+    const [effect, item] = this.effects.queryPersonSources(
+      {
+        id: person.id,
+        classId: person.classId,
+        rawEquipment: (slot) => equipped[slot],
+      },
+      61,
+      0x5c,
+      0,
+      0,
+    );
+    let grade: number | undefined = effect & 0xff;
+    if (!item && grade === 0) grade = undefined;
+    if (!item && grade === 0xff) grade = 0;
+    return Array.from({ length: 8 }, (_, stat) =>
+      this.stat(person, stat, equipped, grade),
+    );
+  }
+
+  private equipmentSkills(
+    person: PersonView,
+    equipped: readonly (Equipment | null)[],
+  ) {
+    const { memory, codec } = this.state;
+    const ids = equipped.map((item) => item?.id ?? NO_ITEM);
+    const skills: EquipmentSkill[] = [];
+    const exclusive: EquipmentSkill[] = [];
+    const sets: EquipmentSkill[] = [];
+    for (let sid = 0; sid < NO_ITEM; ++sid) {
+      const skill = this.effects.innateValue(person.id, person.classId, sid);
+
+      const equipmentRow = equipmentEffectRows + 16 * sid;
+      let own = 0;
+      let suit = 0;
+      for (let slot = 0; slot < 2; ++slot) {
+        const entry = equipmentRow + 4 * slot;
+        const item = memory.r8(entry + 2);
+        if (
+          !own &&
+          memory.r16(entry) === person.id &&
+          item !== NO_ITEM &&
+          ids.includes(item)
+        )
+          own = memory.r8(entry + 3);
+        if (suit || !memory.r8(entry + 11)) continue;
+        let matched = 0;
+        for (const index of gearSlots) {
+          const part = memory.r8(entry + 8 + index);
+          if (part === NO_ITEM) continue;
+          if (part !== ids[index]) {
+            matched = 0;
+            break;
+          }
+          ++matched;
+        }
+        if (matched >= 2) suit = memory.r8(entry + 11);
+      }
+      if (!skill && !own && !suit) continue;
+      const name = codec.decode(memory.slice(effectNames + 16 * sid, 16));
+      if (skill) skills.push({ name, value: skill });
+      if (own) exclusive.push({ name, value: own });
+      if (suit) sets.push({ name, value: suit });
+    }
+    return { skills, exclusive, sets };
+  }
+
   private personRow(id: number): PartyPerson {
     const p = this.state.person(id);
     return Object.freeze({
@@ -192,55 +320,79 @@ export class CampaignParty {
     });
   }
 
-  private stat(person: PersonView, stat: number): number {
+  private stat(
+    person: PersonView,
+    stat: number,
+    equipped?: readonly (Equipment | null)[],
+    possessionGrade?: number,
+  ): number {
     const { memory } = this.state;
     const base =
       stat === 5
         ? person.hpBase
         : stat === 6
           ? person.mpBase
-          : person.stat(stat);
+          : stat === 7
+            ? (this.classes.get(person.classId)?.move ?? 4)
+            : person.stat(stat);
     let value = base;
     if (this.state.variables.ev(4046) & 0xff) {
-      const percent = Math.floor(person.kills / (stat < 5 ? 30 : 15));
-      value += Math.trunc((value * percent) / 100);
+      if (stat === 7) value += Number(person.kills >= 100);
+      else {
+        const percent = Math.floor(person.kills / (stat < 5 ? 30 : 15));
+        value += Math.trunc((value * percent) / 100);
+      }
     }
+    let scaleBase = base;
     if (stat < 5) {
       const bonus = person.ability(stat) - 100;
       if (this.state.variables.ev(4073) & 0xff && bonus > 0)
         value += Math.trunc((value * bonus) / 100);
       value = Math.min(value, 9999);
+      if (possessionGrade !== undefined) {
+        const growth =
+          possessionGrade ||
+          currentPersonGrowth(
+            this.state,
+            person,
+            stat,
+            (classId) => this.classes.get(classId)?.growth,
+          );
+        scaleBase = growth * person.level + person.ability(stat);
+        value += Math.max(
+          scaleBase + meritBonus(this.state, person, stat) - base,
+          0,
+        );
+      }
     }
     const percentOfBase = (amount: number) =>
-      memory.r8(0x4cb6c0 + stat) === 2
-        ? Math.trunc((base * amount) / 100)
+      stat < 7 && memory.r8(0x4cb6c0 + stat) === 2
+        ? Math.trunc((scaleBase * amount) / 100)
         : amount;
     for (const slot of gearSlots) {
-      const gear = person.rawEquipment(slot);
+      const gear = equipped ? equipped[slot] : person.rawEquipment(slot);
       if (!gear) continue;
       const item = this.items.get(gear.id);
       if (!item) continue;
-      const type = this.statType(item.type);
-      if (type === stat || (type === 10 && (stat === 0 || stat === 2))) {
+      const type = equipmentStat(memory, item.type ?? NO_ITEM);
+      if (
+        type === stat ||
+        (slot < 2 && type === 10 && (stat === 0 || stat === 2))
+      ) {
         const amount = item.value ?? 0;
         value +=
           slot === 2
             ? percentOfBase(amount)
             : amount + (item.growth ?? 0) * ((gear.level - 1) & 0xff);
       }
-      if (slot < 2 && item.treasure && this.statType(item.special) === stat) {
-        value += percentOfBase(item.special_value ?? 0);
-      }
+      if (
+        slot < 2 &&
+        item.treasure &&
+        equipmentStat(memory, item.special ?? NO_ITEM) === stat
+      )
+        value += percentOfBase(specialValue(memory, item, gear.level));
     }
-    return Math.min(value, stat === 5 ? 0xffff : 9999);
-  }
-
-  private statType(type: number | null | undefined): number {
-    if (type === undefined || type === null) return -1;
-    if (type < 0x1a) return this.state.memory.r8(0x40684f + (type >> 1));
-    if (type >= 0x20 && type <= 0x28)
-      return this.state.memory.r8(0x4067c5 + type - 0x20);
-    return type === 0xfe ? 10 : -1;
+    return Math.min(value, stat === 7 ? 127 : stat === 5 ? 0xffff : 9999);
   }
 
   private usable(person: PersonView, item: EexItem): boolean {
@@ -356,7 +508,7 @@ export class CampaignParty {
     const members = new Set(state.partyIds());
     const others =
       includeAll || priority.length < state.sortieMax
-        ? [...members].filter(
+        ? Array.from(members).filter(
             (id) =>
               id !== 0 &&
               !forced.includes(id) &&

@@ -1,0 +1,5735 @@
+{
+  "version": 1,
+  "scope": "independent-starts",
+  "stride": 8,
+  "matched": 249,
+  "scenarios": [
+    {
+      "id": "R_000",
+      "godotCount": 47,
+      "cocosCount": 47,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_000.json",
+        "sha256": "636b4397578a69888e84399f9204fb2d1d7c94ddae523eac83f7a3ea2bae0734"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_000.json",
+        "sha256": "f5a38f7c2eeb41128cea477c9c2a0479df97462176cbb45596d1367cf84353f7"
+      }
+    },
+    {
+      "id": "S_000",
+      "godotCount": 380984,
+      "cocosCount": 380984,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 47623
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_000.json",
+        "sha256": "32bc5b13d5f1ec4b42ab4959c1151c39d0d1f06f641c2046a825efaf82f7432e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_000.json",
+        "sha256": "541a8228befca2e575d34fff7b7a348c13bdace098706c670941a23de9a95cc4"
+      }
+    },
+    {
+      "id": "R_001",
+      "godotCount": 12000,
+      "cocosCount": 12000,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 1500
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_001.json",
+        "sha256": "557e42f6330b5316b83814bcf3abcb8bb67ece6797b373b10b02d7094464a96f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_001.json",
+        "sha256": "a19727ec04129622b01ee2781c524536a83ab93087a25bdd741bff13ed2d524c"
+      }
+    },
+    {
+      "id": "S_001",
+      "godotCount": 48300,
+      "cocosCount": 48300,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6038
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_001.json",
+        "sha256": "cd1b7ced5d89ec2ebc3494cc47329a107b7e903fc19172e3d7a22002ebcb2569"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_001.json",
+        "sha256": "d53ca69dc323c458d906a978c053ce21cc428ab3f263bc4c06757a60eef36fee"
+      }
+    },
+    {
+      "id": "R_002",
+      "godotCount": 284,
+      "cocosCount": 284,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 36
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_002.json",
+        "sha256": "4f702eb7d64ed1d0d760e6507f261a9d79b5894c206125f8444dcda9193691ae"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_002.json",
+        "sha256": "fc7f754c0c3f413b0ec165a31d453ae2727dab428163e238fec7ccf9b2a88acc"
+      }
+    },
+    {
+      "id": "S_002",
+      "godotCount": 36705,
+      "cocosCount": 36705,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4589
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_002.json",
+        "sha256": "34ed56d176e9872e16bdb0c4b3685148840536c500d0e9f9c96108872293f87d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_002.json",
+        "sha256": "e297d306140e26fae39f38cbd6570bcf41896c3d0664987e648e0bc925cef071"
+      }
+    },
+    {
+      "id": "R_003",
+      "godotCount": 302,
+      "cocosCount": 302,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 38
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_003.json",
+        "sha256": "df098fd5625109db7dd2f4d7ba3029adf0c8315de2edfd4bfe3cbec72250b096"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_003.json",
+        "sha256": "7486996a6b68d45087da9f7aeb3ec84c42624ae0ead9c8602ae2e1cd9ba840ff"
+      }
+    },
+    {
+      "id": "S_003",
+      "godotCount": 35993,
+      "cocosCount": 35993,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4500
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 18,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_003.json",
+        "sha256": "d34315bea76be37d5db80d78e176a56d2ea917980876a942dc2996e6566f9c84"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_003.json",
+        "sha256": "99da225a28d9a6ff023b6328e96fcaaa2689bb90973bc8929a876c93470a3d31"
+      }
+    },
+    {
+      "id": "R_004",
+      "godotCount": 497,
+      "cocosCount": 497,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 63
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_004.json",
+        "sha256": "6cd55ef77233c2b27636d9d6f875f941056e6d7edf82ed63b71a39191385e6ff"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_004.json",
+        "sha256": "f1f654bc2f5f6e778163878116eb5745828c538e8152457686ada791146288cb"
+      }
+    },
+    {
+      "id": "S_004",
+      "godotCount": 36030,
+      "cocosCount": 36030,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4504
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 30,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_004.json",
+        "sha256": "3b98b098c271cbb4fa0a5e5621efe8e3628def674478f65d7c1057d4b85bdc4f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_004.json",
+        "sha256": "22eb1e81e1e544a1b6bd110453f5010d84a433baa3ab1ec5346397aee2b34e84"
+      }
+    },
+    {
+      "id": "R_005",
+      "godotCount": 424,
+      "cocosCount": 424,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 53
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_005.json",
+        "sha256": "5410713b6dc2c67a881870cef553564b6f3c02b83f19c7a1c2e36beebf0ea4a7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_005.json",
+        "sha256": "0d83778763f88ece1bf38262648b266d7621d57efedd67695c6845ecbc6d590c"
+      }
+    },
+    {
+      "id": "S_005",
+      "godotCount": 36006,
+      "cocosCount": 36006,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4501
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 52,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_005.json",
+        "sha256": "0fc48bd92d7cd8b00b2cbbd8c9d744c623dce1be46176e9c961048f430684786"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_005.json",
+        "sha256": "0a9a3d4c252984e3787511715c1a9aff4d12086dec845b5dd9cade886fe1dcba"
+      }
+    },
+    {
+      "id": "R_006",
+      "godotCount": 123,
+      "cocosCount": 123,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 16
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_006.json",
+        "sha256": "cd72c7d8cd78cd5845bd27476d419be93e0982d050a1d7612ad73d5c33c11ec6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_006.json",
+        "sha256": "606de4fa77f1d470b120aed340be976d69fb5c9ecf3e018e3d681c6c7b1f2e8f"
+      }
+    },
+    {
+      "id": "S_006",
+      "godotCount": 48395,
+      "cocosCount": 48395,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6050
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 66,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_006.json",
+        "sha256": "ec5ba14cc0359d5f5a14c33aa9248fb48a457e38a656a292b5959b416b75f3fa"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_006.json",
+        "sha256": "1745257c6baf7fdb9c47655b5ea6f44efccd9c687cee50711fa7a0e64e4150ba"
+      }
+    },
+    {
+      "id": "R_007",
+      "godotCount": 188,
+      "cocosCount": 188,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 24
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_007.json",
+        "sha256": "032e7e47dc58e4635407540394d57a898ea0a86b39754f6701776d49d606befe"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_007.json",
+        "sha256": "ef68f5d165da50ffa6dd88a76b509ab8315d6a1e108f4a23497feb712022676c"
+      }
+    },
+    {
+      "id": "S_007",
+      "godotCount": 48560,
+      "cocosCount": 48560,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6070
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 65,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_007.json",
+        "sha256": "53c8e798997418b6deef5e2e33ee50772d53d88abfa91fa4026b89c53cb002eb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_007.json",
+        "sha256": "7d4224d52ee1a143c658053cc84e97da752600fa9bbdc761a3334aa6008bd46f"
+      }
+    },
+    {
+      "id": "R_008",
+      "godotCount": 455,
+      "cocosCount": 455,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 57
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_008.json",
+        "sha256": "598e07934646f3b2637eb1674f8c02cb6cca20e91c30467da7c53f815df62547"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_008.json",
+        "sha256": "677da3eb510af0857249fef4ef15901ef4ae85a33d884cca54bed8afcc274701"
+      }
+    },
+    {
+      "id": "S_008",
+      "godotCount": 48364,
+      "cocosCount": 48364,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6046
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_008.json",
+        "sha256": "f7ab75a1e26e9a5e156e39f143f12b6552f9d7309e8b0b0ecbd91827506ad57b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_008.json",
+        "sha256": "9d022cc10066bf156d5f9c524ed268d49642510722eb1c98564e393cfd2dd342"
+      }
+    },
+    {
+      "id": "R_009",
+      "godotCount": 461,
+      "cocosCount": 461,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 58
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_009.json",
+        "sha256": "00be0c38266a28034f1911de8fbe74d46f6770d4fb94d4dfce9a9bb923729dfa"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_009.json",
+        "sha256": "2b8cc7d1163ab4c7f8bcb6350f69fa34092eba49788fb3f6d4a2c09cbe13ad52"
+      }
+    },
+    {
+      "id": "S_009",
+      "godotCount": 36039,
+      "cocosCount": 36039,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4505
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 47,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_009.json",
+        "sha256": "d020240b65b36c07cb5f4f73755429c787f1df0817e11951ce0cb1946b8506b6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_009.json",
+        "sha256": "e3428be613e56b585e7b6ecc5b1dc9dc839bfc657a886856f1b26bde7c76353c"
+      }
+    },
+    {
+      "id": "R_010",
+      "godotCount": 530,
+      "cocosCount": 530,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 67
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_010.json",
+        "sha256": "6bf5287162e22d67b61cbbf17aac65bafacb06fb589f0f841e98554e44119551"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_010.json",
+        "sha256": "f035c520cfc9ce89a23990618c6b1d58d568c68fda7cd0d7802118e8a2313ace"
+      }
+    },
+    {
+      "id": "S_010",
+      "godotCount": 36074,
+      "cocosCount": 36074,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4510
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 40,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_010.json",
+        "sha256": "a3b20def47ee26e44c00cc0f23534b302670a25150fea1b92553a378f582cb42"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_010.json",
+        "sha256": "d6a9067f8ccfb5168f9dd5fffceefec4df7ad10542d4a3770a8a37055f739f67"
+      }
+    },
+    {
+      "id": "R_011",
+      "godotCount": 292,
+      "cocosCount": 292,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 37
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_011.json",
+        "sha256": "30a4bdfb242d9d450884e7a9cc995e924991a5389d87e374964cf69d507d3610"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_011.json",
+        "sha256": "b88f7655105e801b8554a4966dc675e051f34c71733fb0eab0c74faaaf714df0"
+      }
+    },
+    {
+      "id": "S_011",
+      "godotCount": 48506,
+      "cocosCount": 48506,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6064
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_011.json",
+        "sha256": "4f889eeabc1b80c1d78b75c9e3566879483dc2d210bbdab02a289e5f019fcec6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_011.json",
+        "sha256": "07d2a1f934e6a1cc856e40987fd8fb2a39f26b96b0cb2e971a7c81b03fed32b3"
+      }
+    },
+    {
+      "id": "R_012",
+      "godotCount": 223,
+      "cocosCount": 223,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 28
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_012.json",
+        "sha256": "7e485315f07864699d73f1a4ad5011f860d5f96ea2c0d53a2541a359e53b27d8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_012.json",
+        "sha256": "a0510c886345ea353941a6001f20b2e37c9aed3b94b4d6b271452cddafeded98"
+      }
+    },
+    {
+      "id": "S_012",
+      "godotCount": 35988,
+      "cocosCount": 35988,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4499
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_012.json",
+        "sha256": "9e134facf35bbaa599b0e798111206532c0c167b957f000d9ba5c0d145e7431f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_012.json",
+        "sha256": "4f9c7d99353d8c53e6d78d2cd18e38ca8ddbcf2c4f5351a6e625987ec667b7bc"
+      }
+    },
+    {
+      "id": "R_013",
+      "godotCount": 274,
+      "cocosCount": 274,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 35
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_013.json",
+        "sha256": "0ab984aaaf0a5cb4cb223698a857323d7de8144c907c1bc43e2135316d4b5176"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_013.json",
+        "sha256": "a8e182eb7fe6d02191a8519220cdcc1f8db0f18feac3fb88bb7e63a279277188"
+      }
+    },
+    {
+      "id": "S_013",
+      "godotCount": 48619,
+      "cocosCount": 48619,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6078
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_013.json",
+        "sha256": "4fef9fcb9a45cd7fe9526fb8322dc6f5437ae72a75388d3d49682467dab28137"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_013.json",
+        "sha256": "6bbe99e5cb191446b96b880a73454755c2d1b32b45409078397739069c2ccf54"
+      }
+    },
+    {
+      "id": "R_014",
+      "godotCount": 132,
+      "cocosCount": 132,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 17
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_014.json",
+        "sha256": "0c8f3d49a367673f3babd420346fa9d4b89e9e3ee79361ee02841adbb3db7781"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_014.json",
+        "sha256": "b4b41567dc3432419ad1c010e43ba6bf5b27e3825bd51c2964c9753bdaf139f7"
+      }
+    },
+    {
+      "id": "S_014",
+      "godotCount": 48692,
+      "cocosCount": 48692,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6087
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 76,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_014.json",
+        "sha256": "e4ce3984e59cf2bb9afede29c623c9d24eb50fd6a8f17722ee599de5b3bc2e17"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_014.json",
+        "sha256": "595d83c893307da6ca9eaceecf9dd07e7ea6c4702c72df4ff51f4598a57adb65"
+      }
+    },
+    {
+      "id": "R_015",
+      "godotCount": 414,
+      "cocosCount": 414,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 52
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_015.json",
+        "sha256": "972834be12ed5787088764a3e104d8221edde08e8a56d32c13a7ce62ebedab78"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_015.json",
+        "sha256": "4a43f63bb33c9bbe9dd52ecb6cd3d84e840ce533ad43dbc6f21221504a113a8a"
+      }
+    },
+    {
+      "id": "S_015",
+      "godotCount": 36102,
+      "cocosCount": 36102,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4513
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 41,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_015.json",
+        "sha256": "6232b038705aa3bfc431fd6c274e7e78150ff8f0d829e4125055b026cdbfbe30"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_015.json",
+        "sha256": "a97b05ce751d47c5df0986063074bf032adf4cd55c8be7ea25563ad5ee8857a3"
+      }
+    },
+    {
+      "id": "R_016",
+      "godotCount": 607,
+      "cocosCount": 607,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 76
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_016.json",
+        "sha256": "71f178de1b5edcaaa75dd9ccfff46191c465c67d6611bfc5e27134f255532ac9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_016.json",
+        "sha256": "e42fc106b7a6f1a902cb0771ffe9c38e0bf329e0aef04c429b4610e0d4f7baf0"
+      }
+    },
+    {
+      "id": "S_016",
+      "godotCount": 48315,
+      "cocosCount": 48315,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6040
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_016.json",
+        "sha256": "8d1fd326ed8f74de390ec229a2188e817a7b401e972ed79a67372ee7807c7cc5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_016.json",
+        "sha256": "1b031dc208a04e03176548432c378c27a4076681a287e67e5905cfaeec2daf02"
+      }
+    },
+    {
+      "id": "R_017",
+      "godotCount": 10,
+      "cocosCount": 10,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 2
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_017.json",
+        "sha256": "251489fb621e0ed5013e99ed97f5ed847db164069eb14f79e00dd2b03e9e1809"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_017.json",
+        "sha256": "dcc23ef1f45b0c417107d157ff299c359a9723a271a4de7ea120972c983d2106"
+      }
+    },
+    {
+      "id": "S_017",
+      "godotCount": 48330,
+      "cocosCount": 48330,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6042
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_017.json",
+        "sha256": "37933ae62ace119decf4bde0e55943cf7974201b96d90f7595924a268fe125f3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_017.json",
+        "sha256": "aedbd156e00d0854b06161b6d5372596faef8469fd22ac660ad73e27b7166d8d"
+      }
+    },
+    {
+      "id": "R_018",
+      "godotCount": 13,
+      "cocosCount": 13,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 2
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_018.json",
+        "sha256": "43567341e048c07f30ac8496cf4052a3c73f67ae29d1ff0c544b0f9c05afd8d7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_018.json",
+        "sha256": "4e41acb7052d72e601513140f12e652fb5a453dee571a69759805574a8256fcb"
+      }
+    },
+    {
+      "id": "S_018",
+      "godotCount": 48512,
+      "cocosCount": 48512,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6064
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 97,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_018.json",
+        "sha256": "b39b03d773614be00ee9ece81fd82741804c118efce4061fa00cfd8dff8e6c60"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_018.json",
+        "sha256": "37ecfa5396223f31ac6aa86b6068ccdea148113c43ad581f3bc04f0577d30ad5"
+      }
+    },
+    {
+      "id": "R_019",
+      "godotCount": 585,
+      "cocosCount": 585,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 74
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 3,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_019.json",
+        "sha256": "c237fa468ead82eb767da73231dc03c12a571aed62f6fddaa3847c6483e24f05"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_019.json",
+        "sha256": "e8179778f9c7f06158db390291f23b8a0d8097fba19dfd1051744bd7ec7029e0"
+      }
+    },
+    {
+      "id": "S_019",
+      "godotCount": 36075,
+      "cocosCount": 36075,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4510
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_019.json",
+        "sha256": "d421137535273fce6334eaf3c16b6af01a83705189ac630105e1454b54b038cc"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_019.json",
+        "sha256": "999b1b7a75757133589bf9573b0fcad9d9116960ab76e89f5c0d825977cb9765"
+      }
+    },
+    {
+      "id": "R_020",
+      "godotCount": 185,
+      "cocosCount": 185,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 24
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_020.json",
+        "sha256": "fc6571e496ecc986f9a2afdd972e4ebc8e0a4d5d485035b8e52f1dfa718956cb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_020.json",
+        "sha256": "b6d527e53e12d2c889c75ce36cf51bc97ebb1711486771718af70d62600e6baa"
+      }
+    },
+    {
+      "id": "S_020",
+      "godotCount": 36483,
+      "cocosCount": 36483,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4561
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_020.json",
+        "sha256": "76a0ca0f4cf9c4021f73a30d568a7277b4efd7ce15fe08ee73407fddf27f6d0b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_020.json",
+        "sha256": "7bca89f1ff44fb661eecc9e2991a0ba6a971b296eb1ebd07c213c1b2a6878d44"
+      }
+    },
+    {
+      "id": "R_021",
+      "godotCount": 329,
+      "cocosCount": 329,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 42
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_021.json",
+        "sha256": "38702389c1b224283264f32a62c8697a6aed96df0e2822c0d2560faf37f5f49c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_021.json",
+        "sha256": "5e300747cb9c026e2369db809424ce6f62902b4c5fff6afb67b266c4fc4f5438"
+      }
+    },
+    {
+      "id": "S_021",
+      "godotCount": 48242,
+      "cocosCount": 48242,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6031
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 66,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_021.json",
+        "sha256": "19e2e8718edb2fed95255cd9a78a59d73f7a06ff337526fafb357bb675d92156"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_021.json",
+        "sha256": "6030a16bf5d15b74436e880e386681c4210faba8af142ba12386c60f5b3dbb09"
+      }
+    },
+    {
+      "id": "R_022",
+      "godotCount": 437,
+      "cocosCount": 437,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 55
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_022.json",
+        "sha256": "3185c1210a4e3efcf77546790707b839387bdece173c0e5f9ef85193720711ff"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_022.json",
+        "sha256": "2f2182eff58c20ffe5c1fb364937bd784d308e5714bbd68647af5b8df03e1ba5"
+      }
+    },
+    {
+      "id": "S_022",
+      "godotCount": 48291,
+      "cocosCount": 48291,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6037
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_022.json",
+        "sha256": "2f0ffe6db8a49bffb581e00238e2a4c566599ab671184733185bdc629260c753"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_022.json",
+        "sha256": "f3000364411f3469fff12e07679b71e9e4cc53a6875892bb0ec9995e47c4742c"
+      }
+    },
+    {
+      "id": "R_023",
+      "godotCount": 421,
+      "cocosCount": 421,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 53
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_023.json",
+        "sha256": "7481299034e0766f846d73419332a6a442500e4ac61b6a458f5aa49bca639491"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_023.json",
+        "sha256": "b48fd4be403dfe826b818d9b54434d63beca9136cc2680a93bd34fdc00022ade"
+      }
+    },
+    {
+      "id": "S_023",
+      "godotCount": 48305,
+      "cocosCount": 48305,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6039
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_023.json",
+        "sha256": "e275283045858339f90e105ff4a4541957f31f74c6be756b3f09c6d51e7ef5b8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_023.json",
+        "sha256": "20f81950b78d119528b4e5fdbaf0a5bbe4af0481ee5f5e551e9407506cefca95"
+      }
+    },
+    {
+      "id": "R_024",
+      "godotCount": 135,
+      "cocosCount": 135,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 17
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_024.json",
+        "sha256": "214459bfa5fe0517bed486ba2cecfb86151410a7aead00fae3015e500a395a16"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_024.json",
+        "sha256": "a01fbe64b04913215bd50bd488ba0a5ca3a69cff22ad74268540eb51a185f3a7"
+      }
+    },
+    {
+      "id": "S_024",
+      "godotCount": 36151,
+      "cocosCount": 36151,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4519
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_024.json",
+        "sha256": "e322ae4ee95b1783ff046e31266b7dab23ad9a4c8da62eca49ee724dac6959a7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_024.json",
+        "sha256": "38454a8e893f6bc3cb2b01feafe5ab96af9cd3087b30c00ecc153ed248039694"
+      }
+    },
+    {
+      "id": "R_025",
+      "godotCount": 19,
+      "cocosCount": 19,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 3
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_025.json",
+        "sha256": "79af142aa04a9682aa4eb238001b0adb48608876e2beb7ed691095a56d56c7af"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_025.json",
+        "sha256": "75e7a622a808034e4051a55941db04861f498ab2335c2a0d2906c4951530520f"
+      }
+    },
+    {
+      "id": "S_025",
+      "godotCount": 48587,
+      "cocosCount": 48587,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6074
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_025.json",
+        "sha256": "763738133b22a8ab14fb8ea02018635a5a38f65dd5c9c0fde2a086172f43b568"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_025.json",
+        "sha256": "e3beaf282bb4715757f252ceb603f1657f1fe23dad307a4b5087aee7bd43eee4"
+      }
+    },
+    {
+      "id": "R_026",
+      "godotCount": 295,
+      "cocosCount": 295,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 37
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_026.json",
+        "sha256": "0d115b28609b58e4f7b7c5a0ca0658c2e12e28d1c2a692959219eb19bc290f42"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_026.json",
+        "sha256": "b2760a778216c3cc06ead4996b242e07bd1a020754659d3650b26f0fdd35694d"
+      }
+    },
+    {
+      "id": "S_026",
+      "godotCount": 36376,
+      "cocosCount": 36376,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4547
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 26,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_026.json",
+        "sha256": "3de4ae665ecfe7b2ea5dd27328d118d53994dfd1fbdd18bf8d1e948b712b5faa"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_026.json",
+        "sha256": "cf24bf4f037959b9c0fd6dfdc38a520bd13519fb316ead4550d2cdd1940da462"
+      }
+    },
+    {
+      "id": "R_027",
+      "godotCount": 523,
+      "cocosCount": 523,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 66
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_027.json",
+        "sha256": "8544a08890e6054d574e619671935a7ac970fe20440448aebdacff4159de62d0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_027.json",
+        "sha256": "a5f7cd991c53ec64b01d8cabd85b7c5457435b44798ecfe1763eea5b0048939d"
+      }
+    },
+    {
+      "id": "S_027",
+      "godotCount": 36732,
+      "cocosCount": 36732,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4592
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_027.json",
+        "sha256": "3ebe34b5b5726e37224acfbd5160581a3cc79e95f377e21716878a6545acdcdf"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_027.json",
+        "sha256": "354489cb8a410298a2bd376960d2979deffb339699827775e64639581b1ee897"
+      }
+    },
+    {
+      "id": "R_028",
+      "godotCount": 268,
+      "cocosCount": 268,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 34
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_028.json",
+        "sha256": "8155ebdb425a2c10b3927f291e3e6698ca4e08da53aa2320897b6c7762c03663"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_028.json",
+        "sha256": "db2f291d4e3d01aadc07bff44da9c9b934571f04cc039551e2819596c4c2a6a7"
+      }
+    },
+    {
+      "id": "S_028",
+      "godotCount": 47639,
+      "cocosCount": 47639,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5955
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 34,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_028.json",
+        "sha256": "939e1132b106300f55a5888dc6f1bf3bf3863a2faae3ba1a43163666b36ed145"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_028.json",
+        "sha256": "be4e5b1c71e977c20fb9e31cffded6606ab1f69627a4c9d9c09e2b42dcd454eb"
+      }
+    },
+    {
+      "id": "R_029",
+      "godotCount": 150,
+      "cocosCount": 150,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 19
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_029.json",
+        "sha256": "b101dbbff6887bb695442eda12a0341fb59e97177e6f721304f7992c15d604a3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_029.json",
+        "sha256": "4ff73148317a34e41ac1e0571b617231304a62293d5167cedf586eb4aa250145"
+      }
+    },
+    {
+      "id": "S_029",
+      "godotCount": 290,
+      "cocosCount": 290,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 37
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_029.json",
+        "sha256": "98b0ad3573c80f6d26d8330bd5cdbfaa6c6f7213d0deae9784aa25756dfd3548"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_029.json",
+        "sha256": "e3932ec863b0c048543a2be12392e9cf83754d173332aea27f310bad2468b8eb"
+      }
+    },
+    {
+      "id": "R_030",
+      "godotCount": 376,
+      "cocosCount": 376,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 47
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_030.json",
+        "sha256": "67a826fa330c722d087baaa500cf27db461011782f264d2603b452b886291ce6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_030.json",
+        "sha256": "3c1a9671e5346a6eb0dc43152f2144a171a104d485eb57479341e0fc8cc43fcc"
+      }
+    },
+    {
+      "id": "S_030",
+      "godotCount": 36552,
+      "cocosCount": 36552,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4569
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_030.json",
+        "sha256": "5a2aa300e63d2e380312160587dca61963ce7c8da8eb187c9af0febafa07d480"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_030.json",
+        "sha256": "13aa26142ad70334b78559c3231a56d5a8af20c07fc195b5c13bd9a09f9962be"
+      }
+    },
+    {
+      "id": "R_031",
+      "godotCount": 18,
+      "cocosCount": 18,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 3
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_031.json",
+        "sha256": "2ce8255d481efe8ced67ccc772a09747b006dd5d82eb9e75e2182f9b75d6cfc2"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_031.json",
+        "sha256": "b1336968056244b30606864629e317542416cc81207f0af3ca1b7bf9592b3f7c"
+      }
+    },
+    {
+      "id": "S_031",
+      "godotCount": 48159,
+      "cocosCount": 48159,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6020
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_031.json",
+        "sha256": "fce8fab3ad0ca68ab8caf19569a65f5f9bd971064b976b6acfe658674a0a2f2d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_031.json",
+        "sha256": "99d9237fbb0e30636eb959158ba1c12a0339047dec87a8c9d743c1eb270269e7"
+      }
+    },
+    {
+      "id": "R_032",
+      "godotCount": 42,
+      "cocosCount": 42,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_032.json",
+        "sha256": "330965df5d38bcd9f8f8b25e94f5b332066379226e0911957f9632233db7e47c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_032.json",
+        "sha256": "02b5a183aa703ff6398eb0cd8483bcd68574629103ca74d5d956f4cffe9f4cb1"
+      }
+    },
+    {
+      "id": "S_032",
+      "godotCount": 48334,
+      "cocosCount": 48334,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6042
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 52,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_032.json",
+        "sha256": "8a4955e09bbd6add62cc75075b8a6e7b8a6485a39f9132a5edbd27a70fe4ca09"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_032.json",
+        "sha256": "a71f10f21d8ae2ee71c2222511a81dd4d6b22a11bbbf91736ab2637003557c80"
+      }
+    },
+    {
+      "id": "R_033",
+      "godotCount": 308,
+      "cocosCount": 308,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 39
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_033.json",
+        "sha256": "e1982e2621fae9066ae950252a14cdc8e453c9396933f63e9d34731adf6fac3c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_033.json",
+        "sha256": "8cf1aa0e2ad3a4837dcb9d1c93de3ee57b00297f0d0d8460c096f818a6ea0e37"
+      }
+    },
+    {
+      "id": "S_033",
+      "godotCount": 36233,
+      "cocosCount": 36233,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4530
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_033.json",
+        "sha256": "528884358de09f2081b64fa49d6e2ea07dc04a630c4801ca93d8c44ab09907c4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_033.json",
+        "sha256": "2bd4222eae23632843d14af718b0e0e94afffcfdb0e3966b7ac1f9889810ec55"
+      }
+    },
+    {
+      "id": "R_034",
+      "godotCount": 219,
+      "cocosCount": 219,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 28
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_034.json",
+        "sha256": "13005f8ae290e17a3ae62f64af7c95c97aa58d4e71df71b9d15b6d505c21c550"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_034.json",
+        "sha256": "ea536d9e3a42cafbbc9c2f09b4ed94b58ab0be11b6b857bfaefa169e975bed79"
+      }
+    },
+    {
+      "id": "S_034",
+      "godotCount": 36267,
+      "cocosCount": 36267,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4534
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_034.json",
+        "sha256": "341445d7c5392cb1093f083ed54163ea4d1c79413d02103135c70befe78d7ef7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_034.json",
+        "sha256": "f04e066533c5ca09b9996aac6a3c7c2fa022cd2e604c074f9c061b24694b0ed0"
+      }
+    },
+    {
+      "id": "R_035",
+      "godotCount": 331,
+      "cocosCount": 331,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 42
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_035.json",
+        "sha256": "36f1d884a83dbd660528e44c26ca163477c115e0df963d13350a582a1fe30cdb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_035.json",
+        "sha256": "ce5ce67e65d88bd2df78d8a63b09a884de9b6ee48c5a8a4492c9e1975a455d9f"
+      }
+    },
+    {
+      "id": "S_035",
+      "godotCount": 36126,
+      "cocosCount": 36126,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4516
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 64,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_035.json",
+        "sha256": "ce44d406322010b56e52bb745287667e46dd509c46597e462a4df91d71bd396b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_035.json",
+        "sha256": "578c6fc99cb9b7add171325075682d2e3d398e0bf7f864152f2f027950393e7b"
+      }
+    },
+    {
+      "id": "R_036",
+      "godotCount": 81,
+      "cocosCount": 81,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 11
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_036.json",
+        "sha256": "5cede45b7af42d8f71c63201fa61aeec8042ce5af5c5b634dab48f02fbcb0ade"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_036.json",
+        "sha256": "9d30409270ced80c965ed548a2ce57ce0f3b18bdc1d4b24e5a61fe1e2926d3b5"
+      }
+    },
+    {
+      "id": "S_036",
+      "godotCount": 48437,
+      "cocosCount": 48437,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6055
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 47,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_036.json",
+        "sha256": "fa3a1c5fc3d0001f1146c68adda699c0b650e941fab1f6345a70e4e797e01219"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_036.json",
+        "sha256": "60f5c8daa90eec2b5567dcd91a942624d925d34596638f5c7c12f9028ae1073a"
+      }
+    },
+    {
+      "id": "R_037",
+      "godotCount": 70,
+      "cocosCount": 70,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 9
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_037.json",
+        "sha256": "954fb4b09fc99ce3bddaa24ad1365992b0a04527696efc737821abca04865c1b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_037.json",
+        "sha256": "d40395d557d80a4b0afb1066453fd8423aa2590f0837bfef27e8d7197b2be91c"
+      }
+    },
+    {
+      "id": "S_037",
+      "godotCount": 48271,
+      "cocosCount": 48271,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6034
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 34,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_037.json",
+        "sha256": "a42c399c2699067cd8aff6fde5cbd40224eaa59ef680f90feda3cfe57bde8bd7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_037.json",
+        "sha256": "151ddb46af12e6d6370d58dfd48adb7d21814405f1efe5adfd97cf6aadf2060a"
+      }
+    },
+    {
+      "id": "R_038",
+      "godotCount": 381,
+      "cocosCount": 381,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 48
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_038.json",
+        "sha256": "a49b0a13b22b5e5862dd6c49e82bcb7ba9c66d5af1e2e503ccab19d523eaba0d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_038.json",
+        "sha256": "88a2804ed8f56871b1dc8435186ff42f02dddb911562e3b7706c773de0dde1e9"
+      }
+    },
+    {
+      "id": "S_038",
+      "godotCount": 36281,
+      "cocosCount": 36281,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4536
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_038.json",
+        "sha256": "b0abd45b04ceb663a59daee457a3e62e965fe52e92343f1db7933832b984a118"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_038.json",
+        "sha256": "a80c5ca70a4ca852b85eb958f05eacb88592750c8da445442ef181a2ef7b2556"
+      }
+    },
+    {
+      "id": "R_039",
+      "godotCount": 561,
+      "cocosCount": 561,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 71
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_039.json",
+        "sha256": "beeaf8ca92ff8e7b07330cc2491d9c3e8667ad58c7022523bfe141f35457e013"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_039.json",
+        "sha256": "063eaf65ef972f36360bc4190120afac604be7ab67a32e684b7ab816730a1ab2"
+      }
+    },
+    {
+      "id": "S_039",
+      "godotCount": 48504,
+      "cocosCount": 48504,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6063
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 57,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_039.json",
+        "sha256": "bc53775677665d6a46f4e2842365e24e958f62510d93d0ff860b6b8cfdaaeba8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_039.json",
+        "sha256": "06fb24827ecec393994207f1715967e579ce0f830a6241711979bf76fff2acd1"
+      }
+    },
+    {
+      "id": "R_040",
+      "godotCount": 151,
+      "cocosCount": 151,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 19
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_040.json",
+        "sha256": "f9faf8412d9c6076560bc1f00ac73142c0812494e67f2130ddfb5fda03627759"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_040.json",
+        "sha256": "699fe371f8ca52fd9703920cb79c7ce51a7cafa7474352afaf256737787bc5d2"
+      }
+    },
+    {
+      "id": "S_040",
+      "godotCount": 48400,
+      "cocosCount": 48400,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6050
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_040.json",
+        "sha256": "109ac0a228167403d93d02222675c596097289b6041e87165ad95acb53625229"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_040.json",
+        "sha256": "03e79abf407c02ba948f85508eeb570661e7be5874bf6400e28301aa9d80ee2d"
+      }
+    },
+    {
+      "id": "R_041",
+      "godotCount": 114,
+      "cocosCount": 114,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 15
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_041.json",
+        "sha256": "bb330eb0bfce632309d9cfc37d2810a7bcf0bea66b383ad900aeea0205b52b91"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_041.json",
+        "sha256": "15db1bc29e15a59771ae14ed0c97cc22156a9c81d747a3440a8e5f877116d115"
+      }
+    },
+    {
+      "id": "S_041",
+      "godotCount": 48451,
+      "cocosCount": 48451,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6057
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 48,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_041.json",
+        "sha256": "9cf1c67973772c6e3638dde54cd774e86d9676b307296826b3b6a33b14418f2e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_041.json",
+        "sha256": "9a18876f5f6fbe4d14e870c6b61eb623e7752bbc0a27ecfafe3393f5ee71c7b5"
+      }
+    },
+    {
+      "id": "R_042",
+      "godotCount": 248,
+      "cocosCount": 248,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 31
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_042.json",
+        "sha256": "cb38973c954b0f400c2c29774143f648c7f46a05717520280a748924bc9438f4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_042.json",
+        "sha256": "525a499870e0995eed83e387b7ce181a0778743f9a3aafd88aa04e5a7b8534e6"
+      }
+    },
+    {
+      "id": "S_042",
+      "godotCount": 48428,
+      "cocosCount": 48428,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6054
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 61,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_042.json",
+        "sha256": "3e7406d49d79e49029abe84878eb598fc16d8366123e2e990ab77d086a5b8676"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_042.json",
+        "sha256": "a8e6291ce7cf48435bb89d1c47941ae1c2cf59c3302ccdd14589a9c687cc6291"
+      }
+    },
+    {
+      "id": "R_043",
+      "godotCount": 154,
+      "cocosCount": 154,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 20
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_043.json",
+        "sha256": "ca2ceb36eb3c937df8a1457de8d80451eed11a2e82d467a6f032870a9f16c0f7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_043.json",
+        "sha256": "f8cc86c393b2dc9c5efe395127b29054e0f670d0d435cce07b40240909efe1ec"
+      }
+    },
+    {
+      "id": "S_043",
+      "godotCount": 48343,
+      "cocosCount": 48343,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6043
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_043.json",
+        "sha256": "559c7ae6dab7a03c5323cd655a65eedf60a7c13700c394f82599ad3f625af37e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_043.json",
+        "sha256": "a41da1974dd8db45bec3b85217e45e377eab8c1a8a8f3e450cf69e81ef6b344a"
+      }
+    },
+    {
+      "id": "R_044",
+      "godotCount": 125,
+      "cocosCount": 125,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 16
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_044.json",
+        "sha256": "6852ffe1616e59751b304d150c92b13dc285655582d8c2354926555f1090a123"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_044.json",
+        "sha256": "87a8d25978fe6d996c0c1948e19cf1c3714f2afb505e6ab35ae0983c8eb3625c"
+      }
+    },
+    {
+      "id": "S_044",
+      "godotCount": 48361,
+      "cocosCount": 48361,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6046
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_044.json",
+        "sha256": "111e9e27e1436c7cf73c4aa1f0bb808e4ac7e13de92038f0d2a8f907a6ed6223"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_044.json",
+        "sha256": "167358f0001e7658531852e709e6a72ae8d9c963e846b6dc51470f1cdbf5c67d"
+      }
+    },
+    {
+      "id": "R_045",
+      "godotCount": 127,
+      "cocosCount": 127,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 16
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_045.json",
+        "sha256": "59dfd8e37eb53c063fbb3484fde74e54728f4c30d8cef9dbb138ef325712d123"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_045.json",
+        "sha256": "8c32c6649d63a312537f1e2bcd1ce75c742761afcdec843b94ca8bce5310d6e9"
+      }
+    },
+    {
+      "id": "S_045",
+      "godotCount": 48216,
+      "cocosCount": 48216,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6027
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 72,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_045.json",
+        "sha256": "1e2f0be49b5fd4216feab984dc981d6ead200b1ee2d12e2a0f4be75f03bc8da9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_045.json",
+        "sha256": "7c670d037905620343986e27654435788615847cb84cb40cd95cba7119789f61"
+      }
+    },
+    {
+      "id": "R_046",
+      "godotCount": 1067,
+      "cocosCount": 1067,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 134
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_046.json",
+        "sha256": "87870b75c1ff661a0127c919cb3bd375158669e3213757f8ff1df699fdd49d29"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_046.json",
+        "sha256": "1efff51f522354535afea01a4cc20481d0df09d6a76a8d1ed95218da04f02efb"
+      }
+    },
+    {
+      "id": "S_046",
+      "godotCount": 48316,
+      "cocosCount": 48316,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6040
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_046.json",
+        "sha256": "637fbb73b0efd81c790208918f6ec8c9e3884daad783b12297957a8c102265c6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_046.json",
+        "sha256": "e818d8f803e3c45129d55b9a2947439d95b1a0b8426b1e36454dac457dd327b9"
+      }
+    },
+    {
+      "id": "R_047",
+      "godotCount": 365,
+      "cocosCount": 365,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 46
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_047.json",
+        "sha256": "d0dee3ac0ee82ef998a16fd11ee03ab5fa6ab2050cdc708f02248a65ad497f50"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_047.json",
+        "sha256": "6cdfbe1dc3ed10885dfb37bf3bdaa7eda86bf81b0247dd2058ba4832f7ed0c2f"
+      }
+    },
+    {
+      "id": "S_047",
+      "godotCount": 36249,
+      "cocosCount": 36249,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4532
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 64,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_047.json",
+        "sha256": "44932e0ed35799fef59a64afc1c974c39fe0b6afe52d7e7a9c97b430bc624822"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_047.json",
+        "sha256": "021a7baefd8743cce33a2bbbb6117db1a6ba77cb985677e8fffac560c8e5e8d0"
+      }
+    },
+    {
+      "id": "R_048",
+      "godotCount": 474,
+      "cocosCount": 474,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 60
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_048.json",
+        "sha256": "763f46edfd950d48a1370468505e00e49da0862e0cde39f171922c3a00c6c303"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_048.json",
+        "sha256": "10b11defddd5d93c634f7451c41802f91fb60da4e600329638cc4ad04e68ac0e"
+      }
+    },
+    {
+      "id": "S_048",
+      "godotCount": 48166,
+      "cocosCount": 48166,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6021
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_048.json",
+        "sha256": "1d054e2b6599a50b45ea87269755a9d85909b53c284b6c687a27dfe8433452e4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_048.json",
+        "sha256": "840f9960925623d29af4b531e712b048fbca41d1063c823f8acfefe12a2c2615"
+      }
+    },
+    {
+      "id": "R_049",
+      "godotCount": 252,
+      "cocosCount": 252,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 32
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_049.json",
+        "sha256": "d42e470d16b6144f1a622f1a3e443781f709c2437d498e1d1c584a954c991303"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_049.json",
+        "sha256": "93f0032a91576a00fdd00e959d42b1b2aa87b084957f22903d29a6164cac86d0"
+      }
+    },
+    {
+      "id": "S_049",
+      "godotCount": 36171,
+      "cocosCount": 36171,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4522
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 79,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_049.json",
+        "sha256": "2e965c0052253ab4de25647f7f7369a50281493cefa37d4565a834771f22d781"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_049.json",
+        "sha256": "cb98fb3fbe5a240be131c94b2df0b76c7673bfaa4f94b3c984b78676bc3f6123"
+      }
+    },
+    {
+      "id": "R_050",
+      "godotCount": 240,
+      "cocosCount": 240,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 30
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_050.json",
+        "sha256": "6a004f2b16abd2ce17aa54d4af22091b8068c3126048fc7b3894682ab9ac82ef"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_050.json",
+        "sha256": "0d2d97c5ba602f0042c3befcdd25216cedabaffb4bfd0ee8c8738b0cd69c4c35"
+      }
+    },
+    {
+      "id": "S_050",
+      "godotCount": 36262,
+      "cocosCount": 36262,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4533
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_050.json",
+        "sha256": "4eb1e3524e78abc5b80739f90bad1dc991bac6514b87fd3951129b88e377e383"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_050.json",
+        "sha256": "e6f6c0a58bd019af891ae1392e13f0c2afcf75de01e65ca8801a88cd1417d176"
+      }
+    },
+    {
+      "id": "R_051",
+      "godotCount": 151,
+      "cocosCount": 151,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 19
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_051.json",
+        "sha256": "c8c0655c3be9477287e8fa8aa5f7db7e830e968d2bcac5454f974f6b64ef1fc5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_051.json",
+        "sha256": "305ee1a8bbd4765aad2c87c10d9ad7f8d153dacb0f78d2f2487a2e387909873c"
+      }
+    },
+    {
+      "id": "S_051",
+      "godotCount": 36259,
+      "cocosCount": 36259,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4533
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 86,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_051.json",
+        "sha256": "56e494cdf7481f5c0b8c2c143e4aa25ac48ed1e6e3f1662388bdfdbd31d1bd29"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_051.json",
+        "sha256": "a7b16c8f835de6d937d3a1b0968bda3d1e2ed7631894e2d2acbd3ecd6cc141db"
+      }
+    },
+    {
+      "id": "R_052",
+      "godotCount": 345,
+      "cocosCount": 345,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 44
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_052.json",
+        "sha256": "090b1bc0c851285339015f134b14e56304656137334385b82a7012598f0e8b95"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_052.json",
+        "sha256": "7fe5f1d62b74b0db015099db66d012fd1927fa1b56d71cd641df0efab345986e"
+      }
+    },
+    {
+      "id": "S_052",
+      "godotCount": 36204,
+      "cocosCount": 36204,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4526
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 12,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_052.json",
+        "sha256": "2d3b2ffd4f111bda68ac0394c949045d5324ea76252a4bd82ab9456cb9c4001c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_052.json",
+        "sha256": "60a661a291736ad7f36712e3654d142d3621f5dfebbba47524c9a78e54ef3f0f"
+      }
+    },
+    {
+      "id": "R_053",
+      "godotCount": 86,
+      "cocosCount": 86,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 11
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_053.json",
+        "sha256": "363a323b7ba3ffafe6a4f6e9e6b7d1cde739c7a16ec974fff75fa3a49ceaeb66"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_053.json",
+        "sha256": "5680c2b901a3a49f24f7843e254847a40a9cd563ea84984508fa7c59072ea564"
+      }
+    },
+    {
+      "id": "S_053",
+      "godotCount": 48467,
+      "cocosCount": 48467,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6059
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_053.json",
+        "sha256": "77405d223a8ab84b5c9e1a22747b4d62d90378b8831145b5c25233be986f2813"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_053.json",
+        "sha256": "e1a8fd080332b8cd76fc670c2f0fe36e71bffb701c514765f6fdd3f08d687245"
+      }
+    },
+    {
+      "id": "R_054",
+      "godotCount": 123,
+      "cocosCount": 123,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 16
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_054.json",
+        "sha256": "6bc33c6f5f7e430beefc55f07044ceef88c19b2bad0e38f90d3f09974fd1d5f2"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_054.json",
+        "sha256": "75499ce969f839d89904914330aa62af960360aadd93c5fc95f9d4cafe5acaa1"
+      }
+    },
+    {
+      "id": "S_054",
+      "godotCount": 48346,
+      "cocosCount": 48346,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6044
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_054.json",
+        "sha256": "5070a83a7907f7c44e67971ee8f8f152c3e633efb5628f4da68dfdc13ad3313b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_054.json",
+        "sha256": "c5880af1870ae757e7f713456bcfb740fdfd24f93a4d24f5155fd78e098044c9"
+      }
+    },
+    {
+      "id": "R_055",
+      "godotCount": 179,
+      "cocosCount": 179,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 23
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_055.json",
+        "sha256": "fdd899665c8109d5bc239955684d37be962c21b22141c9d1fcdeb4576291ea0d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_055.json",
+        "sha256": "869ccce30ed9993c89e9a66417e4c3be38b0f69348b7c54621e6b7ec912e8c85"
+      }
+    },
+    {
+      "id": "S_055",
+      "godotCount": 48308,
+      "cocosCount": 48308,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6039
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_055.json",
+        "sha256": "6fd2e68e9802c97cdca37953a70cc06a9ca70fdb3d3692c27ca45c32c3798faa"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_055.json",
+        "sha256": "2f0a1ebea65e92463dacc97106af8ee949db246293411a7d07347428587f3de3"
+      }
+    },
+    {
+      "id": "R_056",
+      "godotCount": 34,
+      "cocosCount": 34,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_056.json",
+        "sha256": "12a32e96b932da18104285b9566a7dfe9b77f75de3ee9988ae94448b27e2bce1"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_056.json",
+        "sha256": "ca2bd3b545f238e80fc1fc7cc77fdf8d556d8004d8c77c04c9666b418b263e22"
+      }
+    },
+    {
+      "id": "S_056",
+      "godotCount": 48741,
+      "cocosCount": 48741,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6093
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 69,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_056.json",
+        "sha256": "315164e7f9a38dccdd2073a300ab5b16a0df15b91780cf6bbc1c1ea7baf84842"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_056.json",
+        "sha256": "e83d9f233b0223e9ad5d786dde99b9a181c23a3f90ce6344ec7565bde01c899e"
+      }
+    },
+    {
+      "id": "R_057",
+      "godotCount": 181,
+      "cocosCount": 181,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 23
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_057.json",
+        "sha256": "18510e030564e3679d96f90cc6f0b34ea884fb2d003dedb88f4d96914a177825"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_057.json",
+        "sha256": "694facedb650713c21eba540d9151b31584f55c6d416669065642ce3f93ea5d5"
+      }
+    },
+    {
+      "id": "S_057",
+      "godotCount": 37476,
+      "cocosCount": 37476,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4685
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_057.json",
+        "sha256": "4bc7211027448b2fe113e7b26ef08b1f74a43d9170e5ddfcc997e32bcf9cff01"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_057.json",
+        "sha256": "5857876117e1831ec82982e1885bf4857d993cebe58fa4a1f5e5f01934c884dd"
+      }
+    },
+    {
+      "id": "R_058",
+      "godotCount": 1597,
+      "cocosCount": 1597,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 200
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_058.json",
+        "sha256": "9d68e01bfad27e8e2bcacf01da8f50c44de0d80a53a2f563a3b052983bee3718"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_058.json",
+        "sha256": "35dab90efff62848f6bcfc994a26ff3fe431610df00fe8e6e87376f17b6e3d0c"
+      }
+    },
+    {
+      "id": "S_058",
+      "godotCount": 47163,
+      "cocosCount": 47163,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5896
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 16,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_058.json",
+        "sha256": "99ada5f6d2a2e8a47abd2626bc64673bf1922e4db6d34dcc7f801ad4b6ded87d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_058.json",
+        "sha256": "3511a466ef8b59703949c88e085aa7e123354d8cd93c79eb26781d97d1594299"
+      }
+    },
+    {
+      "id": "R_059",
+      "godotCount": 44,
+      "cocosCount": 44,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_059.json",
+        "sha256": "26bdbe603d4628a7b6cf0bd567cb7360ba1d862aad6f192dfb8fed2a39516b3c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_059.json",
+        "sha256": "60fc060ec45a6319f16e000d07cba81e365dd070b888099b9e4c2e003ad76ca7"
+      }
+    },
+    {
+      "id": "S_059",
+      "godotCount": 36125,
+      "cocosCount": 36125,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4516
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 27,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_059.json",
+        "sha256": "203e716984e38bdc72eb17092c2bd102acdfb709ec2b5a030ac3d14f37d49f46"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_059.json",
+        "sha256": "d55a17cfdc982551531950add6f45fd4d1a769167df88af2d62d9124cb9af713"
+      }
+    },
+    {
+      "id": "R_060",
+      "godotCount": 208,
+      "cocosCount": 208,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 26
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_060.json",
+        "sha256": "15a213c67d73a80634f125272206f29107e96ac37bcbc4f112bcea9d19b102b6"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_060.json",
+        "sha256": "056dda0e8d7c9e05841ca436c1d137b5a8d7294a4fef51809be83232f8a33beb"
+      }
+    },
+    {
+      "id": "S_060",
+      "godotCount": 47119,
+      "cocosCount": 47119,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5890
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_060.json",
+        "sha256": "65c5d9b55cd3c5b12f2f196c54c73e8462712f12687b20d8d99eebd36c28b9d5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_060.json",
+        "sha256": "50e838fef11678bca98b3345be947022b7be0c9a5021fcb82febe08bc5639125"
+      }
+    },
+    {
+      "id": "R_061",
+      "godotCount": 206,
+      "cocosCount": 206,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 26
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_061.json",
+        "sha256": "2711efe7c6a1168f465a1518e5937f95c43535bd1c965d11e5bdd032d2f91841"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_061.json",
+        "sha256": "7f268c108dcfd9ea3b0fc8ca4b3806f0360ed3d6bc0cbbea1bc381d22a952c03"
+      }
+    },
+    {
+      "id": "S_061",
+      "godotCount": 36362,
+      "cocosCount": 36362,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4546
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_061.json",
+        "sha256": "d7d87fe3f91d15a43b033522fd3d8b838bd2b723ae2d6ff22d55acaed7e07494"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_061.json",
+        "sha256": "381af835ea62fba104b51ffc66447bd335c65341cc1712dd2c76796d0c450194"
+      }
+    },
+    {
+      "id": "R_062",
+      "godotCount": 493,
+      "cocosCount": 493,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 62
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_062.json",
+        "sha256": "551fca701dbcf13142b2cd23148d39ae3429563a9c22f8c123eba35014589946"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_062.json",
+        "sha256": "fdf2a4083abcbf76b44f3390485a73df790e3542c35299781c1a284511394b14"
+      }
+    },
+    {
+      "id": "S_062",
+      "godotCount": 35345,
+      "cocosCount": 35345,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4419
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 22,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_062.json",
+        "sha256": "f9b15d5c1f06af20cbe5f6b9479598146ce1a0c68ce6519f7df15a4987fd768b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_062.json",
+        "sha256": "24dde423d2f451b1528e6b45361bf97d43c0059626e061c2d071fb9b64d3f99b"
+      }
+    },
+    {
+      "id": "R_063",
+      "godotCount": 74,
+      "cocosCount": 74,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 10
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_063.json",
+        "sha256": "a50f399f2d45ef4999eceef352301502eeaf19342e42c92a1ea01ad76dd1e5b1"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_063.json",
+        "sha256": "30859740866ec3ec76459adb2e56668f61436c476f69dd99d99a518a4322e241"
+      }
+    },
+    {
+      "id": "S_063",
+      "godotCount": 36158,
+      "cocosCount": 36158,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4520
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 57,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_063.json",
+        "sha256": "3221716785d2781324195c3cf98794c98981242ba721df9ff6365198e95325d5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_063.json",
+        "sha256": "7a2384d370b831006a18431b16967d8b6ad794917473000629d93ae7174f9bf5"
+      }
+    },
+    {
+      "id": "R_064",
+      "godotCount": 85,
+      "cocosCount": 85,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 11
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_064.json",
+        "sha256": "fb8c0a1672e387b277297bc7523f5da57d74e2b65559670dd8c06eca57b204b0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_064.json",
+        "sha256": "f07aa80b768f548094d66031bbbd9da45608e46c86a528f4e7c369dd9c3756a3"
+      }
+    },
+    {
+      "id": "S_064",
+      "godotCount": 36353,
+      "cocosCount": 36353,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4545
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_064.json",
+        "sha256": "4ad392e12115fbd992b59b1174d5f3b210ef57c2da28f8e120c44c23b6cf52b8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_064.json",
+        "sha256": "bba11419bf067d351c590b8637d0918e0c088adeabb8640583078a55f5a2e209"
+      }
+    },
+    {
+      "id": "R_065",
+      "godotCount": 73,
+      "cocosCount": 73,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 10
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_065.json",
+        "sha256": "41e065e47b332e083330a51f6975bd754a92d1aa7f5f3d69c037e803c4a93644"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_065.json",
+        "sha256": "cc2ac611d65d56119cdce425d285dcbd41b932c29d7b32e49d4faee15c8e9bb8"
+      }
+    },
+    {
+      "id": "S_065",
+      "godotCount": 36689,
+      "cocosCount": 36689,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4587
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 102,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_065.json",
+        "sha256": "e1ab87a4992bd1fb5bbd9da9dd961e8ad3c7f0d14a80390eba7139c6583f324c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_065.json",
+        "sha256": "5d20087a0e4a3b820959db38a66be0da3274e789643e19f3b8e8900b33b6dd60"
+      }
+    },
+    {
+      "id": "R_066",
+      "godotCount": 8,
+      "cocosCount": 8,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 1
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_066.json",
+        "sha256": "81cd7d21c2ce0edf91ab179328b35039dcbf324563e702c3c01fc745e2e77da5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_066.json",
+        "sha256": "72a0a8469aa7162677136bb5c62c978d5e191f35359e694352c0113ae74a6ee1"
+      }
+    },
+    {
+      "id": "S_066",
+      "godotCount": 36838,
+      "cocosCount": 36838,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4605
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 44,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_066.json",
+        "sha256": "8f29b04f6904a3948968e7d627b5947b85844839b79cb994d8f00aba9b392fdc"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_066.json",
+        "sha256": "f25cec1bac052da3429cccc2d28c49c359e17763969954a84fb430b321bdd0fc"
+      }
+    },
+    {
+      "id": "R_067",
+      "godotCount": 656,
+      "cocosCount": 656,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 82
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_067.json",
+        "sha256": "96d93fcf9b5d05b8eac548709398b3a571f65cf093609c59e43740a6ccba0740"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_067.json",
+        "sha256": "f40e4c0c8db74e5ce803597d87d0a98d6535445cb96a4c4593e7ffc91a331909"
+      }
+    },
+    {
+      "id": "S_067",
+      "godotCount": 35932,
+      "cocosCount": 35932,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4492
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 40,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_067.json",
+        "sha256": "cdaebc3c7bc23433198a2f641f738f27a3cc9069695180428c5565db94ff73e0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_067.json",
+        "sha256": "54c84f3c070f20f9af67bb394c7d7c377776239d4b789eeced0b7925b8cabb54"
+      }
+    },
+    {
+      "id": "R_068",
+      "godotCount": 106,
+      "cocosCount": 106,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 14
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_068.json",
+        "sha256": "cc01ac210f2be5d29ce96b2b9b5fe95ef75a28284360f8453904f789bd43930b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_068.json",
+        "sha256": "0868bc3331735df0e9b995c1c056ad16af383109812b8a193255de198cff2831"
+      }
+    },
+    {
+      "id": "S_068",
+      "godotCount": 36015,
+      "cocosCount": 36015,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4502
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 2,
+      "units": 62,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_068.json",
+        "sha256": "7204688721c36a309116efbe675a864579134d19808f17f8e00ff7dd9e3db190"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_068.json",
+        "sha256": "3f32e2e93b5c2254f2edd2d950043d13c70019ce14390794c649d4ecfee038e1"
+      }
+    },
+    {
+      "id": "R_069",
+      "godotCount": 83,
+      "cocosCount": 83,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 11
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_069.json",
+        "sha256": "243b6a5148e99b99e4f8413ac77ac8991ddc64a08a27fb98e71e6f589e583238"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_069.json",
+        "sha256": "8ac4af6ae1ab50e02b1ebe428551edc27de96022829d615d5b4af5a0366a62b8"
+      }
+    },
+    {
+      "id": "S_069",
+      "godotCount": 48674,
+      "cocosCount": 48674,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6085
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 93,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_069.json",
+        "sha256": "846003c8bbd4e8ebacdc4ef4d66e80af7c79af2b3301751ceb7de2c205eaed7c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_069.json",
+        "sha256": "553a72c743538744a4b680fa409a87e3641a69e687a9635130d82bbf0662140a"
+      }
+    },
+    {
+      "id": "R_070",
+      "godotCount": 49,
+      "cocosCount": 49,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 7
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_070.json",
+        "sha256": "aeb09c824dafb080a3d72c44b5c1b1e8a569e449b6dd0acbc60686ea0b34abb9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_070.json",
+        "sha256": "310660c4f68b4919624fe659183ec93e062993ff0d656d4cb10a34c6534e951a"
+      }
+    },
+    {
+      "id": "S_070",
+      "godotCount": 47174,
+      "cocosCount": 47174,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5897
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 77,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_070.json",
+        "sha256": "854f4737095d20fac22f44addf622d2defe859062f613169ae21e92429d39878"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_070.json",
+        "sha256": "f0eb586559727de92eec476563f0f8b9c21a5bf957a6e926ad40095fd8fb3b51"
+      }
+    },
+    {
+      "id": "R_071",
+      "godotCount": 249,
+      "cocosCount": 249,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 32
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_071.json",
+        "sha256": "577a0e2b41bede57f688e044a23d48b4e61b77b3dd474b150367021be6788608"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_071.json",
+        "sha256": "cda05dedee7c92241e032b330c97faafa1c829a51527edc9ebe8d5fa6e905240"
+      }
+    },
+    {
+      "id": "S_071",
+      "godotCount": 46965,
+      "cocosCount": 46965,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5871
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_071.json",
+        "sha256": "b91281588eb16008f734e9eff4079794dd56ef8196afe8911c5293f138b3c371"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_071.json",
+        "sha256": "b9af6574c797dff99f622de623e3c0e2499419af5d13aa6b9f1a0e918f61f46d"
+      }
+    },
+    {
+      "id": "R_072",
+      "godotCount": 1768,
+      "cocosCount": 1768,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 221
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 16,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_072.json",
+        "sha256": "4ebff616a0aadd83a17ca868735033e17451f795dd64f84eeee063b6c98953ec"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_072.json",
+        "sha256": "b9652c2fc5b91c510da0691e9c8fcaf11adb1f0d458c368ded730b2f0894e572"
+      }
+    },
+    {
+      "id": "S_072",
+      "godotCount": 35834,
+      "cocosCount": 35834,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4480
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 11,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_072.json",
+        "sha256": "d518e8b5d944aad7161fa3a1e957f6dfd3253ff7c80292b5d476cf80267e625e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_072.json",
+        "sha256": "b7e04d0705b929689a3c6060b25e029af464c4045013e0a38abce61078a1e91c"
+      }
+    },
+    {
+      "id": "R_073",
+      "godotCount": 167,
+      "cocosCount": 167,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 21
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_073.json",
+        "sha256": "71910c92c6485a16ba9d786f349bdf82f99cb7046b25aa3ddd9bff95d575a1a4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_073.json",
+        "sha256": "b6c3683450d654320c9b5e60cead9b8f74c9037c3f015ec3b024f85dbb0eb093"
+      }
+    },
+    {
+      "id": "S_073",
+      "godotCount": 36175,
+      "cocosCount": 36175,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4522
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 24,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_073.json",
+        "sha256": "211053b81a84b1ffdf7e0a3cbb8252e53f7e189347798ea7f59a628c72057311"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_073.json",
+        "sha256": "43024a4dfc06af9dbdfb0782350f1f93af5a88e4f6c12fa447269db47ea3f017"
+      }
+    },
+    {
+      "id": "R_074",
+      "godotCount": 54,
+      "cocosCount": 54,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 7
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_074.json",
+        "sha256": "a26232c48c5c0e2f9e7f791a2b87c0fba1eebbbff217a6033434d73f3264de3b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_074.json",
+        "sha256": "5740ca36d320085557def80d6c48cbd22153c98fe4b4f4a54cc6699ffcf0d952"
+      }
+    },
+    {
+      "id": "S_074",
+      "godotCount": 35783,
+      "cocosCount": 35783,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4473
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 68,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_074.json",
+        "sha256": "462060550f540d92ed1a790932d1849eeb1bedc4fec5ed31bbb79d3f82e778c9"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_074.json",
+        "sha256": "9d1023d4218639a7a0663d9fb8d698879af71e03b9ee990133743ad4900ba3f2"
+      }
+    },
+    {
+      "id": "R_075",
+      "godotCount": 582,
+      "cocosCount": 582,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 73
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_075.json",
+        "sha256": "1193c7086728857837b0e1934985b7e0cd74fe81d2f637e6c00be70f3d7f24bd"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_075.json",
+        "sha256": "2dfd35e46ebaf158a73b8199d8203ef6a813832c2725a6d14b644493fa659665"
+      }
+    },
+    {
+      "id": "S_075",
+      "godotCount": 47382,
+      "cocosCount": 47382,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5923
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 73,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_075.json",
+        "sha256": "c1cb24afd6acaa1f8d106f0ea0cc7b045be49dfa1fd21406d21834cd835fb40f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_075.json",
+        "sha256": "697bd2217647052b7b7e2ca2b7769c8591e06d8fcbec553b4737c22754c1f6c6"
+      }
+    },
+    {
+      "id": "R_076",
+      "godotCount": 87,
+      "cocosCount": 87,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 11
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_076.json",
+        "sha256": "ea0455105e416f5081b99227a1eb3d513e5c754cf3aea628e72fca5a7c53656b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_076.json",
+        "sha256": "eddb1ca9864635c5b51bca6bf1c5c34b7aa11bfdbd9fce9cfe8a39871df1b551"
+      }
+    },
+    {
+      "id": "S_076",
+      "godotCount": 47220,
+      "cocosCount": 47220,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5903
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_076.json",
+        "sha256": "098dc8da87f4d4cf0a1ceb60550251988460da919482ed27141f8c7d06ca7852"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_076.json",
+        "sha256": "d55ea9bd2b698a0795c73cb425299058be66b98ce286a01fac73884753cd68e0"
+      }
+    },
+    {
+      "id": "R_077",
+      "godotCount": 436,
+      "cocosCount": 436,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 55
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_077.json",
+        "sha256": "f32d48e0952a06839cdb89f26a4df137f9f8005ec1ef57c17ad1e82329f82b1f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_077.json",
+        "sha256": "4780ff16f90e38aa080501ad40490ae604cc3fef9ea97104f10ec95dcb777672"
+      }
+    },
+    {
+      "id": "S_077",
+      "godotCount": 48598,
+      "cocosCount": 48598,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6075
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 74,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_077.json",
+        "sha256": "453175e9a56bb799a6cb65e1696757e5bb2077eed20f3c716815bab34ed12186"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_077.json",
+        "sha256": "f9698beeae944d90efd63d3988d041b5eb2c5f837de4ed07149c86ab4bbca264"
+      }
+    },
+    {
+      "id": "R_078",
+      "godotCount": 226,
+      "cocosCount": 226,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 29
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_078.json",
+        "sha256": "fa08e9bf63f08d5cadcc01237ab9b05d718cb9549db8765b3fad782204f72a27"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_078.json",
+        "sha256": "a8185aec57aa94360c1abe45e11665047bc3379496d64602ed5553657e083434"
+      }
+    },
+    {
+      "id": "S_078",
+      "godotCount": 47306,
+      "cocosCount": 47306,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5914
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 56,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_078.json",
+        "sha256": "65129d0823260bfb0e0c7529193e94696bb9176a84e11c252dda23ce2c9da621"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_078.json",
+        "sha256": "18a9699e9846d7986846931df6e240d88afefd9c73d4b3ed1703d72bcbd41198"
+      }
+    },
+    {
+      "id": "R_079",
+      "godotCount": 1119,
+      "cocosCount": 1119,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 140
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_079.json",
+        "sha256": "d395f57b2b7df11c12fffa839f8013c535070649107de3acee52b3464b67377a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_079.json",
+        "sha256": "cc4dd24308a6a298f8f9265051f68b2e7fdf356dafa223d48fe7c0db27e895eb"
+      }
+    },
+    {
+      "id": "S_079",
+      "godotCount": 35591,
+      "cocosCount": 35591,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4449
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 60,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_079.json",
+        "sha256": "40e4949e7636b035222d0ddc99fd98ad99e8189c51fbdc615ba73a93120f958d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_079.json",
+        "sha256": "2be960532ce721735ed7239780b40775dfd9d09fe891189ad4b142538aad0d28"
+      }
+    },
+    {
+      "id": "R_080",
+      "godotCount": 113,
+      "cocosCount": 113,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 15
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_080.json",
+        "sha256": "18bfd769005b452a343f91be47d5a7a408918c3a8bc18fe068cb9d0765690e41"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_080.json",
+        "sha256": "65bba5d173b38e6c5b6a9b5be62e918ad5ae88e310693092b6b7f728150f5077"
+      }
+    },
+    {
+      "id": "S_080",
+      "godotCount": 47546,
+      "cocosCount": 47546,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5944
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 99,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_080.json",
+        "sha256": "d2026c90947911f86e60d289361665a949dd7ee8a9f08c63eb34da87433166eb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_080.json",
+        "sha256": "f036b99983d9c2d10aa2449da6a8f8a4f717bdf78005cff59f4f29b6b761cf99"
+      }
+    },
+    {
+      "id": "R_081",
+      "godotCount": 185,
+      "cocosCount": 185,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 24
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_081.json",
+        "sha256": "43b63695ece26655df40a6c2677184b8b72e21b0755edab059c1e8a3af56864f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_081.json",
+        "sha256": "55c10d0e8bf0d362bd2c4343a7c16717e433b411e70ff42d0c42b0dd41a48da8"
+      }
+    },
+    {
+      "id": "S_081",
+      "godotCount": 47121,
+      "cocosCount": 47121,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5891
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 49,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_081.json",
+        "sha256": "06173efa0a74462da3c589ad39f4fce47ef027c2d4489f1c3c89c0e6ffeebf97"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_081.json",
+        "sha256": "bfc8f520214b1c782424bf910806bc8e51ea4ff50e3a28e911618368db91bda9"
+      }
+    },
+    {
+      "id": "R_082",
+      "godotCount": 93,
+      "cocosCount": 93,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 12
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_082.json",
+        "sha256": "511052ef0888cc8ade52a79d1e4f55d72e46d6625081ff215bda18395868bd78"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_082.json",
+        "sha256": "fc158eb31887303d5f48c70c671d5f88ad5187d95cd50aea24e2a820c9efa1da"
+      }
+    },
+    {
+      "id": "S_082",
+      "godotCount": 35432,
+      "cocosCount": 35432,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4429
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 53,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_082.json",
+        "sha256": "2fd5592fd539f11055308c05555c0929223fc2ed5b63fa04edbef865d2389744"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_082.json",
+        "sha256": "db5c1f611aee995b265b58b06804e0cc2c9e232b0bf2e5a8a275ae9bfc726820"
+      }
+    },
+    {
+      "id": "R_083",
+      "godotCount": 62,
+      "cocosCount": 62,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 8
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_083.json",
+        "sha256": "41cb2654717bca9ee57c2a8c5596d0f84357bd1fd94ebb615fa25dc91ab5c3eb"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_083.json",
+        "sha256": "ebc9a343dbe09702bc09aa575655a06cb08a8747a2fc07230e67c01d8b194a62"
+      }
+    },
+    {
+      "id": "S_083",
+      "godotCount": 35562,
+      "cocosCount": 35562,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4446
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 25,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_083.json",
+        "sha256": "e191dde1dac68f80cff386c7a7c70353c4f6753957e48b8752d2680abdcb9103"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_083.json",
+        "sha256": "68555aa7257fc9bbf40ff5fe15122578928a8d4f291987399d410f40babc1fb1"
+      }
+    },
+    {
+      "id": "R_084",
+      "godotCount": 92,
+      "cocosCount": 92,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 12
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_084.json",
+        "sha256": "376c31048bd328cbdab26948f5e96ef5845a656c2093077131641167f5bd25b4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_084.json",
+        "sha256": "4e3b9a831c6ede07df629619c54f9aba32804e24b8cc9253c3a56a20a012681c"
+      }
+    },
+    {
+      "id": "S_084",
+      "godotCount": 47680,
+      "cocosCount": 47680,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5960
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_084.json",
+        "sha256": "2deb4914777d5c7ce57d0e2d9b2ab54230301d582c43496cb3eb44efd177846f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_084.json",
+        "sha256": "6d3d8b54b199d01f9b3fb2f31ff30d16e7d2d5a68b9e577809e3a363757f5e5e"
+      }
+    },
+    {
+      "id": "R_085",
+      "godotCount": 389,
+      "cocosCount": 389,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 49
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_085.json",
+        "sha256": "b9478fd41a9db3d51a6697bc5f78fa5ad4f4f431c0a5293c73ca4d63c7410937"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_085.json",
+        "sha256": "3d75833de333893965e7b6e086c0e368e54f6ce0fba813b7e61f44086a7f956d"
+      }
+    },
+    {
+      "id": "S_085",
+      "godotCount": 47576,
+      "cocosCount": 47576,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5947
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_085.json",
+        "sha256": "e7114a4eca5d7da34efe17caa0591785b6fe346f5b2a58af298c9e28729a8815"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_085.json",
+        "sha256": "21888efe481962898f3888cfc0e9aac347c097ba53a2562b8b49ae2754baca07"
+      }
+    },
+    {
+      "id": "R_086",
+      "godotCount": 477,
+      "cocosCount": 477,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 60
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 3,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_086.json",
+        "sha256": "7029e85f1db55ec1c40c856708a7675bc67d65d24901da65309824ae3a600d5d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_086.json",
+        "sha256": "46d8b1951a0f90eb7cb38660970d410c08d688330ef6c2318fea5ed085a3d78f"
+      }
+    },
+    {
+      "id": "S_086",
+      "godotCount": 47884,
+      "cocosCount": 47884,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5986
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_086.json",
+        "sha256": "260aa3cab71db493cad11554f37352a1ac5c521a535a93514d4791dce8a2e112"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_086.json",
+        "sha256": "8749b6391e22ddcd5f79f711f844c95f55c94b2f4f21bd377eea265f8a4480fe"
+      }
+    },
+    {
+      "id": "R_087",
+      "godotCount": 781,
+      "cocosCount": 781,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 98
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_087.json",
+        "sha256": "8a7b760a7d3bac67e3e71bb3d54808e43628cf5b3f8c1a64706a7d7c0ad49249"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_087.json",
+        "sha256": "90c36c7212fed0000eaa3af5e9b70e6e8849a11f9e6c613c90ffbd869238fd53"
+      }
+    },
+    {
+      "id": "S_087",
+      "godotCount": 35334,
+      "cocosCount": 35334,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4417
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 41,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_087.json",
+        "sha256": "6f8d75cc1f722a86e31167f2036c70f73cd59e166ef0c38019786adfc3866e3f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_087.json",
+        "sha256": "25e0106b6ef1e486b3257fe6a4cf1e469d587082de7fdb4d634cf84ebba1d458"
+      }
+    },
+    {
+      "id": "R_088",
+      "godotCount": 228,
+      "cocosCount": 228,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 29
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_088.json",
+        "sha256": "52543491f1b4561aabeb7cf8ffbb7bc9b539b9ea5a674cf1681f31dd5935a3af"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_088.json",
+        "sha256": "0441a1f5281cf36662958220b85c835c3a93f8a741c8e592938bd1515664f7e5"
+      }
+    },
+    {
+      "id": "S_088",
+      "godotCount": 35857,
+      "cocosCount": 35857,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4483
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 65,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_088.json",
+        "sha256": "3aff1ae43ae557848b6b14d8eabc308a303ece537e05fd31222e5efb4a011a49"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_088.json",
+        "sha256": "5ecd404e89eef41ae6b992e7b068cfd8356b73f0ca148657c50d966028296b88"
+      }
+    },
+    {
+      "id": "R_089",
+      "godotCount": 53,
+      "cocosCount": 53,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 7
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_089.json",
+        "sha256": "f3cf6c8ac07ee706ce2a6374dc2ab2bb2c190abd1a297b1e7e62735e3085b717"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_089.json",
+        "sha256": "7083febabd3c03336fe39fa4f98e6799b5a4b94a9eebdf4d0d4f7c7fd7a247e6"
+      }
+    },
+    {
+      "id": "S_089",
+      "godotCount": 35838,
+      "cocosCount": 35838,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4480
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 101,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_089.json",
+        "sha256": "a9ad1d3205fb0483e22d6d6f3d5274341536e9c0149991038111303740f8c2d3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_089.json",
+        "sha256": "e826877287f173efdf23784af2c38b1f58490c423255e3202a5aed9404b9f403"
+      }
+    },
+    {
+      "id": "R_090",
+      "godotCount": 43,
+      "cocosCount": 43,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_090.json",
+        "sha256": "90788f742b83c1bb8b7288c4bdf95753c1ab3fcf8b3724dca708a3af8479b313"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_090.json",
+        "sha256": "c835cbfa9619018fea782331d87ad3f0e1d827e4022d91d6e03c7ead0bbc1324"
+      }
+    },
+    {
+      "id": "S_090",
+      "godotCount": 35982,
+      "cocosCount": 35982,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4498
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 32,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_090.json",
+        "sha256": "ec086ccdb99460fe2fa82733974f496e090da19c6a3475aeb73b8de0ae021834"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_090.json",
+        "sha256": "d9258e4889de4828367afc019c076a2d436a464d9c2e733f2c6355b082b8528e"
+      }
+    },
+    {
+      "id": "R_091",
+      "godotCount": 123,
+      "cocosCount": 123,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 16
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_091.json",
+        "sha256": "b3aa6ab83be886d97186684b8764bd01d78bc5c2b155454eccb03fb2daea099d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_091.json",
+        "sha256": "9b47326d3fc80c48be6d81c80862533f84f15d085ac303f180aaa5fea4460888"
+      }
+    },
+    {
+      "id": "S_091",
+      "godotCount": 50029,
+      "cocosCount": 50029,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6254
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 133,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_091.json",
+        "sha256": "23b4bb84c4b41555b3b121684ee8ddcea61259605f8aa711c5bbe1733753cb49"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_091.json",
+        "sha256": "40a66b86be2d89bf215193b4fea90ad6df3c0a4da77cc91ac94d87f4a5b79491"
+      }
+    },
+    {
+      "id": "R_092",
+      "godotCount": 67,
+      "cocosCount": 67,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 9
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_092.json",
+        "sha256": "1b50dd5652272481bb23d718269cbad35ca110a71e6377ccd89cf49906966b5c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_092.json",
+        "sha256": "335b12f2cae10ffec1f86fc0e92120db14ce9f512e0b527ba91f1b0736c339b2"
+      }
+    },
+    {
+      "id": "S_092",
+      "godotCount": 36073,
+      "cocosCount": 36073,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4510
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 16,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_092.json",
+        "sha256": "6508b258712c383ab0238c35833acb7f75606bdb60fa1c36ceefd1d7837056e3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_092.json",
+        "sha256": "bd0de9605bca4ff9fa9cf47b05c25ca3f76a4739b440080dc9efa14e0a541a29"
+      }
+    },
+    {
+      "id": "R_093",
+      "godotCount": 323,
+      "cocosCount": 323,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 41
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_093.json",
+        "sha256": "5f7f0fda39bf481fd74ef17222c2672222cf76f74730e6f085f3ee783990f321"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_093.json",
+        "sha256": "41cee8c278d2e5126fd9b6aa6b0f3b5f13f9f44b11826e87b59de5b15682bf8c"
+      }
+    },
+    {
+      "id": "S_093",
+      "godotCount": 35527,
+      "cocosCount": 35527,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4441
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 15,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_093.json",
+        "sha256": "326ef10c00f61076e42a4fd577b63155daf57b61259cc196d497fb28cadbd801"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_093.json",
+        "sha256": "6e42492b09f97e9cf8cd1ccbd739839ecd2491f17b61575686d9552778482af9"
+      }
+    },
+    {
+      "id": "R_094",
+      "godotCount": 313,
+      "cocosCount": 313,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 40
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_094.json",
+        "sha256": "7731d26951aae28cc68f7c026a5a9faf487c65a7631935c01c30c33e31e8bd7a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_094.json",
+        "sha256": "bd47cc8e59f260e52eb04512161896432956bc1f212113b2676c5f03b1320484"
+      }
+    },
+    {
+      "id": "S_094",
+      "godotCount": 35987,
+      "cocosCount": 35987,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4499
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 39,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_094.json",
+        "sha256": "2addc074209b0d7fa2066ad74361e8756c06c39a0fd63f850cd32694cc27673a"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_094.json",
+        "sha256": "7c651fceeab5cfe0cfd091566d04a593e494f91e8bad7b8b5ca820256968344c"
+      }
+    },
+    {
+      "id": "R_095",
+      "godotCount": 489,
+      "cocosCount": 489,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 62
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_095.json",
+        "sha256": "44523d85feec27fd53740f2d0dcc2e0f423e9229cda60e3bf05988e657c7877d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_095.json",
+        "sha256": "86791fe37c490f6c0d0c008c9356ca633a47bc2245fc5b95c87b0e9ca85ce6f3"
+      }
+    },
+    {
+      "id": "S_095",
+      "godotCount": 35557,
+      "cocosCount": 35557,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4445
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 29,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_095.json",
+        "sha256": "62882c8e25401ac379e5f4544257476735d9e74cedc432a1ef3bf694ca1c14f3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_095.json",
+        "sha256": "52778da02027708b6c381d43ee83ad392688d83c92c84e7246d851bc3d62874f"
+      }
+    },
+    {
+      "id": "R_096",
+      "godotCount": 460,
+      "cocosCount": 460,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 58
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_096.json",
+        "sha256": "760f1be3b932ac3c1b379c0d5d524ae7186863edb57c7277e09a13990d42e82d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_096.json",
+        "sha256": "4130e94a0e32cf315a444535eb89e8bad37d6fb8aae6918d8defeaba94e79378"
+      }
+    },
+    {
+      "id": "S_096",
+      "godotCount": 83893,
+      "cocosCount": 83893,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 10487
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 64,
+      "units": 56,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_096.json",
+        "sha256": "1932eddf3ceee4212fce9ca37c845997d2d336de54fdc692232f8496bb823c49"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_096.json",
+        "sha256": "4319f233de5eb49a24d82f5916e13d78f85f94eacb453cbb1fac8b0e9d780ccd"
+      }
+    },
+    {
+      "id": "R_097",
+      "godotCount": 240,
+      "cocosCount": 240,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 30
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_097.json",
+        "sha256": "b5a718ecdaf238ac2ca49d9af4328f68676d0bcccc030c5dde91a35acce9da45"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_097.json",
+        "sha256": "81de0eb8a6201ad4c4e54a512403a319d28ecf70bebd5178424990370312bcd8"
+      }
+    },
+    {
+      "id": "S_097",
+      "godotCount": 48253,
+      "cocosCount": 48253,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 6032
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 28,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_097.json",
+        "sha256": "916775ba82b375a49d93f52a6d73e22559e844c8035d069266af27cc4bb3cd93"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_097.json",
+        "sha256": "d16491d07ca39c88405e7fd450e4d60b8969d170974e03ada381bbbe4b746f13"
+      }
+    },
+    {
+      "id": "R_098",
+      "godotCount": 202,
+      "cocosCount": 202,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 26
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_098.json",
+        "sha256": "bbc7005a700e39a4f8f702b2414ed0b44d66ba44769e73e7472c0a68a9704020"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_098.json",
+        "sha256": "d519b92b18a9136c8cc8c9dcde4c0bdca57456a819aa2db3ebc70a348fb759e8"
+      }
+    },
+    {
+      "id": "S_098",
+      "godotCount": 37533,
+      "cocosCount": 37533,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4692
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 54,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_098.json",
+        "sha256": "4ba1f0b0de8f8f3e78bda3c659caa84407e6947700b4cf937904a5916ff78754"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_098.json",
+        "sha256": "af003960c0f547dc27bc561efae9b21e440dd57216739463b3d4fd5d90426456"
+      }
+    },
+    {
+      "id": "R_099",
+      "godotCount": 51,
+      "cocosCount": 51,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 7
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_099.json",
+        "sha256": "6172e7f70bf089143ce307aba85e6bcc603f3f0dab20f206fa6de3619e0b2b82"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_099.json",
+        "sha256": "9431af335324afb762bd2bdefc977189e78e1a4d2c6a7d5318e918fbf476f19a"
+      }
+    },
+    {
+      "id": "S_099",
+      "godotCount": 286,
+      "cocosCount": 286,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 36
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_099.json",
+        "sha256": "6899030ed7d28db5594664c1f43e6fc7618691ca21a74fa3653bc82a8fa2d2e3"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_099.json",
+        "sha256": "d2acea98105a1a85e29456969b6798e46b31b84ad964733bda4b6d8b65f9029c"
+      }
+    },
+    {
+      "id": "R_101",
+      "godotCount": 614,
+      "cocosCount": 614,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 77
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_101.json",
+        "sha256": "54f7e941f8aa004bae4803bd7874bd906db51738214f8762e863c4f2a1b78e92"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_101.json",
+        "sha256": "c99bc1417be720ebd4b273a4f09e12835578438da9694b2196d6641926678472"
+      }
+    },
+    {
+      "id": "S_101",
+      "godotCount": 35498,
+      "cocosCount": 35498,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4438
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 31,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_101.json",
+        "sha256": "a3e123b6fa59a8d308a1e951c478c7450adfbd633821cadcef11f0dbfb9450c1"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_101.json",
+        "sha256": "4c363684b6ea399a13faf7aa374a85ec492cd3e079e2f036c5c0cb04d2ad5aa5"
+      }
+    },
+    {
+      "id": "R_102",
+      "godotCount": 2479,
+      "cocosCount": 2479,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 310
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_102.json",
+        "sha256": "65cece47095139a8774f5a245e8cfc3fc86d43cdd94040760d4db8d142da43d7"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_102.json",
+        "sha256": "3d092e67efbfe7c96ba53aef433ae1f199967d625bb0ef441a088c29ec137c41"
+      }
+    },
+    {
+      "id": "S_102",
+      "godotCount": 35885,
+      "cocosCount": 35885,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4486
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 38,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_102.json",
+        "sha256": "7adb620cbcf8e5faa7d502bfb9f82600b2e5bf2c58bc64c6ae7a40fc9c95fcd0"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_102.json",
+        "sha256": "e51c8000cd558349539ed5d7c5a03244509eb1e7edf150100b5de813a5a415db"
+      }
+    },
+    {
+      "id": "R_103",
+      "godotCount": 323,
+      "cocosCount": 323,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 41
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_103.json",
+        "sha256": "b4850c0fa147b4c3f517ecc54acd34c9a7294da7833d5e22b0dc95adf9d9ab5c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_103.json",
+        "sha256": "8c47feb6cc83b83fe8a90e3d2be215b033831a4be4d87a62a0a8e7e67db3e823"
+      }
+    },
+    {
+      "id": "S_103",
+      "godotCount": 35660,
+      "cocosCount": 35660,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4458
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 50,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_103.json",
+        "sha256": "22fef694e632add81b69fe1f77a9286964aa2bead12243bd17813af657630220"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_103.json",
+        "sha256": "7bf70b1c42c6136596e0bac1969065d0369f65c1a2e50c10d2aac13fd6da46ea"
+      }
+    },
+    {
+      "id": "R_104",
+      "godotCount": 679,
+      "cocosCount": 679,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 85
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_104.json",
+        "sha256": "fe092953555569b9fa7f1f6912747dff689762ff0be1c48738809b53ae24027d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_104.json",
+        "sha256": "843b2fe7ff16cddcc3967c7f7b7d5f8ad2246e87d7ac3c48a50165c50f8605a6"
+      }
+    },
+    {
+      "id": "S_104",
+      "godotCount": 35854,
+      "cocosCount": 35854,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4482
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 75,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_104.json",
+        "sha256": "a3e9f539f160ac0455a4142dda56a5be23e6e3842ac3a52449a1f9772d93508c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_104.json",
+        "sha256": "d1642bda6e0799b6ad23ea7516673697e76e0c38f055b42c41189b416508ce5e"
+      }
+    },
+    {
+      "id": "R_105",
+      "godotCount": 792,
+      "cocosCount": 792,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 99
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_105.json",
+        "sha256": "b4ec04e2df377c75a098aa50417fe42590b6f008572e797efb7def44be401094"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_105.json",
+        "sha256": "030ee4bc84281db9ee2e9b271685f227b0168832a3012f8c5ea4cd51ac5384a9"
+      }
+    },
+    {
+      "id": "S_105",
+      "godotCount": 36248,
+      "cocosCount": 36248,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4531
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 51,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_105.json",
+        "sha256": "5a0a5d1d564e49649af748a15bbf9eaea6238fe8e05fe2814fd8fc9e5ac2c233"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_105.json",
+        "sha256": "5555fc3b4dff72be02b2685fa08e89430a494becfbff4e4c4c7378002781b97b"
+      }
+    },
+    {
+      "id": "R_106",
+      "godotCount": 183,
+      "cocosCount": 183,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 23
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_106.json",
+        "sha256": "ce90814effbd85f13cc0eed4ad06ad3576ab7241bad93e2d43bf58c8a0a2787e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_106.json",
+        "sha256": "2d3ef48a1368b3149a4179d56c7a29e878f07490158124a0462ee1d070e0a464"
+      }
+    },
+    {
+      "id": "S_106",
+      "godotCount": 2324,
+      "cocosCount": 2324,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 291
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 104,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_106.json",
+        "sha256": "e4bab2a7df1187db564e415b32ab8208f28cbd55e55320a92cf5a24d77c4dd8c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_106.json",
+        "sha256": "b277ba59f5142e4edcea1ae44d4714aba2f3fedfc935db33a41b49bfaaf4610a"
+      }
+    },
+    {
+      "id": "R_107",
+      "godotCount": 63,
+      "cocosCount": 63,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 8
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_107.json",
+        "sha256": "dedecfbb67420930c36fa765e64c50a5a39b9f2ec3bf9ed9db0585a92fa904a8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_107.json",
+        "sha256": "e2f7360c04e4c4c749284039d8b12c3fdf38ac474889903e59d89afd96e871f6"
+      }
+    },
+    {
+      "id": "S_107",
+      "godotCount": 36144,
+      "cocosCount": 36144,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 4518
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 71,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_107.json",
+        "sha256": "9441b8825db9ef4108105acc47eebfd336bb4e480429175d1bdee7122cf53f86"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_107.json",
+        "sha256": "fc4cd909b9ac3a1ac99fbc0a02bb236c42612231c5da3025dc359f43db91c3e0"
+      }
+    },
+    {
+      "id": "R_108",
+      "godotCount": 15,
+      "cocosCount": 15,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 2
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_108.json",
+        "sha256": "b861f58d4cf4bc9d83e8d2e9aba4b10ecd686a109c9499ab88acd5fa61c3f00c"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_108.json",
+        "sha256": "b242ed459f95141f5a557e2a2a3760e65f641323692a4336c837642640544578"
+      }
+    },
+    {
+      "id": "R_110",
+      "godotCount": 396,
+      "cocosCount": 396,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 50
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 4,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_110.json",
+        "sha256": "9fc38a55e15601953f8e9b0bfc245ea6bf06d5ae93d1ded195eade8f712f052b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_110.json",
+        "sha256": "410606bc3da7aca53b1dbe5f1f4af8bdbf07f7f5258db509b646b92a101c9b17"
+      }
+    },
+    {
+      "id": "S_110",
+      "godotCount": 47433,
+      "cocosCount": 47433,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5930
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 2,
+      "units": 35,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_110.json",
+        "sha256": "69cec045cc16ea3d35e68b81b9eeda11099dbbabd761b7ee33cb2e93bb73f6f5"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_110.json",
+        "sha256": "81bd994f04cbc5bd0bab64c16f9688de916ae3c98e92cdc0c49b3deec707215f"
+      }
+    },
+    {
+      "id": "R_111",
+      "godotCount": 351,
+      "cocosCount": 351,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 44
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_111.json",
+        "sha256": "01f4c2a76e6c610e26e90d0775db3f63f0936bf1847b1769b45d1c62efc51c18"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_111.json",
+        "sha256": "4aeb898c22aed7279e92532b54399fc76c7482a3145d35419df2ad29452fcdce"
+      }
+    },
+    {
+      "id": "S_111",
+      "godotCount": 47104,
+      "cocosCount": 47104,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5888
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 90,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_111.json",
+        "sha256": "6c186d1c4e4ea9c501a993797018224e7e946bc7b9b3054a27f8d508a0406a29"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_111.json",
+        "sha256": "644933c2b5af6a49dfbc373f909bed68f5ae5e81e00208aecb3a5c56a9314e29"
+      }
+    },
+    {
+      "id": "R_112",
+      "godotCount": 255,
+      "cocosCount": 255,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 32
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_112.json",
+        "sha256": "5aad842c8198f8dd90a9bf20cdd9e9152047760a489be9951b398546b84ac62d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_112.json",
+        "sha256": "fa9b8654be218e448d392723616911b230ecc34dbc797272e968ad58502237f8"
+      }
+    },
+    {
+      "id": "S_112",
+      "godotCount": 47564,
+      "cocosCount": 47564,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5946
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 48,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_112.json",
+        "sha256": "7d20bb838df0ee7586eaeed45c9dfd0083264c2629c4ba2cdcba56db6903e92f"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_112.json",
+        "sha256": "766f608429295e92443ae68a14a7d1d37ff46bc4de1f6eff6eb6c1d7a8d030fa"
+      }
+    },
+    {
+      "id": "R_113",
+      "godotCount": 555,
+      "cocosCount": 555,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 70
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_113.json",
+        "sha256": "ecc19941fa48ce936ad37a10464f14c5b6097297bb779e56ffc01c8e4190d882"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_113.json",
+        "sha256": "48bca170ba85e40a22b200591f0697b2a5a1529ae1d903b98b75959b57167798"
+      }
+    },
+    {
+      "id": "S_113",
+      "godotCount": 47340,
+      "cocosCount": 47340,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5918
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_113.json",
+        "sha256": "007dec75060c27d6bccebd97d3cec14a83cb864bdacbe98fbd6495b2b58f7897"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_113.json",
+        "sha256": "534147f3c6ef8bb79454970a785850c675f09f1dff418be68efeef8557e31d62"
+      }
+    },
+    {
+      "id": "R_114",
+      "godotCount": 640,
+      "cocosCount": 640,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 80
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 2,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_114.json",
+        "sha256": "a62e1b014119397a3397c97729e9fc811899fdc09fcc42300f44c84bd3c8a017"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_114.json",
+        "sha256": "d395861c378ff031ca6fcdeb487c4be6d1b86747d5883e78c7427d8af98c0dc0"
+      }
+    },
+    {
+      "id": "S_114",
+      "godotCount": 47300,
+      "cocosCount": 47300,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5913
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 67,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_114.json",
+        "sha256": "bd6994451ab40fd550c6f12a8cea72fd767ea085cd7c6312454e705c65a609fc"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_114.json",
+        "sha256": "6aad2c2f02aa1e5eab5c94c2f87b67d24ef00ed9435070670b21cc1c88441f01"
+      }
+    },
+    {
+      "id": "R_115",
+      "godotCount": 156,
+      "cocosCount": 156,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 20
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_115.json",
+        "sha256": "ed55f5f30ce941ef4093858d0e3c3796bd6968e4384ea58c5e77953db89988d4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_115.json",
+        "sha256": "1ba8b36aab9d41ed91c4e14cc69040f7d37b2faaa91fde764afa977779d82436"
+      }
+    },
+    {
+      "id": "S_115",
+      "godotCount": 417,
+      "cocosCount": 417,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 53
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_115.json",
+        "sha256": "ee0128ca7faf71e84551f62cf7aeaee9bd112e60331f7649c0a57aab4f603f87"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_115.json",
+        "sha256": "9470db784f1489123689731e28bce92ea15dc72adc4589cf02ac0d2df7024272"
+      }
+    },
+    {
+      "id": "R_116",
+      "godotCount": 99,
+      "cocosCount": 99,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 13
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_116.json",
+        "sha256": "db672170e3c4127094345a5ea8039b21342cd4c02425574be8395dcba099d159"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_116.json",
+        "sha256": "5ed5ef844729130fdbdff1bc82a4043c89db6575d97973f760896399352c8844"
+      }
+    },
+    {
+      "id": "S_116",
+      "godotCount": 47274,
+      "cocosCount": 47274,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5910
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 46,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_116.json",
+        "sha256": "d39c4af20e0313ac0d9a3f7e6a7e223c32d03d521045cac7419def39b912f0c2"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_116.json",
+        "sha256": "38caabb0dba2fd709b6dc52999dd69d545dfd20d554a1780125f5432fd719578"
+      }
+    },
+    {
+      "id": "R_117",
+      "godotCount": 457,
+      "cocosCount": 457,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 58
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_117.json",
+        "sha256": "826babca6b748465655f81e6240fe1affb013739971bd7e695cac61f1ed5dd7e"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_117.json",
+        "sha256": "d6b8de1bae30d40d5e3e4230fd91b8b941a6abef1bc4a22aa7b4a81a7db77dc2"
+      }
+    },
+    {
+      "id": "S_117",
+      "godotCount": 47327,
+      "cocosCount": 47327,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5916
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 33,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_117.json",
+        "sha256": "59548c407eaf514ad36ad63468edff60aa6de61a51a9d9b3567d4cc84f8bf6d8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_117.json",
+        "sha256": "3c3874addf257fd8b6e1462da386c1848ac8991acc82850a323f1b294ffad431"
+      }
+    },
+    {
+      "id": "R_118",
+      "godotCount": 292,
+      "cocosCount": 292,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 37
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_118.json",
+        "sha256": "ce4928f50a32200be6f127e91ae739c39494eed30180f1e7ed0495a68b77eb5d"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_118.json",
+        "sha256": "5a8d2950644164dd107ef59dba2ba25d30a6e40f534199d5fbe1781ed8bc8d13"
+      }
+    },
+    {
+      "id": "S_118",
+      "godotCount": 47140,
+      "cocosCount": 47140,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5893
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 45,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_118.json",
+        "sha256": "d65d8d5aa5327002d556bd5004705f63a9843017b16efd20f6f6ff35fb3bb112"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_118.json",
+        "sha256": "204d180d7aa34920d833dc7b0f88b482fc3ea53e4455822f5e524f3c52502918"
+      }
+    },
+    {
+      "id": "R_119",
+      "godotCount": 336,
+      "cocosCount": 336,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 42
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_119.json",
+        "sha256": "3a57986f630b1cabb4ed8d0b6ac9fd0eb7fee1cb75703059f37da2fb63e8cc21"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_119.json",
+        "sha256": "289891d8ea4123348f625ba119d82953fb3b12e8a95ebbe2cf5a61bcb959a512"
+      }
+    },
+    {
+      "id": "S_119",
+      "godotCount": 47562,
+      "cocosCount": 47562,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5946
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 26,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_119.json",
+        "sha256": "cda4ab1828bd35b8780616ca6e0772bd9df19b6e85284e258b6e28743462d592"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_119.json",
+        "sha256": "a455d0bd372c79983477aa81a956d80d0236b2bfec2b255ed44fca976ab7f83a"
+      }
+    },
+    {
+      "id": "R_120",
+      "godotCount": 217,
+      "cocosCount": 217,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 28
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_120.json",
+        "sha256": "46cf7e4d706187ec5c768382f5c9da7989b590f03249efb065df78368d869fc2"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_120.json",
+        "sha256": "0e1a03ec1a58bda7ee962e64b03a8deae32d7222437b1856cae0fe3b4a9647bc"
+      }
+    },
+    {
+      "id": "S_120",
+      "godotCount": 47634,
+      "cocosCount": 47634,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5955
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 55,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_120.json",
+        "sha256": "3c16ecba55819500ed6f466804853f31ff552420a959af34b3a735b8575ef959"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_120.json",
+        "sha256": "65094dc7b4e2d25dd9f7fc52b7ae94671f59da6b05a3a6b1c5f3950be7675995"
+      }
+    },
+    {
+      "id": "R_121",
+      "godotCount": 262,
+      "cocosCount": 262,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 33
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_121.json",
+        "sha256": "c9c1bc22abde728675e54a2f413e25b69a03c9f71581884dbd9287165902fc64"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_121.json",
+        "sha256": "eb22fde26401b5bb5f43ca23eef06f03954497a0eba98d6b0025f2f86958d6f9"
+      }
+    },
+    {
+      "id": "S_121",
+      "godotCount": 47613,
+      "cocosCount": 47613,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5952
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 4,
+      "units": 88,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_121.json",
+        "sha256": "2f9585bd6dee79f33b1b262a7526a6351118d993f1b208b537f5c8ed3f7137c4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_121.json",
+        "sha256": "2049d62a264338e8e0be31d56425797940b912f673dfd2270aeef1d62fa25a8f"
+      }
+    },
+    {
+      "id": "R_122",
+      "godotCount": 11,
+      "cocosCount": 11,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 2
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_122.json",
+        "sha256": "78c71aa9f5586ed6c2ef488257ed17c7c77ddc38e2351bfbe9714b1f5ab8319b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_122.json",
+        "sha256": "17e142ed66d539f483d81218c762f4959db9dc2d5f951524f8a9409e3b0a1d59"
+      }
+    },
+    {
+      "id": "S_122",
+      "godotCount": 47041,
+      "cocosCount": 47041,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5881
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 11,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_122.json",
+        "sha256": "679d943e6d790c3d799d4faee79fcf77c553a8d4b5e4537c3704ca8dba1e013b"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_122.json",
+        "sha256": "2546cf07ce42a6cb28e89728ac10744b8448f10008ec40f072687425eaa43c15"
+      }
+    },
+    {
+      "id": "R_123",
+      "godotCount": 133,
+      "cocosCount": 133,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 17
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_123.json",
+        "sha256": "2e0615108b498fdd5e4cb857ecf402f67b81977bc9ec82430e6ef4860b039ae4"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_123.json",
+        "sha256": "4dc645bbe8d163ed30e873ad088f13dfc89805a0950a68c74d439da9650cff94"
+      }
+    },
+    {
+      "id": "S_123",
+      "godotCount": 47516,
+      "cocosCount": 47516,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5940
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 12,
+      "units": 30,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_123.json",
+        "sha256": "3587bb365c8f22e5d57782f933e6b244354dfa92223a074dce71e0ed9b5e6f34"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_123.json",
+        "sha256": "39aa9278e76b85d1ef18da838149f312cc246aff6b467a531581fc7adc53bfb3"
+      }
+    },
+    {
+      "id": "R_124",
+      "godotCount": 516,
+      "cocosCount": 516,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 65
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_124.json",
+        "sha256": "3f2df6f755d2ed9fc8623ce268bb77d833a33fe1177a7c1c5267d964f47eaf70"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_124.json",
+        "sha256": "187e12904946aa0affdec730bb1a920ee8f80886845e912d131539a48e3c4ada"
+      }
+    },
+    {
+      "id": "S_124",
+      "godotCount": 47178,
+      "cocosCount": 47178,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5898
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 37,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_124.json",
+        "sha256": "67e80614d4ffc37b0013c1d08b811317d0af8a019f5531a0874f06b124893765"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_124.json",
+        "sha256": "b3203be1f19ba2e7718ce4968c0c64f512c62cc78fc8c0aff9bee481454c8724"
+      }
+    },
+    {
+      "id": "R_125",
+      "godotCount": 598,
+      "cocosCount": 598,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 75
+      },
+      "difference": null,
+      "boundary": "story-player",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_125.json",
+        "sha256": "a7ec5e5e3ba8fbcbe6274f3a04eceab4ecf98c0cab94db631cba640fbc4faea8"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_125.json",
+        "sha256": "e291cd1c90a6593b8ca29246c4fd9b8067f147f7c5c93f2e246d79f8ac5a3320"
+      }
+    },
+    {
+      "id": "S_125",
+      "godotCount": 47405,
+      "cocosCount": 47405,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 5926
+      },
+      "difference": null,
+      "boundary": "battle-player",
+      "timerInputs": 0,
+      "units": 21,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/S_125.json",
+        "sha256": "3e5bbb4b789bf252b0ad346f020f41027d54480a540e8849317a68cc59404ee2"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/S_125.json",
+        "sha256": "2ae9a004890209a539617122d12dc2806f4ba2191e7af6510741c4eab22bc5ae"
+      }
+    },
+    {
+      "id": "R_126",
+      "godotCount": 168,
+      "cocosCount": 168,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 21
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 0,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_126.json",
+        "sha256": "4f710852f0bef5fc7e25d247cf50b51f287ddf6d8f1aee8af75e54b30efe79ec"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_126.json",
+        "sha256": "dc3598d3ab1aa586bbbf64f97bde011ec32c644034180ec5e81397e1d6746c15"
+      }
+    },
+    {
+      "id": "R_150",
+      "godotCount": 282,
+      "cocosCount": 282,
+      "samples": {
+        "start": 0,
+        "step": 8,
+        "count": 36
+      },
+      "difference": null,
+      "boundary": "transition",
+      "timerInputs": 0,
+      "units": 0,
+      "choices": 1,
+      "godot": {
+        "path": ".xingai/evidence/t28-pictures/plays-native-clock/R_150.json",
+        "sha256": "e6fe8e54f524b221fb71dc30cc242dcd47d7f984e0339c2108a999854632dbad"
+      },
+      "cocos": {
+        "path": ".xingai/evidence/t28-retreat46/independent/starts/R_150.json",
+        "sha256": "7850b6ce9210b941072bca7b006d9613fca24af52dcfd09b7ac7504a6eb2cb69"
+      }
+    }
+  ]
+}

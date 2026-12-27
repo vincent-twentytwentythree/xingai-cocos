@@ -94,4 +94,5 @@ export interface EexHandler<State, P extends EexProtocol> {
  */
 export interface EexHost<State, P extends EexProtocol> {
   handler(instruction: EexInstruction): EexHandler<State, P> | undefined;
+  endScenario?(state: State): void;
 }

@@ -61,6 +61,7 @@ export function setupParty() {
   ]);
   return {
     state,
+    items,
     party: new CampaignParty(state, items, classes, true),
     trade: new CampaignTrade(state, items, classes),
   };

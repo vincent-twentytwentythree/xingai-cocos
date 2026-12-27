@@ -1,5 +1,7 @@
+import { battleSpeakerUnit } from '../../battle/map/deployment';
 import type { CampaignState } from '../../state/records/campaign';
-import { EV, UNIT_COUNT } from '../../state/records/layout';
+import { EV } from '../../state/records/layout';
+import type { UnitPosition } from '../../state/records/unit';
 import type { CommonInput } from './protocol';
 import { eexSpeaker, expandEexText } from './text';
 
@@ -58,32 +60,24 @@ export function dialog3Battle(
   game: CampaignState,
   persons: Dialog3['persons'],
   mask: number,
-): Dialog3['persons'] | undefined {
-  let onMap = false;
+): { persons: Dialog3['persons']; focus?: UnitPosition } | undefined {
+  let focus: UnitPosition | undefined;
   function resolve(value: number): number {
     if (value < 0) return -1;
-    if ((game.variables.ev(4031) & 0xff) !== 0 && value < UNIT_COUNT) {
-      const unit = game.unit(value);
-      if (unit.personId < 0) return -1;
-      onMap ||= unit.state === 2;
-      return unit.personId;
-    }
-    for (let slot = 0; slot < UNIT_COUNT; slot++) {
-      const unit = game.unit(slot);
-      if (game.memory.r32(unit.address) !== value || unit.state === 0) continue;
-      onMap ||= unit.state === 2;
-      return unit.personId;
-    }
-    return -1;
+    const unit = battleSpeakerUnit(game, value);
+    if (unit?.onMap) focus ??= unit.position;
+    return unit?.personId ?? value;
   }
   const [left, middle, right] = persons;
   const resolved = [resolve(left), resolve(middle), resolve(right)] as const;
-  if (onMap) return resolved;
+  if (focus) return { persons: resolved, focus };
   if (left >= 0 && left === middle && middle === right)
-    return [
-      mask & 4 ? left : -1,
-      mask & 2 ? middle : -1,
-      mask & 1 ? right : -1,
-    ];
+    return {
+      persons: [
+        mask & 4 ? resolved[0] : -1,
+        mask & 2 ? resolved[1] : -1,
+        mask & 1 ? resolved[2] : -1,
+      ],
+    };
   return undefined;
 }

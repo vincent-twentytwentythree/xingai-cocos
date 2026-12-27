@@ -28,7 +28,7 @@ export interface CampaignData {
   readonly gbk: Uint8Array;
   readonly people: readonly PersonData[];
   readonly shops: readonly ShopData[];
-  readonly permanent?: Uint8Array;
+  readonly permanent?: Uint8Array | PermanentRecord;
 }
 
 function peopleById(
@@ -79,6 +79,7 @@ export class CampaignState {
   readonly random: CampaignRandom;
   readonly #people: Array<PersonData | undefined>;
   readonly #shops: Array<ShopRecord | undefined>;
+  #party: number[] = [];
 
   constructor(data: CampaignData) {
     this.#people = peopleById(data.people);
@@ -87,7 +88,10 @@ export class CampaignState {
     this.codec = new GbkCodec(data.gbk);
     this.variables = new ScriptVariables(this.memory);
     this.inventory = new InventoryView(this.memory);
-    this.permanent = new PermanentRecord(data.permanent);
+    this.permanent =
+      data.permanent instanceof PermanentRecord
+        ? data.permanent
+        : new PermanentRecord(data.permanent);
     this.settings = new SettingsView(this.memory, this.permanent);
     this.random = new CampaignRandom(this.memory);
     this.newGame();
@@ -95,6 +99,7 @@ export class CampaignState {
 
   newGame(): void {
     this.memory.reset();
+    this.#party.length = 0;
     this.#people.forEach((record, id) => {
       if (record) this.person(id).initialize(record);
     });
@@ -163,6 +168,11 @@ export class CampaignState {
       : (this.activeShopRecord?.keeper(index) ?? 0);
   }
 
+  resetToolbarGreetings(): void {
+    for (let index = 0; index < 3; ++index)
+      this.memory.w32(0x496f4c + index * 4, 1);
+  }
+
   get scenario(): number {
     return this.memory.r16(GS + 6);
   }
@@ -226,6 +236,32 @@ export class CampaignState {
     return ids;
   }
 
+  get party(): readonly number[] {
+    return [...this.#party];
+  }
+
+  restoreParty(party: readonly number[] | undefined): void {
+    // Legacy saves contain membership bytes but no reliable join order.
+    this.#party = party === undefined ? this.partyIds() : [...party];
+  }
+
+  joinParty(id: number): boolean {
+    const wasMember = this.isMember(id);
+    this.setMembership(id, 0);
+    if (this.#party.includes(id)) return !wasMember;
+    this.#party.push(id);
+    return true;
+  }
+
+  leaveParty(id: number): boolean {
+    const changed = this.person(id).army !== NO_ITEM;
+    this.setMembership(id, NO_ITEM);
+    const index = this.#party.indexOf(id);
+    if (index === -1) return changed;
+    this.#party.splice(index, 1);
+    return true;
+  }
+
   presentPersonIds(): number[] {
     const ids: number[] = [];
     this.#people.forEach((record, id) => {
@@ -246,6 +282,7 @@ export class CampaignState {
     return count === 0 ? 1 : Math.max(1, Math.floor(total / count));
   }
 
+  // Battle side changes call this directly, bypassing the chronological list.
   setMembership(id: number, army: number): void {
     indexIn(army, 256, 'Army');
     const person = this.person(id);

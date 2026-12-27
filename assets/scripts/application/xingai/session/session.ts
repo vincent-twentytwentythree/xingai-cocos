@@ -1,14 +1,23 @@
 import type {
+  EexHandlerResult,
+  EexInvocation,
   EexPending,
   EexProtocol,
   EexReply,
   EexRequest,
 } from '../../../core/xingai/eex/machine/host';
-import type {
-  EexCursor,
-  EexFault,
-  EexMachine,
+import {
+  rebaseEexCursor,
+  type EexCursor,
+  type EexFault,
+  type EexMachine,
 } from '../../../core/xingai/eex/machine/machine';
+import type {
+  CampaignCheckpoint,
+  CampaignSaveCapture,
+  EncodedCampaignSave,
+  SavedCheckpoint,
+} from '../../../core/xingai/save/campaign-slot';
 import type {
   BattleEventCheckpoint,
   BattleTurnCommand,
@@ -16,6 +25,7 @@ import type {
 } from '../../../core/xingai/battle/turns/player';
 
 import type { BattleTurnPhases } from '../../../core/xingai/battle/turns/phases';
+import type { BattleBoardSnapshot } from './battle-board';
 
 import type {
   TradeCommand,
@@ -60,6 +70,7 @@ interface StageTrade {
 interface StageBattle<Protocol extends EexProtocol> {
   readonly controller: BattleTurnPhases;
   readonly refresh: Protocol['effect'];
+  takeMotion?(): Protocol['effect'] | undefined;
   readonly defeat: readonly {
     readonly request: EexRequest<Protocol>;
     reply(reply: EexReply<Protocol>): boolean;
@@ -72,16 +83,45 @@ export interface ScenarioStage<State, Protocol extends EexProtocol> {
   readonly machine: EexMachine<State, Protocol>;
   readonly finishOnIdle?: boolean;
   release(): void;
+  board?(interactive: boolean): BattleBoardSnapshot | undefined;
   openBattle?(scene: number): StageBattle<Protocol> | undefined;
   prepare?(pending: EexPending<Protocol>): Promise<void> | undefined;
   click?(x: number, y: number): (() => void) | undefined;
   openTrade?(mode: TradeMode): StageTrade | undefined;
   openParty?(): StageParty;
   openSortie?(): StageSortie<Protocol['effect']> | undefined;
+  openTraining?(): StageTraining<Protocol>;
+  readonly checkpoint?: StageCheckpoint<Protocol>;
+}
+
+export interface StageCheckpoint<Protocol extends EexProtocol> {
+  observe?(update: SessionUpdate<Protocol>): void;
+  capture(cursor: EexCursor<Protocol>, battle?: BattleTurnPhases): unknown;
+  verifyWait(invocation: EexInvocation, pending: EexPending<Protocol>): boolean;
+  restore(
+    data: unknown,
+    cursor: EexCursor<Protocol>,
+  ): Promise<{
+    readonly effects: readonly Protocol['effect'][];
+    readonly endClick?: () => void;
+    readonly battle?: StageBattle<Protocol>;
+  }>;
+}
+
+type TrainingStep<Protocol extends EexProtocol> = Extract<
+  EexHandlerResult<Protocol>,
+  { kind: 'wait' | 'complete' }
+>;
+
+interface StageTraining<Protocol extends EexProtocol> {
+  readonly initial: Extract<TrainingStep<Protocol>, { kind: 'wait' }>;
+  reply(reply: EexReply<Protocol>): TrainingStep<Protocol> | null;
+  cancel(): void;
 }
 
 interface StageSortie<Effect> {
   readonly options: SortieOptions;
+  readonly automatic?: boolean;
   sort?(people: readonly number[], button: SortieSortButton): SortieOptions;
   confirm(people: readonly number[]): Effect;
 }
@@ -118,7 +158,38 @@ export interface SessionPorts<State, Protocol extends EexProtocol> {
   nextScenario(state: State, index: number): number | undefined;
   yieldControl(): Promise<void>;
   publish(update: SessionUpdate<Protocol>): void;
+  waitForBattleView?(): Promise<void>;
+  activate?(state: State, restored?: RestoredCampaignMetadata): void;
+  readonly checkpoints?: {
+    chapterTitle?(): string;
+    manualSaveEnabled?(state: State): boolean;
+    encode(
+      state: State,
+      capture: CampaignSaveCapture<Protocol, unknown>,
+    ): EncodedCampaignSave;
+    decode(body: string): Promise<{
+      readonly state: State;
+      readonly index: number;
+      readonly metadata: RestoredCampaignMetadata;
+      readonly checkpoint: SavedCheckpoint;
+    }>;
+  };
 }
+
+export interface RestoredCampaignMetadata {
+  readonly playTime: number;
+  readonly chapterTitle: string;
+}
+
+type CheckpointMetadata<Protocol extends EexProtocol> = Omit<
+  CampaignSaveCapture<Protocol, unknown>,
+  'checkpoint' | 'chapterTitle'
+> & { readonly chapterTitle?: string };
+
+export type ManualCheckpoint =
+  | { readonly kind: 'captured'; readonly save: EncodedCampaignSave }
+  | { readonly kind: 'unavailable' }
+  | { readonly kind: 'disabled' };
 
 export interface SessionLocation {
   readonly index: number;
@@ -161,8 +232,11 @@ export type SessionPhase<Protocol extends EexProtocol> =
 export interface SessionUpdate<Protocol extends EexProtocol> {
   readonly generation: number;
   readonly phase: SessionPhase<Protocol>;
+  /** Present once the battle EEX creates its field, including during setup and waits. */
+  readonly board?: BattleBoardSnapshot;
   readonly effects: readonly Protocol['effect'][];
   readonly entered?: SessionLocation;
+  readonly restored?: RestoredCampaignMetadata;
   readonly accepted?: {
     readonly location: SessionLocation;
     readonly request: EexPending<Protocol>['request'];
@@ -175,6 +249,7 @@ interface Active<State, Protocol extends EexProtocol> {
   readonly index: number;
   readonly state: State;
   cursor: EexCursor<Protocol>;
+  entering?: boolean;
   ready?: 'idle' | 'waiting';
   endClick?: () => void;
   battle?: StageBattle<Protocol> & {
@@ -196,6 +271,10 @@ interface Active<State, Protocol extends EexProtocol> {
   sortie?: {
     readonly selection: SortieSelection;
     readonly stage: StageSortie<Protocol['effect']>;
+  };
+  training?: {
+    readonly stage: StageTraining<Protocol>;
+    pending?: EexPending<Protocol>;
   };
 }
 
@@ -229,8 +308,187 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
   private lifetime = 0;
   private generation = 0;
   private active?: Active<State, Protocol>;
+  private restoreRequest = 0;
 
   constructor(private readonly ports: SessionPorts<State, Protocol>) {}
+
+  captureCheckpoint(
+    metadata: CheckpointMetadata<Protocol>,
+  ): EncodedCampaignSave | undefined {
+    const result = this.capture(metadata, false);
+    return result.kind === 'captured' ? result.save : undefined;
+  }
+
+  captureManualCheckpoint(
+    metadata: CheckpointMetadata<Protocol>,
+  ): ManualCheckpoint {
+    return this.capture(metadata, true);
+  }
+
+  private capture(
+    metadata: CheckpointMetadata<Protocol>,
+    manual: boolean,
+  ): ManualCheckpoint {
+    const active = this.active;
+    const codec = this.ports.checkpoints;
+    const battle = active?.battle;
+    if (
+      !codec ||
+      !active ||
+      (manual && active.ready !== 'idle' && !battle?.selection) ||
+      (!active.entering && !active.ready && !battle?.selection) ||
+      (battle &&
+        (!battle.selection || battle.polling || battle.defeatPrompt)) ||
+      active.trade ||
+      active.party ||
+      active.sortie ||
+      active.training
+    )
+      return { kind: 'unavailable' };
+    const stage = active.entering
+      ? { kind: 'entry' }
+      : active.stage.checkpoint?.capture(active.cursor, battle?.controller);
+    if (stage === undefined) return { kind: 'unavailable' };
+    if (manual && codec.manualSaveEnabled?.(active.state) === false)
+      return { kind: 'disabled' };
+    const checkpoint: CampaignCheckpoint<Protocol, unknown> = {
+      kind: active.stage.machine.document.kind,
+      cursor: active.cursor,
+      stage,
+    };
+    return {
+      kind: 'captured',
+      save: codec.encode(active.state, {
+        ...metadata,
+        chapterTitle: metadata.chapterTitle ?? codec.chapterTitle?.() ?? '',
+        checkpoint,
+      }),
+    };
+  }
+
+  /** Validate a replacement campaign before invalidating any live callbacks. */
+  async restoreCheckpoint(
+    body: string,
+    canCommit: () => boolean = () => true,
+  ): Promise<number | undefined> {
+    const codec = this.ports.checkpoints;
+    if (!codec) return undefined;
+    const request = ++this.restoreRequest;
+    const lifetime = this.lifetime;
+    const current = () =>
+      this.restoreRequest === request &&
+      this.lifetime === lifetime &&
+      canCommit();
+    let staged: ScenarioStage<State, Protocol> | undefined;
+    let loaded: Awaited<ReturnType<typeof codec.decode>>;
+    let cursor: EexCursor<Protocol>;
+    let restored:
+      Awaited<ReturnType<StageCheckpoint<Protocol>['restore']>> | undefined;
+    try {
+      loaded = await codec.decode(body);
+      if (!current()) return undefined;
+      staged = await this.ports.openScenario(loaded.index, loaded.state);
+      if (!current()) {
+        staged.release();
+        return undefined;
+      }
+      const { machine, checkpoint } = staged;
+      if (
+        machine.document.scenario_index !== loaded.index ||
+        machine.document.kind !== loaded.checkpoint.kind
+      )
+        throw new Error(
+          'Campaign checkpoint does not match a restorable scenario',
+        );
+      const data = loaded.checkpoint.stage;
+      if (
+        data &&
+        typeof data === 'object' &&
+        'kind' in data &&
+        data.kind === 'entry'
+      ) {
+        cursor = machine.checkpointCursor(
+          loaded.checkpoint.cursor,
+          () => false,
+        );
+        if (
+          Object.keys(data).length !== 1 ||
+          cursor.scene !== 0 ||
+          cursor.phase.kind !== 'select' ||
+          cursor.lastIf !== -1 ||
+          cursor.nextWaitId !== 1 ||
+          cursor.impure !== undefined
+        )
+          throw new TypeError('Invalid campaign entry checkpoint');
+      } else {
+        if (!checkpoint)
+          throw new Error(
+            'Campaign checkpoint does not match a restorable scenario',
+          );
+        cursor = machine.checkpointCursor(
+          loaded.checkpoint.cursor,
+          checkpoint.verifyWait,
+        );
+        restored = await checkpoint.restore(data, cursor);
+        if (restored.battle) staged.board?.(true);
+      }
+    } catch (error) {
+      staged?.release();
+      if (current()) throw error;
+      return undefined;
+    }
+    if (!current()) {
+      restored?.battle?.controller.close();
+      staged.release();
+      return undefined;
+    }
+    this.generation = Math.max(this.generation, cursor.generation);
+    const resumedLifetime = this.invalidate();
+    if (!restored) {
+      try {
+        await this.start(
+          resumedLifetime,
+          staged,
+          loaded.index,
+          loaded.state,
+          loaded.metadata,
+        );
+      } catch (error) {
+        this.failed(resumedLifetime, error, loaded.index);
+      }
+      return loaded.metadata.playTime;
+    }
+    cursor = rebaseEexCursor(cursor, this.generation);
+    const active: Active<State, Protocol> = {
+      stage: staged,
+      state: loaded.state,
+      index: loaded.index,
+      cursor,
+      ready: restored.battle ? undefined : cursor.pending ? 'waiting' : 'idle',
+      endClick: restored.endClick,
+      battle: restored.battle,
+    };
+    this.active = active;
+    this.ports.activate?.(loaded.state, loaded.metadata);
+    const entered = location(active);
+    if (active.battle) {
+      this.publishBattleTurn(
+        active,
+        active.battle,
+        restored.effects,
+        undefined,
+        { entered, restored: loaded.metadata },
+      );
+      return loaded.metadata.playTime;
+    }
+    this.emit(
+      cursor.pending
+        ? { kind: 'waiting', location: entered, pending: cursor.pending }
+        : { kind: 'idle', location: entered },
+      { entered, effects: restored.effects, restored: loaded.metadata },
+    );
+    return loaded.metadata.playTime;
+  }
 
   async newGame(): Promise<void> {
     const lifetime = this.invalidate();
@@ -251,6 +509,25 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
 
   reply(reply: EexReply<Protocol>): boolean {
     const active = this.active;
+    const training = active?.training;
+    if (active && training) {
+      const pending = training.pending;
+      if (
+        !pending ||
+        reply.generation !== pending.token.generation ||
+        reply.waitId !== pending.token.waitId ||
+        reply.kind !== pending.request.kind
+      )
+        return false;
+      const step = training.stage.reply(reply);
+      if (!step) return false;
+      this.publishTraining(active, training, step, {
+        location: location(active),
+        request: pending.request,
+        reply,
+      });
+      return true;
+    }
     const battle = active?.battle;
     if (active && battle?.defeatPrompt) {
       const { index, pending } = battle.defeatPrompt;
@@ -276,7 +553,7 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
           active,
           battle,
           index + 1,
-          [battle.refresh],
+          this.battleEffects(battle),
           accepted,
         );
       }
@@ -294,6 +571,55 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
     active.ready = undefined;
     this.resume(active, reply);
     return true;
+  }
+
+  openTraining(generation: number): boolean {
+    const active = this.active;
+    if (
+      active?.ready !== 'idle' ||
+      generation !== active.cursor.generation ||
+      active.sortie ||
+      active.trade ||
+      active.party
+    )
+      return false;
+    const stage = active.stage.openTraining?.();
+    if (!stage) return false;
+    const training = { stage };
+    active.training = training;
+    this.publishTraining(active, training, stage.initial);
+    return true;
+  }
+
+  private publishTraining(
+    active: Active<State, Protocol>,
+    training: NonNullable<Active<State, Protocol>['training']>,
+    step: TrainingStep<Protocol>,
+    accepted?: SessionUpdate<Protocol>['accepted'],
+  ): void {
+    const here = location(active);
+    if (step.kind === 'complete') {
+      active.training = undefined;
+      active.ready = 'idle';
+      this.emit(
+        { kind: 'idle', location: here },
+        { effects: step.effects ?? [], accepted },
+      );
+      return;
+    }
+    const { generation, nextWaitId } = active.cursor;
+    const pending = Object.freeze({
+      token: Object.freeze({ generation, waitId: nextWaitId }),
+      request: Object.freeze(step.request),
+      continuation: step.continuation,
+    });
+    active.cursor = { ...active.cursor, nextWaitId: nextWaitId + 1 };
+    training.pending = pending;
+    active.ready = 'waiting';
+    this.emit(
+      { kind: 'waiting', location: here, pending },
+      { effects: step.effects ?? [], accepted },
+    );
   }
 
   private publishDefeat(
@@ -342,21 +668,32 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
       !active ||
       !battle ||
       battle.selection !== turn ||
+      active.party ||
       !battle.controller.execute(command)
     )
       return false;
+    const motion = battle.takeMotion?.();
+    const effects = motion ? [motion, battle.refresh] : [battle.refresh];
     if (battle.controller.needsCheckpoint) {
       battle.selection = undefined;
       battle.polling = battle.checkpoint();
-      this.emit(
-        { kind: 'running', location: location(active) },
-        { effects: [battle.refresh] },
-      );
-      this.resume(active);
+      this.emit({ kind: 'running', location: location(active) }, { effects });
+      const playing = motion && this.ports.waitForBattleView?.();
+      this.resume(active, undefined, playing || undefined);
     } else {
-      this.publishBattleTurn(active, battle, [battle.refresh]);
+      this.publishBattleTurn(active, battle, effects);
     }
     return true;
+  }
+
+  private battleEffects(
+    battle: StageBattle<Protocol>,
+    effects: readonly Protocol['effect'][] = [],
+    motion = battle.takeMotion?.(),
+  ): readonly Protocol['effect'][] {
+    return motion
+      ? [...effects, motion, battle.refresh]
+      : [...effects, battle.refresh];
   }
 
   private publishBattleTurn(
@@ -364,6 +701,7 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
     battle: NonNullable<Active<State, Protocol>['battle']>,
     effects: readonly Protocol['effect'][],
     accepted?: SessionUpdate<Protocol>['accepted'],
+    activation?: Pick<SessionUpdate<Protocol>, 'entered' | 'restored'>,
   ): void {
     const turn = {
       generation: active.cursor.generation,
@@ -372,7 +710,7 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
     battle.selection = turn;
     this.emit(
       { kind: 'battle-turn', location: location(active), turn },
-      { effects, accepted },
+      { effects, accepted, ...activation },
     );
   }
 
@@ -442,6 +780,26 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
       active.party
     )
       return undefined;
+    return this.beginParty(active, generation);
+  }
+
+  openBattleParty(turn: BattleTurnSelection): PartySelection | undefined {
+    const active = this.active;
+    if (
+      !active ||
+      active.battle?.selection !== turn ||
+      turn.selection ||
+      turn.confirmEndPhase ||
+      active.party
+    )
+      return undefined;
+    return this.beginParty(active, turn.generation);
+  }
+
+  private beginParty(
+    active: Active<State, Protocol>,
+    generation: number,
+  ): PartySelection | undefined {
     const stage = active.stage.openParty?.();
     if (!stage) return undefined;
     const selection = Object.freeze({ ...stage.options(), generation });
@@ -455,7 +813,11 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
   ): PartySelection | undefined {
     const active = this.active;
     const party = active?.party;
-    if (active?.ready !== 'idle' || party?.selection !== selection)
+    if (
+      !active ||
+      party?.selection !== selection ||
+      (active.ready !== 'idle' && !active.battle?.selection)
+    )
       return undefined;
     if (command.kind === 'cancel') {
       active.party = undefined;
@@ -482,6 +844,10 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
       return undefined;
     const stage = active.stage.openSortie?.();
     if (!stage) return undefined;
+    if (stage.automatic) {
+      this.commitSortie(active, stage, stage.options.locked);
+      return undefined;
+    }
     const selection = this.sortieSelection(generation, stage.options);
     active.sortie = { selection, stage };
     return selection;
@@ -544,24 +910,36 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
     )
       return false;
     active.sortie = undefined;
-    active.ready = undefined;
-    const effect = sortie.stage.confirm(
+    this.commitSortie(
+      active,
+      sortie.stage,
       locked.concat(chosen.filter((person) => !locked.includes(person))),
     );
+    return true;
+  }
+
+  private commitSortie(
+    active: Active<State, Protocol>,
+    stage: StageSortie<Protocol['effect']>,
+    people: readonly number[],
+  ): void {
+    active.ready = undefined;
+    const effect = stage.confirm(people);
     this.emit(
       { kind: 'running', location: location(active) },
       { effects: [effect] },
     );
     this.resume(active);
-    return true;
   }
 
   private resume(
     active: Active<State, Protocol>,
     reply?: EexReply<Protocol>,
+    playing?: Promise<void>,
   ): void {
     const lifetime = this.lifetime;
-    void this.run(lifetime, active, reply).catch((error: unknown) => {
+    const run = () => this.run(lifetime, active, reply);
+    void (playing ? playing.then(run) : run()).catch((error: unknown) => {
       if (this.active === active) this.failed(lifetime, error, active.index);
     });
   }
@@ -577,6 +955,7 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
     const active = this.active;
     this.active = undefined;
     active?.endClick?.();
+    active?.training?.stage.cancel();
     active?.battle?.polling?.cancel();
     active?.battle?.controller.close();
     active?.stage.release();
@@ -585,15 +964,22 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
   private emit(
     phase: SessionPhase<Protocol>,
     details: Partial<
-      Pick<SessionUpdate<Protocol>, 'effects' | 'entered' | 'accepted'>
+      Pick<
+        SessionUpdate<Protocol>,
+        'effects' | 'entered' | 'accepted' | 'restored'
+      >
     > = {},
   ): void {
-    this.ports.publish({
+    const board = this.active?.stage.board?.(phase.kind === 'battle-turn');
+    const update = {
       generation: this.generation,
       effects: [],
       phase,
+      ...(board && { board }),
       ...details,
-    });
+    };
+    this.active?.stage.checkpoint?.observe?.(update);
+    this.ports.publish(update);
   }
 
   private failed(lifetime: number, error: unknown, index?: number): void {
@@ -616,26 +1002,46 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
         stage.release();
         return;
       }
-      let cursor: EexCursor<Protocol>;
-      try {
-        if (stage.machine.document.scenario_index !== index) {
-          throw new Error(
-            `Stage ${stage.machine.document.file} does not match scenario ${index}`,
-          );
-        }
-        cursor = stage.machine.start(this.generation);
-      } catch (error) {
+      if (stage.machine.document.scenario_index !== index) {
         stage.release();
-        throw error;
+        throw new Error(
+          `Stage ${stage.machine.document.file} does not match scenario ${index}`,
+        );
       }
-      const active = { stage, cursor, state, index };
-      this.active = active;
-      const entered = location(active);
-      this.emit({ kind: 'running', location: entered }, { entered });
-      await this.run(lifetime, active);
+      await this.start(lifetime, stage, index, state);
     } catch (error) {
       this.failed(lifetime, error, index);
     }
+  }
+
+  private async start(
+    lifetime: number,
+    stage: ScenarioStage<State, Protocol>,
+    index: number,
+    state: State,
+    restored?: RestoredCampaignMetadata,
+  ): Promise<void> {
+    let cursor: EexCursor<Protocol>;
+    try {
+      cursor = stage.machine.start(this.generation);
+    } catch (error) {
+      stage.release();
+      throw error;
+    }
+    const active: Active<State, Protocol> = { stage, cursor, state, index };
+    this.active = active;
+    this.ports.activate?.(state, restored);
+    const entered = location(active);
+    active.entering = true;
+    try {
+      this.emit(
+        { kind: 'running', location: entered },
+        { entered, ...(restored && { restored }) },
+      );
+    } finally {
+      active.entering = false;
+    }
+    await this.run(lifetime, active);
   }
 
   private async run(
@@ -733,8 +1139,10 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
       if (battleTurn?.polling) {
         if (step.reason === 'scene-advanced') {
           battleTurn.polling.cancel();
-          battleTurn.controller.close();
+          battleTurn.controller.finishCheckpoint(true);
           active.battle = undefined;
+          const motion = battleTurn.takeMotion?.();
+          if (motion) effects = [...effects, motion, battleTurn.refresh];
         } else if (
           step.reason === 'idle' ||
           (step.reason === 'poll-complete' &&
@@ -744,15 +1152,36 @@ export class XingaiSession<State, Protocol extends EexProtocol> {
           battleTurn.polling = undefined;
           battleTurn.controller.finishCheckpoint();
           while (battleTurn.controller.current === 'ai-actor') {
+            const motion = battleTurn.takeMotion?.();
+            if (effects.length || accepted || motion) {
+              this.emit(
+                { kind: 'running', location: here },
+                {
+                  effects: motion
+                    ? [...effects, motion, battleTurn.refresh]
+                    : effects,
+                  accepted,
+                },
+              );
+              effects = [];
+              accepted = undefined;
+            }
+            await ((motion && this.ports.waitForBattleView?.()) ??
+              this.ports.yieldControl());
+            if (this.active !== active || this.lifetime !== lifetime) return;
+            battleTurn.controller.next();
+          }
+          const motion = battleTurn.takeMotion?.();
+          if (motion) {
             this.emit(
               { kind: 'running', location: here },
-              { effects: [...effects, battleTurn.refresh], accepted },
+              { effects: [...effects, motion, battleTurn.refresh], accepted },
             );
             effects = [];
             accepted = undefined;
-            await this.ports.yieldControl();
+            await (this.ports.waitForBattleView?.() ??
+              this.ports.yieldControl());
             if (this.active !== active || this.lifetime !== lifetime) return;
-            battleTurn.controller.next();
           }
           if (battleTurn.controller.needsCheckpoint) {
             battleTurn.polling = battleTurn.checkpoint();

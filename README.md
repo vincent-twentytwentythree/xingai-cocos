@@ -1,5 +1,11 @@
 # Xingai Tactical RPG Engine
 
+## Play in Cocos Creator 3.8.8
+
+Open this project folder, double-click [Xingai.scene](assets/scenes/Xingai.scene) and press **Play** with **Browser** selected. The game creates the board and menus at runtime. The editing canvas can look empty. On a fresh checkout, generate the local assets first using the [Web boot instructions](#xingai-web-boot).
+
+Browser preview defaults to Xingai even if no scene is open. If Creator was already running before the preview setting changed, use the link printed by `npm run xingai:preview` or reopen the project. To preview the separate Signal Bridge demo, use [Starter in the editor browser](http://127.0.0.1:7456/?scene=e04b56d9-1346-476d-811c-9599b2fcc02e) on the default preview port.
+
 ## Full Godot migration
 
 The 249-scenario campaign has its own [architecture](docs/XINGAI_ARCHITECTURE.md), [implementation queue](docs/SOL_TASKS.md), [scenario assignments](docs/scenarios/WORKLOAD.md) and [progress log](docs/PROGRESS.md).
@@ -16,7 +22,7 @@ Inventory reads the source assets, writes the generated workload and stores hash
 
 ## Playing the migration
 
-The [T21 review build](docs/REVIEW_T21.md) reaches the first player turn. The review page lists the tested choices and launch command.
+The [battle, training and save preview](docs/REVIEW_T22.md) includes the first S_107 match, the return to camp, the training arena, ten save slots and Continue. The review page lists the tested choices and launch command.
 
 Use `npm run play` if the Web build already exists. Open the printed URL and choose the first title button to start a fresh campaign. The published build covers the opening through both route entries. Choose the second option followed by the first option twice to reach the forest scene in R_110. The [progress log](docs/PROGRESS.md) lists the first missing operations. A script error screen gives the location and a button to return to the title.
 

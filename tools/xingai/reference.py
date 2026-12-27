@@ -120,15 +120,24 @@ def capture(source):
 
 
 if __name__ == "__main__":
+    from reference_player import SCENARIO_REPLAYS, capture_player
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=ROOT.parent / "xingai-godot")
     parser.add_argument("--player", action="store_true",
                         help="Capture both opening paths through real title and choice input")
     parser.add_argument("--output", type=Path, default=OUT / "player",
                         help="Fresh destination for player captures")
+    parser.add_argument("--scenario", choices=SCENARIO_REPLAYS,
+                        help="Replay a player scenario through its destination")
+    parser.add_argument("--entry-route", choices=ROUTES,
+                        help="Capture one opening route and archive its native destination-entry autosave")
     args = parser.parse_args()
+    if args.entry_route and (not args.player or args.scenario):
+        parser.error("--entry-route requires --player without --scenario")
     if args.player:
-        from reference_player import capture_player
-        capture_player(args.source, args.output)
+        capture_player(args.source, args.output, args.scenario, args.entry_route)
+    elif args.scenario:
+        parser.error("--scenario requires --player")
     else:
         capture(args.source)

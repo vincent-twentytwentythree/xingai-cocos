@@ -89,6 +89,7 @@ export async function mountTitleView(
   const events = new AbortController();
   const options = { signal: events.signal };
   let model: TitleInput | undefined;
+  let stopMusic: (() => void) | undefined;
   let closed = false;
   let capturedPointer: number | undefined;
   const originalTab = canvas.getAttribute('tabindex');
@@ -104,6 +105,7 @@ export async function mountTitleView(
       canvas.releasePointerCapture(capturedPointer);
     }
     model?.close();
+    stopMusic?.();
     scene.removeFromParent();
     scene.destroy();
     for (const frame of frames) frame.destroy();
@@ -228,7 +230,7 @@ export async function mountTitleView(
         musicLease &&
         audio.context.state === 'running'
       ) {
-        audio.playMusic(musicLease);
+        stopMusic = audio.playMusic(musicLease).stop;
         playingMusic = true;
       }
     };
